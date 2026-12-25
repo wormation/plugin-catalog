@@ -1,0 +1,35 @@
+{
+  "package": "github",
+  "name": "GitHub",
+  "summary": "Track issues and pull requests, change files on a branch, prepare releases and search GitHub. Enter repository names and IDs or map them from earlier steps.",
+  "category": "development",
+  "kind": "plugin",
+  "repository": "wormation/plugin-github",
+  "repositoryId": 1499876290,
+  "tested": {
+    "tag": "v3.1.0",
+    "bundleSha256": "2df19b4dd3b220f0e18c587f08264b7de2f4c0f3c15db4d68736f8abbf3b2540",
+    "wormation": "0.65.0",
+    "date": "2026-12-25"
+  },
+  "screenshots": [
+    {
+      "sha256": "535b5eb91490a82fddd0415719324d4908aa5bcf179fd22838bca370ee467e58",
+      "thumbnailSha256": "b260f17c9e5d5ffe99b7af893b9e6b5b6b823b5ddb864e5a4a5c6a393d068449",
+      "width": 1740,
+      "height": 1120,
+      "alt": "GitHub List issues node using the Workshop tracker connection and an expression for the repository owner",
+      "caption": "List open issues for the selected project",
+      "release": "v3.1.0"
+    },
+    {
+      "sha256": "10882eee4491e3a1980005ef54b7ffeeab5b2138e3968cd5cb1dc4c2d4f1f5fa",
+      "thumbnailSha256": "131d6f87d3ee416fb96e44b23d43df7aba0bf6045ca00908dcab661ca102084c",
+      "width": 1740,
+      "height": 1120,
+      "alt": "Completed GitHub flow showing the numbers and titles of three workshop issues",
+      "caption": "Keep issue numbers and titles for planning",
+      "release": "v3.1.0"
+    }
+  ]
+}
