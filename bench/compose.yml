@@ -1,0 +1,127 @@
+# Test bench for plugin checks: stock Wormation and disposable services behind HTTPS.
+# Start it with bench.py, which creates the keys and certificates in .state/.
+name: plugin-bench
+
+x-database: &database
+  DATABASE_URL: postgres://wormation:${POSTGRES_PASSWORD}@postgres:5432/wormation
+x-trust: &trust
+  # The system certificates of the image plus the certificate authority of the bench.
+  SSL_CERT_FILE: /bench/ca-bundle.crt
+
+services:
+  admin-ui:
+    image: ghcr.io/wormation/wormation-admin-ui:${WORMATION_VERSION}
+    depends_on: { server: { condition: service_healthy } }
+    ports: ["127.0.0.1:18484:80"]
+  postgres:
+    image: postgres:18
+    environment: { POSTGRES_DB: wormation, POSTGRES_USER: wormation, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}" }
+    volumes: [pgdata:/var/lib/postgresql]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U wormation"], interval: 2s, retries: 60 }
+  server:
+    image: ghcr.io/wormation/wormation-server:${WORMATION_VERSION}
+    depends_on: { postgres: { condition: service_healthy } }
+    environment:
+      <<: [*database, *trust]
+      WORMATION_BOOTSTRAP_ADMIN_EMAIL: ${WORMATION_BOOTSTRAP_ADMIN_EMAIL}
+      WORMATION_BOOTSTRAP_ADMIN_PASSWORD: ${WORMATION_BOOTSTRAP_ADMIN_PASSWORD}
+      WORMATION_CREDENTIALS_PUBLIC_KEY: ${WORMATION_CREDENTIALS_PUBLIC_KEY}
+      WORMATION_OIDC_KEY_FILE: /run/wormation-oidc/key
+      WORMATION_PUBLIC_BASE_URL: http://127.0.0.1:18484
+    volumes: ["./.state/oidc:/run/wormation-oidc:ro", "./.state/tls:/bench:ro"]
+    healthcheck:
+      test: ["CMD", "bash", "-ec", "exec 3<>/dev/tcp/127.0.0.1/8080; printf 'GET /readyz HTTP/1.0\\r\\n\\r\\n' >&3; read -r status <&3; [[ \"$$status\" == HTTP/*' 200 '* ]]"]
+      interval: 2s
+      retries: 150
+  worker:
+    image: ghcr.io/wormation/wormation-worker:${WORMATION_VERSION}
+    depends_on: { server: { condition: service_healthy } }
+    environment:
+      <<: [*database, *trust]
+      WORMATION_CREDENTIALS_PRIVATE_KEY: ${WORMATION_CREDENTIALS_PRIVATE_KEY}
+      WORMATION_HTTP_DENY_PRIVATE_NETWORKS: "true"
+    volumes: ["./.state/tls:/bench:ro"]
+  proxy:
+    image: caddy:2-alpine
+    ports: ["127.0.0.1:18443:443"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "./.state/tls:/bench:ro"]
+    networks:
+      default:
+        aliases: [wordpress.bench.test, nextcloud.bench.test, paperless.bench.test, homeassistant.bench.test, gitlab.bench.test, commerce.bench.test]
+
+  wordpress:
+    profiles: [wordpress]
+    image: wordpress:php8.3-apache
+    depends_on: { wordpress-db: { condition: service_healthy } }
+    environment: { WORDPRESS_DB_HOST: wordpress-db, WORDPRESS_DB_USER: root, WORDPRESS_DB_PASSWORD: bench, WORDPRESS_DB_NAME: wordpress }
+    volumes: [wordpress:/var/www/html]
+  wordpress-db:
+    profiles: [wordpress]
+    image: mariadb:11.4
+    environment: { MARIADB_ROOT_PASSWORD: bench, MARIADB_DATABASE: wordpress }
+    healthcheck: { test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"], interval: 2s, retries: 60 }
+  nextcloud:
+    profiles: [nextcloud]
+    image: nextcloud:32-apache
+    environment:
+      SQLITE_DATABASE: nextcloud
+      NEXTCLOUD_ADMIN_USER: ada
+      NEXTCLOUD_ADMIN_PASSWORD: ${SERVICE_PASSWORD}
+      NEXTCLOUD_TRUSTED_DOMAINS: nextcloud.bench.test
+      OVERWRITEPROTOCOL: https
+      OVERWRITEHOST: nextcloud.bench.test
+  paperless:
+    profiles: [paperless]
+    image: ghcr.io/paperless-ngx/paperless-ngx:latest
+    depends_on: [paperless-redis]
+    environment:
+      PAPERLESS_REDIS: redis://paperless-redis:6379
+      PAPERLESS_URL: https://paperless.bench.test
+      PAPERLESS_ADMIN_USER: ada
+      PAPERLESS_ADMIN_PASSWORD: ${SERVICE_PASSWORD}
+      PAPERLESS_SECRET_KEY: ${SERVICE_PASSWORD}
+      PAPERLESS_TASK_WORKERS: "2"
+  paperless-redis:
+    profiles: [paperless]
+    image: redis:7-alpine
+  homeassistant:
+    profiles: [homeassistant]
+    image: ghcr.io/home-assistant/home-assistant:stable
+    volumes: ["./homeassistant.yaml:/config/configuration.yaml:ro"]
+  gitlab:
+    profiles: [gitlab]
+    image: gitlab/gitlab-ce:latest
+    shm_size: 256m
+    environment:
+      GITLAB_ROOT_PASSWORD: ${SERVICE_PASSWORD}
+      GITLAB_OMNIBUS_CONFIG: |
+        external_url 'https://gitlab.bench.test'
+        nginx['listen_port'] = 80
+        nginx['listen_https'] = false
+        letsencrypt['enable'] = false
+        puma['worker_processes'] = 0
+        sidekiq['concurrency'] = 5
+        prometheus_monitoring['enable'] = false
+        registry['enable'] = false
+        gitlab_kas['enable'] = false
+  commerce:
+    profiles: [commerce]
+    build: commerce
+    depends_on: { commerce-db: { condition: service_healthy }, commerce-search: { condition: service_healthy } }
+  commerce-db:
+    profiles: [commerce]
+    image: mariadb:11.4
+    environment: { MARIADB_ROOT_PASSWORD: bench, MARIADB_DATABASE: commerce }
+    healthcheck: { test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"], interval: 2s, retries: 60 }
+  commerce-search:
+    profiles: [commerce]
+    image: opensearchproject/opensearch:3.10.1
+    environment: { discovery.type: single-node, DISABLE_SECURITY_PLUGIN: "true", OPENSEARCH_JAVA_OPTS: "-Xms512m -Xmx512m", DISABLE_INSTALL_DEMO_CONFIG: "true", cluster.routing.allocation.disk.threshold_enabled: "false" }
+    healthcheck: { test: ["CMD", "curl", "-sf", "http://127.0.0.1:9200"], interval: 3s, retries: 60 }
+
+networks:
+  default:
+    ipam: { config: [{ subnet: 172.30.77.0/24 }] }
+volumes:
+  pgdata:
+  wordpress:

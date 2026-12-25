@@ -1,0 +1,5 @@
+homeassistant:
+  name: Bench
+  time_zone: Europe/Berlin
+default_config:
+demo:
