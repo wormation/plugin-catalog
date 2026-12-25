@@ -28,6 +28,7 @@ committed.
 | `commerce` | `https://commerce.bench.test` | `co-token` |
 | `nocodb` | `https://nocodb.bench.test` | `token` in `nocodb`, with the IDs of an empty table |
 | `mastodon` | `https://mastodon.bench.test` | `ada` reads and `bea` publishes (see below) |
+| `postiz` | `https://postiz.bench.test/api/public/v1` | `postiz-key` and `postiz-channel` (see below) |
 
 `https://limit.bench.test` always answers HTTP 429 and `https://down.bench.test`
 HTTP 503. Use them to check error messages.
@@ -75,3 +76,42 @@ Look up `ada`, list 40 statuses and pass the last ID as **Max ID** to get the
 remaining five. For writes, check `text`, `visibility`, `spoiler_text` and
 `in_reply_to_id` in the `statuses` table. `python3 bench/bench.py down` removes
 the database, tokens and posts.
+
+## Postiz
+
+Start with a fresh bench. The helper registers a local OAuth app on Mastodon,
+starts Postiz, creates a disposable organization and connects `bea` as its
+only channel. It needs `curl`. Run these commands from the repository root:
+
+```sh
+python3 bench/bench.py up mastodon
+bench/setup.sh mastodon
+python3 bench/postiz.py
+```
+
+Postiz runs its backend and orchestrator on an internal Docker network with
+PostgreSQL, Redis and Temporal. It uses the Prisma CLI in the image so setup
+works offline once Docker has the images. Postiz normally blocks private IPs.
+The bench disables that check **only inside the isolated Postiz container**
+to allow the local Mastodon OAuth exchange. Keep that network internal and
+never copy this setting to a connected installation. TLS verification stays
+on. Use the API for calendar checks; the Postiz web UI is not started.
+
+Approve `postiz.bench.test` in Wormation. Use the address in the table for
+both the credential and node. The API key and integration ID are in
+`bench/.state/postiz-key` and `bench/.state/postiz-channel`. Run the plugin's
+`smoke.json` with the bench reviewer, synthetic text and a future date.
+Compare calendar entries before and after each decision, for example:
+
+```python
+# Run with PYTHONPATH=bench. Set the date range to include your test post.
+from postiz import POSTIZ, STATE, request
+
+path = "/api/public/v1/posts?startDate=2027-01-01T00:00:00Z&endDate=2027-02-01T00:00:00Z"
+posts = request(POSTIZ + path, key=(STATE / "postiz-key").read_text())["posts"]
+print([(post["id"], post["state"], post["publishDate"]) for post in posts])
+```
+
+Rejection must leave the calendar unchanged. Approval must add one `QUEUE`
+entry with the receipt's ID and UTC time. Run `python3 bench/bench.py down`
+to destroy both services, their credentials and all queued posts.

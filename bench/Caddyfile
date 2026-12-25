@@ -37,6 +37,9 @@ https://nocodb.bench.test {
 https://mastodon.bench.test {
 	import service mastodon:3000
 }
+https://postiz.bench.test {
+	import service postiz:5000
+}
 # Error answers for the check of error messages.
 https://limit.bench.test {
 	tls /bench/server.crt /bench/server.key
