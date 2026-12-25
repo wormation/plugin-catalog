@@ -1,0 +1,44 @@
+{
+  "package": "wordpress",
+  "name": "WordPress",
+  "summary": "Create and update posts, pages, users and media, upload images, and find categories and tags.",
+  "category": "content",
+  "kind": "plugin",
+  "repository": "wormation/plugin-wordpress",
+  "repositoryId": 1499876115,
+  "tested": {
+    "tag": "v0.3.3",
+    "bundleSha256": "2fad40bc7db887d10f2299bcccfb6ca3f4b7ab196d41decfab3b19b34c6b2156",
+    "wormation": "0.65.0",
+    "date": "2026-12-25"
+  },
+  "screenshots": [
+    {
+      "sha256": "bfa0f8f7ce84c840b20d72aebc31f0fad0abd70d69e46e9f1e7e6cc318060776",
+      "thumbnailSha256": "20d67252d4b2e2a6dc67ee306e93441aa0cb0a6a35047039c669051076431740",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Flow after a successful run: get an image, upload it to WordPress, add alt text and create a draft",
+      "caption": "Publish a post with a cover image",
+      "release": "v0.3.3"
+    },
+    {
+      "sha256": "bc0ace1513fbaaaa199886553095897eeb4afc23004debb5c741ca9544253e0d",
+      "thumbnailSha256": "0ce045d86f28d5875eb8942c1bdb30d52454627f969843d18ce05c8248b26c0c",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Create draft node open, showing connection, resource, operation and content",
+      "caption": "Choose what to create or update",
+      "release": "v0.3.3"
+    },
+    {
+      "sha256": "ed2616b137805f5c30797947c0c34f85841e98d2c09f5fa9f892022b1e8e3a10",
+      "thumbnailSha256": "404d082b5b39723f819ab6baaa90c7d060fa4a26704f8b532785c2ce9dd415a3",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Output of the Create draft node with the ID, link and status of the new post",
+      "caption": "Use the new post in the next step",
+      "release": "v0.3.3"
+    }
+  ]
+}

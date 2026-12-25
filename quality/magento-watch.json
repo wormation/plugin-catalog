@@ -12,8 +12,8 @@
     "evidence": "https://github.com/wormation/plugin-magento-watch/blob/v0.2.0/README.md#get-started"
   },
   "maintainer": {
-    "status": "todo",
-    "reason": "The repository does not name a maintainer yet"
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/docs/maintainers.md"
   },
   "automated-tests": {
     "status": "done",

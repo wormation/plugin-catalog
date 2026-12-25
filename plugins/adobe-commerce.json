@@ -1,0 +1,44 @@
+{
+  "package": "adobe-commerce",
+  "name": "Adobe Commerce",
+  "summary": "Manage products, categories, customers, orders, invoices and shipments in Magento Open Source, Mage-OS and Adobe Commerce.",
+  "category": "commerce",
+  "kind": "plugin",
+  "repository": "wormation/plugin-adobe-commerce",
+  "repositoryId": 1497071395,
+  "tested": {
+    "tag": "v3.0.0",
+    "bundleSha256": "d6c86910c7a81b6befdaf71675c623212c1a0ba605d1ccd00a83b35ee3e07889",
+    "wormation": "0.65.0",
+    "date": "2026-12-25"
+  },
+  "screenshots": [
+    {
+      "sha256": "2790fee88179c474e160fd89519f3e01ba7d22838f8940f7bbd23156e7b86d22",
+      "thumbnailSha256": "670c4ed5617e201eff19a4806d470e42be6b9cad08db0d1b93e2754f78a9fc8e",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Flow after a successful run: list 12 products and keep SKU, name and price",
+      "caption": "List products by price",
+      "release": "v3.0.0"
+    },
+    {
+      "sha256": "fd848dfc7165cf307564c884e803f8b37d5eff08806dd7e5a3eef3367db2a062",
+      "thumbnailSha256": "a6f5b467eca6074a8096ce54f511752edd867ef2306afb30179fced7244a8b95",
+      "width": 1600,
+      "height": 1000,
+      "alt": "List products node open, showing connection, resource, operation and a SKU filter",
+      "caption": "Filter and sort shop data",
+      "release": "v3.0.0"
+    },
+    {
+      "sha256": "5a197403d0b3508cb2c8e4d4e5768b183a0445a203d50899976185d933914f22",
+      "thumbnailSha256": "397696187ca0a3c3aa9e2182d7263dcbca3150c09a1e8ac33fcf3ac6dc7f915a",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Output table with SKU, name and price of 12 products",
+      "caption": "Work with every product",
+      "release": "v3.0.0"
+    }
+  ]
+}

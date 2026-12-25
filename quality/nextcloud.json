@@ -1,0 +1,66 @@
+{
+  "tested-release": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/nextcloud-2.0.0.md"
+  },
+  "least-access": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/nextcloud-2.0.0.md#requested-access"
+  },
+  "setup-docs": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-nextcloud/blob/v2.0.0/README.md"
+  },
+  "maintainer": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/docs/maintainers.md"
+  },
+  "automated-tests": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-nextcloud/actions/runs/50563935742"
+  },
+  "clear-errors": {
+    "status": "todo",
+    "reason": "Errors mostly show only the HTTP status, and the connection test fails with a correct password"
+  },
+  "paging": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/nextcloud-2.0.0.md#results"
+  },
+  "safe-upgrades": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/nextcloud-2.0.0.md#results"
+  },
+  "pickers": {
+    "status": "todo",
+    "reason": "Rooms, boards, calendars and users must be entered by ID or name"
+  },
+  "field-help": {
+    "status": "todo",
+    "reason": "Many fields show only a technical name"
+  },
+  "example-flow": {
+    "status": "todo",
+    "reason": "The plugin does not include an example flow"
+  },
+  "troubleshooting": {
+    "status": "todo",
+    "reason": "The documentation has no section about common problems"
+  },
+  "screenshots": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/nextcloud-2.0.0.md#interface"
+  },
+  "all-operations": {
+    "status": "todo",
+    "reason": "Tasks, contacts, webhooks and groups were not tested, and binary downloads fail"
+  },
+  "current-sdk": {
+    "status": "todo",
+    "reason": "Uses plugin SDK 0.3.0"
+  },
+  "memory-limits": {
+    "status": "todo",
+    "reason": "Results and files near the documented limits were not tested"
+  }
+}

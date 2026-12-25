@@ -5,7 +5,7 @@
 
 ## Before you submit
 
-- [ ] I installed the published release through the Marketplace on a stock Wormation release.
+- [ ] I installed the published release file on a stock Wormation release and compared its SHA-256.
 - [ ] Requested hosts, credentials and lookups fit the plugin's purpose.
 - [ ] Every rule in `quality/<package>.json` has evidence or a reason.
 - [ ] Screenshots use demo data, and I may publish them.

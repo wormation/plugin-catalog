@@ -1,0 +1,44 @@
+{
+  "package": "home-assistant",
+  "name": "Home Assistant",
+  "summary": "Read the current state and attributes of Home Assistant entities. Read-only.",
+  "category": "smart-home",
+  "kind": "plugin",
+  "repository": "wormation/plugin-home-assistant",
+  "repositoryId": 1499876107,
+  "tested": {
+    "tag": "v0.1.1",
+    "bundleSha256": "167c1decf3f3768fc1c8ab8d8bc98930cd935ca2cb1c1f318be6ffda8c5bc77f",
+    "wormation": "0.65.0",
+    "date": "2026-12-25"
+  },
+  "screenshots": [
+    {
+      "sha256": "c3820b6f4ac3f6054317873d7c9edc89bba4c9cd7b97b573df654497ffa8691f",
+      "thumbnailSha256": "d9e9ecb1114b8bf6072312de1b41d79b2049653cbc3ce9008d0b59d2c102c4ca",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Flow after a successful run: read a temperature sensor and keep its value",
+      "caption": "Check a sensor in a flow",
+      "release": "v0.1.1"
+    },
+    {
+      "sha256": "7f21832efc6ee064e63e7616da74f0a37673087f081c2e418c68c15b4f5a7837",
+      "thumbnailSha256": "a9156aea258d3a9282e9457f367e53cf460e94c92c73add8c9bbbd5c5bdfaaca",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Read temperature node open, showing connection, server address and entity ID",
+      "caption": "Choose the entity to read",
+      "release": "v0.1.1"
+    },
+    {
+      "sha256": "1aa82d36cfee03202ea5a1f96c86cf4bc309f3b0f1276c9728a2d7ad3c91e83e",
+      "thumbnailSha256": "b3c458048fd9ece7e64075d4e0c0b19116310aa193361ba91ff6ff69aebbf944",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Output table with the sensor name and a temperature of 15.6",
+      "caption": "Use the state in the next step",
+      "release": "v0.1.1"
+    }
+  ]
+}

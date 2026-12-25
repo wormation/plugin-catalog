@@ -1,0 +1,40 @@
+{
+	auto_https off
+	admin off
+}
+(service) {
+	tls /bench/server.crt /bench/server.key
+	reverse_proxy {args[0]}
+}
+https://wordpress.bench.test {
+	import service wordpress:80
+}
+https://nextcloud.bench.test {
+	import service nextcloud:80
+}
+https://paperless.bench.test {
+	import service paperless:8000
+}
+https://homeassistant.bench.test {
+	tls /bench/server.crt /bench/server.key
+	# Home Assistant accepts proxy headers only after a confirmation in its interface.
+	reverse_proxy homeassistant:8123 {
+		header_up -X-Forwarded-For
+	}
+}
+https://gitlab.bench.test {
+	import service gitlab:80
+}
+https://commerce.bench.test {
+	import service commerce:80
+}
+# Error answers for the check of error messages.
+https://limit.bench.test {
+	tls /bench/server.crt /bench/server.key
+	header Retry-After 60
+	respond "Too many requests" 429
+}
+https://down.bench.test {
+	tls /bench/server.crt /bench/server.key
+	respond "Down for maintenance" 503
+}

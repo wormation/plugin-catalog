@@ -1,0 +1,44 @@
+{
+  "package": "gitlab",
+  "name": "GitLab",
+  "summary": "Manage issues, merge requests, projects, repositories and pipelines, and download files and job artifacts.",
+  "category": "development",
+  "kind": "plugin",
+  "repository": "wormation/plugin-gitlab",
+  "repositoryId": 1499876245,
+  "tested": {
+    "tag": "v5.0.0",
+    "bundleSha256": "7a84618c0e97a2b5fc8989f0b855f7eee0c7dae6041c0407a33a829a65e747ff",
+    "wormation": "0.65.0",
+    "date": "2026-12-25"
+  },
+  "screenshots": [
+    {
+      "sha256": "d887ad4f6396662720967e473c0eecb82f4baca270ec11d97d3fa18828f96e1a",
+      "thumbnailSha256": "f9a82ca808aec469f3c92ce931ef1979bfad019139b9968a610a9585e513896e",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Flow after a successful run: list 24 open issues and keep number and title",
+      "caption": "Report open issues",
+      "release": "v5.0.0"
+    },
+    {
+      "sha256": "9b4f5575ab7fb81a8338a9c8f51c51ab7c6e9cc852cbb408d14c7665bf9c28f0",
+      "thumbnailSha256": "f7f7c0606e76530634f3b7ae31ef3700e7657278d02cb3b660695b16f3ee4375",
+      "width": 1600,
+      "height": 1000,
+      "alt": "List open issues node open, showing connection, resource, operation and project",
+      "caption": "Choose from issues, merge requests, repositories and CI/CD",
+      "release": "v5.0.0"
+    },
+    {
+      "sha256": "3c22d51187412090d17ea64aeadcc02469d1dbfac467d0e468d612cb15b76843",
+      "thumbnailSha256": "d6e01b236061ce5b272e5a278913bca349acabc39c900c0c8f468a76752109af",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Output table with the numbers and titles of the open issues",
+      "caption": "Work with every issue",
+      "release": "v5.0.0"
+    }
+  ]
+}
