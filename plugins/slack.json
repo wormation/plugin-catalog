@@ -1,0 +1,35 @@
+{
+  "package": "slack",
+  "name": "Slack",
+  "summary": "List Slack channels and send messages using a bot token. Pass the cursor to fetch another page and check the ok field before using a message receipt.",
+  "category": "communication",
+  "kind": "plugin",
+  "repository": "wormation/plugin-slack",
+  "repositoryId": 1499876430,
+  "tested": {
+    "tag": "v0.2.0",
+    "bundleSha256": "7fac70d43500e23469a41a72ef845c115235f83edc90de6b68c5abce72dc8d62",
+    "wormation": "0.66.0",
+    "date": "2026-12-25"
+  },
+  "screenshots": [
+    {
+      "sha256": "121bf16ec678698741ef15739c3c1b76c3dfb4118a6afc0741841082866dddf3",
+      "thumbnailSha256": "aaf8cb3d641929ab120c18e229a069a113e04d0e6092a521a33fee9cccd4b087",
+      "width": 1740,
+      "height": 1120,
+      "alt": "Slack List channels node with the Workshop bot connection, public channels and a page size of two",
+      "caption": "List two public channels per request",
+      "release": "v0.2.0"
+    },
+    {
+      "sha256": "2a7a7bc587f275ff4d3b589853acf669a1f8a264b12b6f1c89049d91f1b50843",
+      "thumbnailSha256": "987c35936c8425c434605c7483f7d4cadad8bab391e915271c1689f62b70327f",
+      "width": 1740,
+      "height": 1120,
+      "alt": "Completed Slack flow showing a successful response and another page available",
+      "caption": "Check for another page before continuing",
+      "release": "v0.2.0"
+    }
+  ]
+}
