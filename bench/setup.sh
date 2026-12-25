@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Prepare the test services: accounts, tokens and sample data.
-# Usage: bench/setup.sh wordpress|nextcloud|paperless|homeassistant|gitlab|commerce|nocodb …
+# Usage: bench/setup.sh wordpress|nextcloud|paperless|homeassistant|gitlab|commerce|nocodb|forgejo …
 # Tokens are written to bench/.state. Run it once after "bench.py up".
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -110,6 +110,33 @@ SH
     --data "{\"username\":\"ada\",\"password\":\"$PW\"}" | tr -d '"' > .state/co-token
 }
 
+forgejo() {
+  until_ok 120 request forgejo /api/v1/version -f
+  admin() { docker exec -u git plugin-bench-forgejo-1 forgejo admin user "$@"; }
+  admin create --username ada --email ada@example.org --admin --random-password --must-change-password=false >/dev/null
+  token() { admin generate-access-token --username ada --raw --token-name "$1" --scopes "$2" > ".state/fj-$1"; }
+  token seed write:organization,write:repository,write:issue,read:user
+  token work read:organization,write:repository,write:issue,read:user,read:package
+  token read read:user
+  token admin read:admin,read:user
+  token extra read:activitypub,read:notification,read:user
+  post() {
+    request forgejo "/api/v1/$1" -fS -H @- -H 'Content-Type: application/json' --data "$2" \
+      <<< "Authorization: token $(cat .state/fj-seed)" >/dev/null
+  }
+  post orgs '{"username":"team"}'
+  for repo in tools site; do
+    post orgs/team/repos "{\"name\":\"$repo\",\"auto_init\":true,\"default_branch\":\"main\"}"
+  done
+  post repos/team/tools/labels '{"name":"design","color":"#009966"}'
+  post repos/team/tools/issues '{"title":"Update the installation guide"}'
+  post repos/team/tools/issues '{"title":"Add a dark theme"}'
+  post repos/team/tools/releases '{"tag_name":"v1.0","name":"First release","target_commitish":"main"}'
+  post repos/team/tools/contents/src/guide.md '{"content":"IyBHZXR0aW5nIHN0YXJ0ZWQK","message":"Add guide","branch":"main","new_branch":"feature/a"}'
+  post repos/team/tools/pulls '{"base":"main","head":"feature/a","title":"Add guide"}'
+  post repos/team/tools/wiki/new '{"title":"Home","content_base64":"SGVsbG8K","message":"Start wiki"}'
+}
+
 nocodb() {
   until_ok 120 request nocodb /api/v1/health -f
   NC_PASS="$PW" python3 - <<'PY'
@@ -133,7 +160,7 @@ PY
 pids=()
 for service in "$@"; do
   case $service in
-    wordpress|nextcloud|paperless|homeassistant|gitlab|commerce|nocodb) ;;
+    wordpress|nextcloud|paperless|homeassistant|gitlab|commerce|nocodb|forgejo) ;;
     *) echo "Unknown service: $service" >&2; exit 2 ;;
   esac
   ( "$service" > ".state/$service.log" 2>&1 && echo "$service ready" || { echo "$service failed, see bench/.state/$service.log" >&2; exit 1; } ) &
