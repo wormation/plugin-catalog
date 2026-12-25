@@ -84,6 +84,359 @@
   ],
   "plugins": [
     {
+      "package": "adobe-commerce",
+      "name": "Adobe Commerce",
+      "summary": "Manage products, categories, customers, orders, invoices and shipments in Magento Open Source, Mage-OS and Adobe Commerce.",
+      "category": "commerce",
+      "kind": "plugin",
+      "repository": "wormation/plugin-adobe-commerce",
+      "repositoryId": 1497071395,
+      "tested": {
+        "tag": "v3.0.0",
+        "bundleSha256": "d6c86910c7a81b6befdaf71675c623212c1a0ba605d1ccd00a83b35ee3e07889",
+        "wormation": "0.65.0",
+        "date": "2026-12-25"
+      },
+      "screenshots": [
+        {
+          "sha256": "2790fee88179c474e160fd89519f3e01ba7d22838f8940f7bbd23156e7b86d22",
+          "thumbnailSha256": "670c4ed5617e201eff19a4806d470e42be6b9cad08db0d1b93e2754f78a9fc8e",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Flow after a successful run: list 12 products and keep SKU, name and price",
+          "caption": "List products by price",
+          "release": "v3.0.0"
+        },
+        {
+          "sha256": "fd848dfc7165cf307564c884e803f8b37d5eff08806dd7e5a3eef3367db2a062",
+          "thumbnailSha256": "a6f5b467eca6074a8096ce54f511752edd867ef2306afb30179fced7244a8b95",
+          "width": 1600,
+          "height": 1000,
+          "alt": "List products node open, showing connection, resource, operation and a SKU filter",
+          "caption": "Filter and sort shop data",
+          "release": "v3.0.0"
+        },
+        {
+          "sha256": "5a197403d0b3508cb2c8e4d4e5768b183a0445a203d50899976185d933914f22",
+          "thumbnailSha256": "397696187ca0a3c3aa9e2182d7263dcbca3150c09a1e8ac33fcf3ac6dc7f915a",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Output table with SKU, name and price of 12 products",
+          "caption": "Work with every product",
+          "release": "v3.0.0"
+        }
+      ],
+      "level": "silver",
+      "checks": [
+        {
+          "rule": "tested-release",
+          "status": "done"
+        },
+        {
+          "rule": "least-access",
+          "status": "done"
+        },
+        {
+          "rule": "setup-docs",
+          "status": "done"
+        },
+        {
+          "rule": "maintainer",
+          "status": "done"
+        },
+        {
+          "rule": "automated-tests",
+          "status": "done"
+        },
+        {
+          "rule": "clear-errors",
+          "status": "done"
+        },
+        {
+          "rule": "paging",
+          "status": "done"
+        },
+        {
+          "rule": "safe-upgrades",
+          "status": "done"
+        },
+        {
+          "rule": "pickers",
+          "status": "todo",
+          "note": "Products, orders and customers must be entered by ID or SKU"
+        },
+        {
+          "rule": "field-help",
+          "status": "todo",
+          "note": "Fields such as Filters and Response fields have no explanation"
+        },
+        {
+          "rule": "example-flow",
+          "status": "todo",
+          "note": "The documentation shows settings, but no complete example flow"
+        },
+        {
+          "rule": "troubleshooting",
+          "status": "todo",
+          "note": "The documentation has no section about common problems"
+        },
+        {
+          "rule": "screenshots",
+          "status": "done"
+        },
+        {
+          "rule": "all-operations",
+          "status": "todo",
+          "note": "Cloud, B2B, import, webhook and event operations were not tested"
+        },
+        {
+          "rule": "current-sdk",
+          "status": "todo",
+          "note": "Uses plugin SDK 0.4.0"
+        },
+        {
+          "rule": "memory-limits",
+          "status": "todo",
+          "note": "Results and files near the documented limits were not tested"
+        }
+      ]
+    },
+    {
+      "package": "gitlab",
+      "name": "GitLab",
+      "summary": "Manage issues, merge requests, projects, repositories and pipelines, and download files and job artifacts.",
+      "category": "development",
+      "kind": "plugin",
+      "repository": "wormation/plugin-gitlab",
+      "repositoryId": 1499876245,
+      "tested": {
+        "tag": "v5.0.0",
+        "bundleSha256": "7a84618c0e97a2b5fc8989f0b855f7eee0c7dae6041c0407a33a829a65e747ff",
+        "wormation": "0.65.0",
+        "date": "2026-12-25"
+      },
+      "screenshots": [
+        {
+          "sha256": "d887ad4f6396662720967e473c0eecb82f4baca270ec11d97d3fa18828f96e1a",
+          "thumbnailSha256": "f9a82ca808aec469f3c92ce931ef1979bfad019139b9968a610a9585e513896e",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Flow after a successful run: list 24 open issues and keep number and title",
+          "caption": "Report open issues",
+          "release": "v5.0.0"
+        },
+        {
+          "sha256": "9b4f5575ab7fb81a8338a9c8f51c51ab7c6e9cc852cbb408d14c7665bf9c28f0",
+          "thumbnailSha256": "f7f7c0606e76530634f3b7ae31ef3700e7657278d02cb3b660695b16f3ee4375",
+          "width": 1600,
+          "height": 1000,
+          "alt": "List open issues node open, showing connection, resource, operation and project",
+          "caption": "Choose from issues, merge requests, repositories and CI/CD",
+          "release": "v5.0.0"
+        },
+        {
+          "sha256": "3c22d51187412090d17ea64aeadcc02469d1dbfac467d0e468d612cb15b76843",
+          "thumbnailSha256": "d6e01b236061ce5b272e5a278913bca349acabc39c900c0c8f468a76752109af",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Output table with the numbers and titles of the open issues",
+          "caption": "Work with every issue",
+          "release": "v5.0.0"
+        }
+      ],
+      "level": "bronze",
+      "checks": [
+        {
+          "rule": "tested-release",
+          "status": "done"
+        },
+        {
+          "rule": "least-access",
+          "status": "done"
+        },
+        {
+          "rule": "setup-docs",
+          "status": "done"
+        },
+        {
+          "rule": "maintainer",
+          "status": "done"
+        },
+        {
+          "rule": "automated-tests",
+          "status": "done"
+        },
+        {
+          "rule": "clear-errors",
+          "status": "done"
+        },
+        {
+          "rule": "paging",
+          "status": "done"
+        },
+        {
+          "rule": "safe-upgrades",
+          "status": "todo",
+          "note": "Most nodes from 4.x must be replaced by hand"
+        },
+        {
+          "rule": "pickers",
+          "status": "todo",
+          "note": "Projects, issues and merge requests must be entered by ID or path"
+        },
+        {
+          "rule": "field-help",
+          "status": "todo",
+          "note": "Fields such as Output and Expected commit SHA have no explanation"
+        },
+        {
+          "rule": "example-flow",
+          "status": "done"
+        },
+        {
+          "rule": "troubleshooting",
+          "status": "todo",
+          "note": "The documentation has no section about common problems"
+        },
+        {
+          "rule": "screenshots",
+          "status": "done"
+        },
+        {
+          "rule": "all-operations",
+          "status": "todo",
+          "note": "Only some of the 140 operations were tested"
+        },
+        {
+          "rule": "current-sdk",
+          "status": "todo",
+          "note": "Uses plugin SDK 0.4.0"
+        },
+        {
+          "rule": "memory-limits",
+          "status": "todo",
+          "note": "Results and files near the documented limits were not tested"
+        }
+      ]
+    },
+    {
+      "package": "home-assistant",
+      "name": "Home Assistant",
+      "summary": "Read the current state and attributes of Home Assistant entities. Read-only.",
+      "category": "smart-home",
+      "kind": "plugin",
+      "repository": "wormation/plugin-home-assistant",
+      "repositoryId": 1499876107,
+      "tested": {
+        "tag": "v0.1.1",
+        "bundleSha256": "167c1decf3f3768fc1c8ab8d8bc98930cd935ca2cb1c1f318be6ffda8c5bc77f",
+        "wormation": "0.65.0",
+        "date": "2026-12-25"
+      },
+      "screenshots": [
+        {
+          "sha256": "c3820b6f4ac3f6054317873d7c9edc89bba4c9cd7b97b573df654497ffa8691f",
+          "thumbnailSha256": "d9e9ecb1114b8bf6072312de1b41d79b2049653cbc3ce9008d0b59d2c102c4ca",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Flow after a successful run: read a temperature sensor and keep its value",
+          "caption": "Check a sensor in a flow",
+          "release": "v0.1.1"
+        },
+        {
+          "sha256": "7f21832efc6ee064e63e7616da74f0a37673087f081c2e418c68c15b4f5a7837",
+          "thumbnailSha256": "a9156aea258d3a9282e9457f367e53cf460e94c92c73add8c9bbbd5c5bdfaaca",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Read temperature node open, showing connection, server address and entity ID",
+          "caption": "Choose the entity to read",
+          "release": "v0.1.1"
+        },
+        {
+          "sha256": "1aa82d36cfee03202ea5a1f96c86cf4bc309f3b0f1276c9728a2d7ad3c91e83e",
+          "thumbnailSha256": "b3c458048fd9ece7e64075d4e0c0b19116310aa193361ba91ff6ff69aebbf944",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Output table with the sensor name and a temperature of 15.6",
+          "caption": "Use the state in the next step",
+          "release": "v0.1.1"
+        }
+      ],
+      "level": "bronze",
+      "checks": [
+        {
+          "rule": "tested-release",
+          "status": "done"
+        },
+        {
+          "rule": "least-access",
+          "status": "done"
+        },
+        {
+          "rule": "setup-docs",
+          "status": "done"
+        },
+        {
+          "rule": "maintainer",
+          "status": "done"
+        },
+        {
+          "rule": "automated-tests",
+          "status": "done"
+        },
+        {
+          "rule": "clear-errors",
+          "status": "todo",
+          "note": "Errors for a wrong token, rate limits and outages show only the HTTP status"
+        },
+        {
+          "rule": "paging",
+          "status": "exempt",
+          "note": "The plugin reads single entities"
+        },
+        {
+          "rule": "safe-upgrades",
+          "status": "done"
+        },
+        {
+          "rule": "pickers",
+          "status": "todo",
+          "note": "Entity IDs must be copied from Home Assistant"
+        },
+        {
+          "rule": "field-help",
+          "status": "done"
+        },
+        {
+          "rule": "example-flow",
+          "status": "done"
+        },
+        {
+          "rule": "troubleshooting",
+          "status": "todo",
+          "note": "The documentation has no section about common problems"
+        },
+        {
+          "rule": "screenshots",
+          "status": "done"
+        },
+        {
+          "rule": "all-operations",
+          "status": "done"
+        },
+        {
+          "rule": "current-sdk",
+          "status": "todo",
+          "note": "Uses plugin SDK 0.3.0"
+        },
+        {
+          "rule": "memory-limits",
+          "status": "todo",
+          "note": "Results and files near the documented limits were not tested"
+        }
+      ]
+    },
+    {
       "package": "magento-watch",
       "name": "Magento Watch",
       "summary": "Check Magento Open Source, Adobe Commerce and Mage-OS releases for support status and security bulletins, and download fixes.",
@@ -126,7 +479,7 @@
           "release": "v0.2.0"
         }
       ],
-      "level": "bronze",
+      "level": "silver",
       "checks": [
         {
           "rule": "tested-release",
@@ -142,8 +495,7 @@
         },
         {
           "rule": "maintainer",
-          "status": "todo",
-          "note": "The repository does not name a maintainer yet"
+          "status": "done"
         },
         {
           "rule": "automated-tests",
@@ -196,6 +548,355 @@
           "rule": "memory-limits",
           "status": "todo",
           "note": "Downloads near the 64 MiB limit were not tested"
+        }
+      ]
+    },
+    {
+      "package": "nextcloud",
+      "name": "Nextcloud",
+      "summary": "Work with Nextcloud files, shares, Talk, Deck, calendars, contacts and users. Downloads text files only.",
+      "category": "files",
+      "kind": "plugin",
+      "repository": "wormation/plugin-nextcloud",
+      "repositoryId": 1499708353,
+      "tested": {
+        "tag": "v2.0.0",
+        "bundleSha256": "02f0321629b3d01f1decb3cc982c63026c2003e7768c54ac12dbbc96b1526ca4",
+        "wormation": "0.65.0",
+        "date": "2026-12-25"
+      },
+      "screenshots": [
+        {
+          "sha256": "4c81af02bdfd1c69ea26469ef1dd9d2c2ed65df2514d53a7198545b07b476af7",
+          "thumbnailSha256": "be3269d68543ca0da9f95a73e77d2e4948a529b54abc7d860a0e1723b684f36e",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Flow after a successful run: list a Nextcloud folder and keep two fields",
+          "caption": "List files in a folder",
+          "release": "v2.0.0"
+        },
+        {
+          "sha256": "b3bddc36b81b790020b9da7553cd4bff2e67b48318e2d275b14affc5c700b9fa",
+          "thumbnailSha256": "7773122f5a7370dda9e8af4f3247f86b9b8767a7a8f21e372cfb8eac66e40f03",
+          "width": 1600,
+          "height": 1000,
+          "alt": "List folder node open, showing connection, operation and path",
+          "caption": "Choose from file, Talk, Deck and calendar operations",
+          "release": "v2.0.0"
+        },
+        {
+          "sha256": "9661fef041d33d35adbec489b54a60f04ce928e6ccb5309b8eeeacc3c774d7d9",
+          "thumbnailSha256": "da4ee5c973c4d85e86e48f3e97559002db3ab5d307db55e88886df81bf484124",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Output table with the names and change dates of five files",
+          "caption": "Use each file in the next step",
+          "release": "v2.0.0"
+        }
+      ],
+      "level": "bronze",
+      "checks": [
+        {
+          "rule": "tested-release",
+          "status": "done"
+        },
+        {
+          "rule": "least-access",
+          "status": "done"
+        },
+        {
+          "rule": "setup-docs",
+          "status": "done"
+        },
+        {
+          "rule": "maintainer",
+          "status": "done"
+        },
+        {
+          "rule": "automated-tests",
+          "status": "done"
+        },
+        {
+          "rule": "clear-errors",
+          "status": "todo",
+          "note": "Errors mostly show only the HTTP status, and the connection test fails with a correct password"
+        },
+        {
+          "rule": "paging",
+          "status": "done"
+        },
+        {
+          "rule": "safe-upgrades",
+          "status": "done"
+        },
+        {
+          "rule": "pickers",
+          "status": "todo",
+          "note": "Rooms, boards, calendars and users must be entered by ID or name"
+        },
+        {
+          "rule": "field-help",
+          "status": "todo",
+          "note": "Many fields show only a technical name"
+        },
+        {
+          "rule": "example-flow",
+          "status": "todo",
+          "note": "The plugin does not include an example flow"
+        },
+        {
+          "rule": "troubleshooting",
+          "status": "todo",
+          "note": "The documentation has no section about common problems"
+        },
+        {
+          "rule": "screenshots",
+          "status": "done"
+        },
+        {
+          "rule": "all-operations",
+          "status": "todo",
+          "note": "Tasks, contacts, webhooks and groups were not tested, and binary downloads fail"
+        },
+        {
+          "rule": "current-sdk",
+          "status": "todo",
+          "note": "Uses plugin SDK 0.3.0"
+        },
+        {
+          "rule": "memory-limits",
+          "status": "todo",
+          "note": "Results and files near the documented limits were not tested"
+        }
+      ]
+    },
+    {
+      "package": "paperless-ngx",
+      "name": "Paperless-ngx",
+      "summary": "List, search and read documents from Paperless-ngx. Read-only.",
+      "category": "files",
+      "kind": "plugin",
+      "repository": "wormation/plugin-paperless-ngx",
+      "repositoryId": 1499690194,
+      "tested": {
+        "tag": "v1.0.1",
+        "bundleSha256": "90e44a57c0bf4bba93d7110c1caa9332716303fb1c08307b3522e08f69aa4a90",
+        "wormation": "0.65.0",
+        "date": "2026-12-25"
+      },
+      "screenshots": [
+        {
+          "sha256": "f576c2d9a0024ad5c63b43ed328004d83aafeeccb6abc3637033c4d1f2bbc97b",
+          "thumbnailSha256": "e7dbffafdf95f16419666daca3f3563e768760af6de37cf0e32d4d88654b39b6",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Flow after a successful run: search invoices and keep ID and title",
+          "caption": "Find documents and pass them on",
+          "release": "v1.0.1"
+        },
+        {
+          "sha256": "c2958c458374be912c4c6b22a6af18e92ffe51c24545e40cc180d5d354ce3bd4",
+          "thumbnailSha256": "9df6dbc6e2488d4822973cc6eeb2e10109a376b4fb8397765498e535cb965e34",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Search invoices node open, showing connection, operation and search query",
+          "caption": "Search with the Paperless-ngx query language",
+          "release": "v1.0.1"
+        },
+        {
+          "sha256": "85badd98b101965f01d7f8c220ee8d0e4ff27cb08b23688fa28da81d5f76cee1",
+          "thumbnailSha256": "a18e4b2b601ffa60f97d459402c6fca3295f6b7c33d25e7b41f79d1886739c6a",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Output table with the IDs and titles of six invoices",
+          "caption": "Work with every document found",
+          "release": "v1.0.1"
+        }
+      ],
+      "level": "silver",
+      "checks": [
+        {
+          "rule": "tested-release",
+          "status": "done"
+        },
+        {
+          "rule": "least-access",
+          "status": "done"
+        },
+        {
+          "rule": "setup-docs",
+          "status": "done"
+        },
+        {
+          "rule": "maintainer",
+          "status": "done"
+        },
+        {
+          "rule": "automated-tests",
+          "status": "done"
+        },
+        {
+          "rule": "clear-errors",
+          "status": "done"
+        },
+        {
+          "rule": "paging",
+          "status": "done"
+        },
+        {
+          "rule": "safe-upgrades",
+          "status": "done"
+        },
+        {
+          "rule": "pickers",
+          "status": "todo",
+          "note": "Documents must be entered by ID or mapped from a list or search step"
+        },
+        {
+          "rule": "field-help",
+          "status": "todo",
+          "note": "Full Permissions is not explained in the form"
+        },
+        {
+          "rule": "example-flow",
+          "status": "todo",
+          "note": "The plugin does not include an example flow"
+        },
+        {
+          "rule": "troubleshooting",
+          "status": "todo",
+          "note": "The documentation has no section about common problems"
+        },
+        {
+          "rule": "screenshots",
+          "status": "done"
+        },
+        {
+          "rule": "all-operations",
+          "status": "done"
+        },
+        {
+          "rule": "current-sdk",
+          "status": "todo",
+          "note": "Uses plugin SDK 0.3.0"
+        },
+        {
+          "rule": "memory-limits",
+          "status": "todo",
+          "note": "Results and files near the documented limits were not tested"
+        }
+      ]
+    },
+    {
+      "package": "wordpress",
+      "name": "WordPress",
+      "summary": "Create and update posts, pages, users and media, upload images, and find categories and tags.",
+      "category": "content",
+      "kind": "plugin",
+      "repository": "wormation/plugin-wordpress",
+      "repositoryId": 1499876115,
+      "tested": {
+        "tag": "v0.3.3",
+        "bundleSha256": "2fad40bc7db887d10f2299bcccfb6ca3f4b7ab196d41decfab3b19b34c6b2156",
+        "wormation": "0.65.0",
+        "date": "2026-12-25"
+      },
+      "screenshots": [
+        {
+          "sha256": "bfa0f8f7ce84c840b20d72aebc31f0fad0abd70d69e46e9f1e7e6cc318060776",
+          "thumbnailSha256": "20d67252d4b2e2a6dc67ee306e93441aa0cb0a6a35047039c669051076431740",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Flow after a successful run: get an image, upload it to WordPress, add alt text and create a draft",
+          "caption": "Publish a post with a cover image",
+          "release": "v0.3.3"
+        },
+        {
+          "sha256": "bc0ace1513fbaaaa199886553095897eeb4afc23004debb5c741ca9544253e0d",
+          "thumbnailSha256": "0ce045d86f28d5875eb8942c1bdb30d52454627f969843d18ce05c8248b26c0c",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Create draft node open, showing connection, resource, operation and content",
+          "caption": "Choose what to create or update",
+          "release": "v0.3.3"
+        },
+        {
+          "sha256": "ed2616b137805f5c30797947c0c34f85841e98d2c09f5fa9f892022b1e8e3a10",
+          "thumbnailSha256": "404d082b5b39723f819ab6baaa90c7d060fa4a26704f8b532785c2ce9dd415a3",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Output of the Create draft node with the ID, link and status of the new post",
+          "caption": "Use the new post in the next step",
+          "release": "v0.3.3"
+        }
+      ],
+      "level": "bronze",
+      "checks": [
+        {
+          "rule": "tested-release",
+          "status": "done"
+        },
+        {
+          "rule": "least-access",
+          "status": "done"
+        },
+        {
+          "rule": "setup-docs",
+          "status": "done"
+        },
+        {
+          "rule": "maintainer",
+          "status": "done"
+        },
+        {
+          "rule": "automated-tests",
+          "status": "done"
+        },
+        {
+          "rule": "clear-errors",
+          "status": "todo",
+          "note": "Outages are reported as rejected input, and reading public posts hides a wrong password"
+        },
+        {
+          "rule": "paging",
+          "status": "done"
+        },
+        {
+          "rule": "safe-upgrades",
+          "status": "done"
+        },
+        {
+          "rule": "pickers",
+          "status": "done"
+        },
+        {
+          "rule": "field-help",
+          "status": "done"
+        },
+        {
+          "rule": "example-flow",
+          "status": "done"
+        },
+        {
+          "rule": "troubleshooting",
+          "status": "done"
+        },
+        {
+          "rule": "screenshots",
+          "status": "done"
+        },
+        {
+          "rule": "all-operations",
+          "status": "done"
+        },
+        {
+          "rule": "current-sdk",
+          "status": "done"
+        },
+        {
+          "rule": "memory-limits",
+          "status": "todo",
+          "note": "Results and files near the documented limits were not tested"
         }
       ]
     }
