@@ -26,6 +26,14 @@ committed.
 | `gitlab` | `https://gitlab.bench.test` | `API` or read-only `RO` in `gl-tokens` |
 | `commerce` | `https://commerce.bench.test` | `co-token` |
 | `nocodb` | `https://nocodb.bench.test` | `token` in `nocodb`, with the IDs of an empty table |
+| `pelican` | `https://pelican.bench.test` | `application` and `client` in `pelican`, one for each API |
+
+For Pelican, run `python3 bench/bench.py up pelican` and then `bench/setup.sh pelican`
+once. The Panel uses SQLite and an in-memory mailer. The Application key can read
+the picker sources and manage users and servers. The Client key belongs to a
+subuser who can read server lists and request a stop, without startup access.
+The Riverside node has three free ports and one assigned to a sample server.
+There is no Wings daemon. Expect provisioning and power requests to fail.
 
 `https://limit.bench.test` always answers HTTP 429 and `https://down.bench.test`
 HTTP 503. Use them to check error messages.

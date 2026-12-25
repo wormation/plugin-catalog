@@ -1,0 +1,35 @@
+{
+  "package": "pelican",
+  "name": "Pelican Panel",
+  "summary": "Manage users, nodes and allocations with the Application API. Use the Client API to check game servers and schedules. Power and file operations require Wings.",
+  "category": "development",
+  "kind": "plugin",
+  "repository": "wormation/plugin-pelican",
+  "repositoryId": 1511475331,
+  "tested": {
+    "tag": "v0.4.0",
+    "bundleSha256": "0ea3a017d58183759699b30d8b1062f2a8c9b111f562decbc4b9ee35dcf9f394",
+    "wormation": "0.65.0",
+    "date": "2026-12-25"
+  },
+  "screenshots": [
+    {
+      "sha256": "4107db6910fa9885f84036695fa0cda6f53e583887bec9cdf3eccd3ab2c27d93",
+      "thumbnailSha256": "ee832ed270d42e42df022b3c0c60176053c7cf89fab10962e03482c4d34340ff",
+      "width": 1640,
+      "height": 1160,
+      "alt": "Pelican Application API node with Node allocation, List and the node ID lookup in the editor",
+      "caption": "Choose a node to find free ports",
+      "release": "v0.4.0"
+    },
+    {
+      "sha256": "35e3ab04eb1438a13123a1a26a4114f4d13cd980eff6b48568efec5b49c646b0",
+      "thumbnailSha256": "f46202589feddbf1281da09d7abec9525c79e959eb5318bd1497459fadcc6312",
+      "width": 1640,
+      "height": 1090,
+      "alt": "Successful flow from Start through List available ports to Keep port details with the three free allocations in a table",
+      "caption": "Use the address, allocation ID and port in the next step",
+      "release": "v0.4.0"
+    }
+  ]
+}

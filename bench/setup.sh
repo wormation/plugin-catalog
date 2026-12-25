@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Prepare the test services: accounts, tokens and sample data.
-# Usage: bench/setup.sh wordpress|nextcloud|paperless|homeassistant|gitlab|commerce|nocodb …
+# Usage: bench/setup.sh wordpress|nextcloud|paperless|homeassistant|gitlab|commerce|nocodb|pelican …
 # Tokens are written to bench/.state. Run it once after "bench.py up".
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -110,6 +110,11 @@ SH
     --data "{\"username\":\"ada\",\"password\":\"$PW\"}" | tr -d '"' > .state/co-token
 }
 
+pelican() {
+  docker exec -i plugin-bench-pelican-1 php < pelican.php > .state/pelican || return 1
+  python3 -c 'import json; keys = json.load(open(".state/pelican")); assert keys["application"] and keys["client"]'
+}
+
 nocodb() {
   until_ok 120 request nocodb /api/v1/health -f
   NC_PASS="$PW" python3 - <<'PY'
@@ -133,7 +138,7 @@ PY
 pids=()
 for service in "$@"; do
   case $service in
-    wordpress|nextcloud|paperless|homeassistant|gitlab|commerce|nocodb) ;;
+    wordpress|nextcloud|paperless|homeassistant|gitlab|commerce|nocodb|pelican) ;;
     *) echo "Unknown service: $service" >&2; exit 2 ;;
   esac
   ( "$service" > ".state/$service.log" 2>&1 && echo "$service ready" || { echo "$service failed, see bench/.state/$service.log" >&2; exit 1; } ) &
