@@ -1,0 +1,44 @@
+{
+  "package": "nextcloud",
+  "name": "Nextcloud",
+  "summary": "Work with Nextcloud files, shares, Talk, Deck, calendars, contacts and users. Downloads text files only.",
+  "category": "files",
+  "kind": "plugin",
+  "repository": "wormation/plugin-nextcloud",
+  "repositoryId": 1499708353,
+  "tested": {
+    "tag": "v2.0.0",
+    "bundleSha256": "02f0321629b3d01f1decb3cc982c63026c2003e7768c54ac12dbbc96b1526ca4",
+    "wormation": "0.65.0",
+    "date": "2026-12-25"
+  },
+  "screenshots": [
+    {
+      "sha256": "4c81af02bdfd1c69ea26469ef1dd9d2c2ed65df2514d53a7198545b07b476af7",
+      "thumbnailSha256": "be3269d68543ca0da9f95a73e77d2e4948a529b54abc7d860a0e1723b684f36e",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Flow after a successful run: list a Nextcloud folder and keep two fields",
+      "caption": "List files in a folder",
+      "release": "v2.0.0"
+    },
+    {
+      "sha256": "b3bddc36b81b790020b9da7553cd4bff2e67b48318e2d275b14affc5c700b9fa",
+      "thumbnailSha256": "7773122f5a7370dda9e8af4f3247f86b9b8767a7a8f21e372cfb8eac66e40f03",
+      "width": 1600,
+      "height": 1000,
+      "alt": "List folder node open, showing connection, operation and path",
+      "caption": "Choose from file, Talk, Deck and calendar operations",
+      "release": "v2.0.0"
+    },
+    {
+      "sha256": "9661fef041d33d35adbec489b54a60f04ce928e6ccb5309b8eeeacc3c774d7d9",
+      "thumbnailSha256": "da4ee5c973c4d85e86e48f3e97559002db3ab5d307db55e88886df81bf484124",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Output table with the names and change dates of five files",
+      "caption": "Use each file in the next step",
+      "release": "v2.0.0"
+    }
+  ]
+}
