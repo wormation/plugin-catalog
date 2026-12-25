@@ -25,6 +25,9 @@ https://homeassistant.bench.test {
 https://gitlab.bench.test {
 	import service gitlab:80
 }
+https://forgejo.bench.test {
+	import service forgejo:3000
+}
 https://commerce.bench.test {
 	import service commerce:80
 }

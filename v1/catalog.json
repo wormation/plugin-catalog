@@ -202,6 +202,113 @@
       ]
     },
     {
+      "package": "forgejo",
+      "name": "Forgejo",
+      "summary": "Triage issues, review pull requests, manage repositories and releases, and transfer files on your Forgejo instance. The Federation node cannot read the instance actor on Forgejo 15.0.2.",
+      "category": "development",
+      "kind": "plugin",
+      "repository": "wormation/plugin-forgejo",
+      "repositoryId": 1499876238,
+      "tested": {
+        "tag": "v2.0.0",
+        "bundleSha256": "0829b22765abef94463e2a6a23b47e6a2d3d023239ff39c8614bfbc6dd0916a1",
+        "wormation": "0.65.0",
+        "date": "2026-12-25"
+      },
+      "screenshots": [
+        {
+          "sha256": "04b2ce2c9259e939fddba6b270762d0da56ec016a86c4f9363df0878bd109576",
+          "thumbnailSha256": "3a3385d128a02cacab62766b6b670b473396502d3348cea7356b0db719592ec7",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Forgejo List issues node with the Riverside connection and separate owner and repository fields",
+          "caption": "Choose a repository and list its issues",
+          "release": "v2.0.0"
+        },
+        {
+          "sha256": "fcd3da99eaeb459a7972d46aa39eaa7b6bf03bcdaa136e528ab9706cd8ce2bda",
+          "thumbnailSha256": "1308ffb18762c5421b5598de01749506f8c3c7ee3edde8c43660a2c822d48d6a",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Successful run showing the number, state and title of three open Forgejo issues in a table",
+          "caption": "Keep the issue details needed for review",
+          "release": "v2.0.0"
+        }
+      ],
+      "level": "silver",
+      "checks": [
+        {
+          "rule": "tested-release",
+          "status": "done"
+        },
+        {
+          "rule": "least-access",
+          "status": "done"
+        },
+        {
+          "rule": "setup-docs",
+          "status": "done"
+        },
+        {
+          "rule": "maintainer",
+          "status": "done"
+        },
+        {
+          "rule": "automated-tests",
+          "status": "done"
+        },
+        {
+          "rule": "clear-errors",
+          "status": "done"
+        },
+        {
+          "rule": "paging",
+          "status": "done"
+        },
+        {
+          "rule": "safe-upgrades",
+          "status": "done"
+        },
+        {
+          "rule": "pickers",
+          "status": "todo",
+          "note": "Issue and pull request numbers must be typed or mapped from a list."
+        },
+        {
+          "rule": "field-help",
+          "status": "todo",
+          "note": "Protected file patterns and mirror intervals lack format guidance."
+        },
+        {
+          "rule": "example-flow",
+          "status": "done"
+        },
+        {
+          "rule": "troubleshooting",
+          "status": "todo",
+          "note": "The guide covers denied lookups but lacks steps for common API failures and missing scopes."
+        },
+        {
+          "rule": "screenshots",
+          "status": "done"
+        },
+        {
+          "rule": "all-operations",
+          "status": "todo",
+          "note": "The Federation node rejected the instance actor response and only a subset of the 455 operations ran."
+        },
+        {
+          "rule": "current-sdk",
+          "status": "done"
+        },
+        {
+          "rule": "memory-limits",
+          "status": "todo",
+          "note": "Transfers near the file size limit and large result sets were not tested."
+        }
+      ]
+    },
+    {
       "package": "gitlab",
       "name": "GitLab",
       "summary": "Manage issues, merge requests, projects, repositories and pipelines, and download files and job artifacts.",
