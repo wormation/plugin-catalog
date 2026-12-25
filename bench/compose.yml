@@ -47,7 +47,7 @@ services:
     volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "./.state/tls:/bench:ro"]
     networks:
       default:
-        aliases: [wordpress.bench.test, nextcloud.bench.test, paperless.bench.test, homeassistant.bench.test, gitlab.bench.test, commerce.bench.test, nocodb.bench.test, mastodon.bench.test, limit.bench.test, down.bench.test, forgejo.bench.test, n8n.bench.test, postiz.bench.test]
+        aliases: [wordpress.bench.test, nextcloud.bench.test, paperless.bench.test, homeassistant.bench.test, gitlab.bench.test, commerce.bench.test, nocodb.bench.test, mastodon.bench.test, limit.bench.test, down.bench.test, forgejo.bench.test, n8n.bench.test, postiz.bench.test, pelican.bench.test]
       mastodon-local: {}
       postiz-local:
         aliases: [mastodon.bench.test, postiz.bench.test]
@@ -215,6 +215,32 @@ services:
       NC_ADMIN_EMAIL: ada@example.org
       NC_ADMIN_PASSWORD: ${SERVICE_PASSWORD}
       NC_DISABLE_TELE: "true"
+  pelican:
+    profiles: [pelican]
+    image: ghcr.io/pelican/panel:v1.0.1
+    environment:
+      APP_ENV: testing
+      APP_URL: https://pelican.bench.test
+      DB_CONNECTION: sqlite
+      DB_DATABASE: testing.sqlite
+      CACHE_STORE: array
+      SESSION_DRIVER: array
+      QUEUE_CONNECTION: sync
+      MAIL_MAILER: array
+    entrypoint: [sh, -ec]
+    command:
+      - |
+        umask 077
+        if [ ! -s database/testing.sqlite ]; then
+          php -r 'file_put_contents(".env", "APP_KEY=base64:".base64_encode(random_bytes(32))."\n");'
+          touch database/testing.sqlite
+          php artisan migrate --force --seed
+        fi
+        exec php -S 0.0.0.0:8000 -t public public/index.php
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit((int)!@fsockopen('127.0.0.1', 8000));"]
+      interval: 2s
+      retries: 60
   gitlab:
     profiles: [gitlab]
     image: gitlab/gitlab-ce:19.7.0-ce.0

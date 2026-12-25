@@ -43,6 +43,9 @@ https://mastodon.bench.test {
 https://postiz.bench.test {
 	import service postiz:5000
 }
+https://pelican.bench.test {
+	import service pelican:8000
+}
 # Error answers for the check of error messages.
 https://limit.bench.test {
 	tls /bench/server.crt /bench/server.key

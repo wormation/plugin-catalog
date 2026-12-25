@@ -1,0 +1,66 @@
+{
+  "tested-release": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/pelican-0.4.0.md"
+  },
+  "least-access": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/pelican-0.4.0.md#requested-access"
+  },
+  "setup-docs": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-pelican/blob/v0.4.0/README.md#set-up-a-connection"
+  },
+  "maintainer": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/docs/maintainers.md"
+  },
+  "automated-tests": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-pelican/actions/runs/51801273267"
+  },
+  "clear-errors": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/pelican-0.4.0.md#error-messages"
+  },
+  "paging": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/pelican-0.4.0.md#results"
+  },
+  "safe-upgrades": {
+    "status": "exempt",
+    "reason": "This is the first published release"
+  },
+  "pickers": {
+    "status": "todo",
+    "reason": "Application server and webhook IDs must be entered or mapped because their lists can expose sensitive values"
+  },
+  "field-help": {
+    "status": "todo",
+    "reason": "User deletion and its confirmation are incorrectly labeled Delete plugin files"
+  },
+  "example-flow": {
+    "status": "todo",
+    "reason": "The example found a free allocation but could not provision a server without Wings"
+  },
+  "troubleshooting": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-pelican/blob/v0.4.0/README.md#execution-and-safety"
+  },
+  "screenshots": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/pelican-0.4.0.md#interface"
+  },
+  "all-operations": {
+    "status": "todo",
+    "reason": "Only a subset of the 138 operations ran against Panel, with no Wings daemon"
+  },
+  "current-sdk": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-pelican/blob/v0.4.0/Cargo.toml"
+  },
+  "memory-limits": {
+    "status": "todo",
+    "reason": "Large uploads and responses near the 2 MiB limit were not tested"
+  }
+}
