@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "rules": [
+    {
+      "id": "tested-release",
+      "level": "bronze",
+      "title": "The published release passed the test checklist"
+    },
+    {
+      "id": "least-access",
+      "level": "bronze",
+      "title": "Requests only the hosts and credentials it needs"
+    },
+    {
+      "id": "setup-docs",
+      "level": "bronze",
+      "title": "Documents setup, permissions and known limits"
+    },
+    {
+      "id": "maintainer",
+      "level": "silver",
+      "title": "Has a named maintainer"
+    },
+    {
+      "id": "automated-tests",
+      "level": "silver",
+      "title": "Runs automated tests for every change"
+    },
+    {
+      "id": "clear-errors",
+      "level": "silver",
+      "title": "Explains sign-in failures, rate limits and outages"
+    },
+    {
+      "id": "paging",
+      "level": "silver",
+      "title": "Handles results that span several pages"
+    },
+    {
+      "id": "safe-upgrades",
+      "level": "silver",
+      "title": "Saved nodes keep working after an upgrade"
+    },
+    {
+      "id": "pickers",
+      "level": "gold",
+      "title": "Offers pickers where the service has IDs to choose"
+    },
+    {
+      "id": "field-help",
+      "level": "gold",
+      "title": "Explains its fields clearly"
+    },
+    {
+      "id": "example-flow",
+      "level": "gold",
+      "title": "Includes a tested example flow"
+    },
+    {
+      "id": "troubleshooting",
+      "level": "gold",
+      "title": "Documents common problems and solutions"
+    },
+    {
+      "id": "screenshots",
+      "level": "gold",
+      "title": "Shows at least two current screenshots"
+    },
+    {
+      "id": "all-operations",
+      "level": "platinum",
+      "title": "Every operation passed against a real service"
+    },
+    {
+      "id": "current-sdk",
+      "level": "platinum",
+      "title": "Uses the current stable plugin SDK"
+    },
+    {
+      "id": "memory-limits",
+      "level": "platinum",
+      "title": "Large results stay within documented memory limits"
+    }
+  ],
+  "plugins": [
+    {
+      "package": "magento-watch",
+      "name": "Magento Watch",
+      "summary": "Check Magento Open Source, Adobe Commerce and Mage-OS releases for support status and security bulletins, and download fixes.",
+      "category": "commerce",
+      "kind": "plugin",
+      "repository": "wormation/plugin-magento-watch",
+      "repositoryId": 1511398565,
+      "tested": {
+        "tag": "v0.2.0",
+        "bundleSha256": "f2b092335cb85ebced4dc2f95f8109e3091622b7ab068bc7d1db04ec4c7b3cdd",
+        "wormation": "0.65.0",
+        "date": "2026-12-25"
+      },
+      "screenshots": [
+        {
+          "sha256": "80f38718821c79a58d4ec182bb10644dd9d9ef0c303fcc96d611dfb9e1f29d2a",
+          "thumbnailSha256": "a8f6c0b4b7816415fe707849f9c4e945097aa3e70a7c2e0e75793320e46a4fbf",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Bulletin alert flow after a successful run from Start through Get security report and Filter to Log",
+          "caption": "Get alerted when a release is vulnerable",
+          "release": "v0.2.0"
+        },
+        {
+          "sha256": "19cfdc55300acc50313ccdb04800c980e58fee99876ded16d5b2f3d67b7edb9b",
+          "thumbnailSha256": "dd2f947558a5056e6b90a41b8325154e30d06100c77c4fb1c59c44805bc45fe4",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Bulletin alert flow with the Get security report node open, showing resource, operation, distribution and version",
+          "caption": "Choose what to check",
+          "release": "v0.2.0"
+        },
+        {
+          "sha256": "3d7776364ddebe9c55208d724558bf459a92e6f8f4b051e2ac725e8dc26ea639",
+          "thumbnailSha256": "b1a2a4a09edad33ea2268894d0f823c0ca412851b873fbb193e71a75f10f75b9",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Output table of the Get security report node for Magento Open Source with bulletins and CVE numbers",
+          "caption": "Work with bulletins and CVE numbers in the next step",
+          "release": "v0.2.0"
+        }
+      ],
+      "level": "bronze",
+      "checks": [
+        {
+          "rule": "tested-release",
+          "status": "done"
+        },
+        {
+          "rule": "least-access",
+          "status": "done"
+        },
+        {
+          "rule": "setup-docs",
+          "status": "done"
+        },
+        {
+          "rule": "maintainer",
+          "status": "todo",
+          "note": "The repository does not name a maintainer yet"
+        },
+        {
+          "rule": "automated-tests",
+          "status": "done"
+        },
+        {
+          "rule": "clear-errors",
+          "status": "done"
+        },
+        {
+          "rule": "paging",
+          "status": "exempt",
+          "note": "Magento Watch returns complete lists without pages"
+        },
+        {
+          "rule": "safe-upgrades",
+          "status": "exempt",
+          "note": "This is the first published release"
+        },
+        {
+          "rule": "pickers",
+          "status": "todo",
+          "note": "Bulletin and patch IDs must be entered or mapped from a list or search step"
+        },
+        {
+          "rule": "field-help",
+          "status": "done"
+        },
+        {
+          "rule": "example-flow",
+          "status": "done"
+        },
+        {
+          "rule": "troubleshooting",
+          "status": "done"
+        },
+        {
+          "rule": "screenshots",
+          "status": "done"
+        },
+        {
+          "rule": "all-operations",
+          "status": "done"
+        },
+        {
+          "rule": "current-sdk",
+          "status": "done"
+        },
+        {
+          "rule": "memory-limits",
+          "status": "todo",
+          "note": "Downloads near the 64 MiB limit were not tested"
+        }
+      ]
+    }
+  ]
+}

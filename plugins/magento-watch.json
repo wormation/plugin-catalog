@@ -1,0 +1,44 @@
+{
+  "package": "magento-watch",
+  "name": "Magento Watch",
+  "summary": "Check Magento Open Source, Adobe Commerce and Mage-OS releases for support status and security bulletins, and download fixes.",
+  "category": "commerce",
+  "kind": "plugin",
+  "repository": "wormation/plugin-magento-watch",
+  "repositoryId": 1511398565,
+  "tested": {
+    "tag": "v0.2.0",
+    "bundleSha256": "f2b092335cb85ebced4dc2f95f8109e3091622b7ab068bc7d1db04ec4c7b3cdd",
+    "wormation": "0.65.0",
+    "date": "2026-12-25"
+  },
+  "screenshots": [
+    {
+      "sha256": "80f38718821c79a58d4ec182bb10644dd9d9ef0c303fcc96d611dfb9e1f29d2a",
+      "thumbnailSha256": "a8f6c0b4b7816415fe707849f9c4e945097aa3e70a7c2e0e75793320e46a4fbf",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Bulletin alert flow after a successful run from Start through Get security report and Filter to Log",
+      "caption": "Get alerted when a release is vulnerable",
+      "release": "v0.2.0"
+    },
+    {
+      "sha256": "19cfdc55300acc50313ccdb04800c980e58fee99876ded16d5b2f3d67b7edb9b",
+      "thumbnailSha256": "dd2f947558a5056e6b90a41b8325154e30d06100c77c4fb1c59c44805bc45fe4",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Bulletin alert flow with the Get security report node open, showing resource, operation, distribution and version",
+      "caption": "Choose what to check",
+      "release": "v0.2.0"
+    },
+    {
+      "sha256": "3d7776364ddebe9c55208d724558bf459a92e6f8f4b051e2ac725e8dc26ea639",
+      "thumbnailSha256": "b1a2a4a09edad33ea2268894d0f823c0ca412851b873fbb193e71a75f10f75b9",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Output table of the Get security report node for Magento Open Source with bulletins and CVE numbers",
+      "caption": "Work with bulletins and CVE numbers in the next step",
+      "release": "v0.2.0"
+    }
+  ]
+}

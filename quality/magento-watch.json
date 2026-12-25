@@ -1,0 +1,66 @@
+{
+  "tested-release": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/magento-watch-0.2.0.md"
+  },
+  "least-access": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/magento-watch-0.2.0.md#requested-access"
+  },
+  "setup-docs": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-magento-watch/blob/v0.2.0/README.md#get-started"
+  },
+  "maintainer": {
+    "status": "todo",
+    "reason": "The repository does not name a maintainer yet"
+  },
+  "automated-tests": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-magento-watch/actions/runs/51792863702"
+  },
+  "clear-errors": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-magento-watch/blob/v0.2.0/README.md#results-and-troubleshooting"
+  },
+  "paging": {
+    "status": "exempt",
+    "reason": "Magento Watch returns complete lists without pages"
+  },
+  "safe-upgrades": {
+    "status": "exempt",
+    "reason": "This is the first published release"
+  },
+  "pickers": {
+    "status": "todo",
+    "reason": "Bulletin and patch IDs must be entered or mapped from a list or search step"
+  },
+  "field-help": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/magento-watch-0.2.0.md#interface"
+  },
+  "example-flow": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-magento-watch/blob/v0.2.0/examples.json"
+  },
+  "troubleshooting": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-magento-watch/blob/v0.2.0/README.md#results-and-troubleshooting"
+  },
+  "screenshots": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/magento-watch-0.2.0.md#interface"
+  },
+  "all-operations": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-magento-watch/actions/runs/51791383425"
+  },
+  "current-sdk": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-magento-watch/blob/v0.2.0/Cargo.toml"
+  },
+  "memory-limits": {
+    "status": "todo",
+    "reason": "Downloads near the 64 MiB limit were not tested"
+  }
+}

@@ -1,0 +1,26 @@
+name: Check catalog
+on:
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv run tests/test_catalog.py
+      - run: uv run catalog.py check
+      - name: Compare changed entries with their releases
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          git cat-file -e "$BASE^{commit}" 2>/dev/null || BASE=$(git hash-object -t tree /dev/null)
+          mapfile -t packages < <(git diff --name-only --diff-filter=d "$BASE" HEAD -- plugins quality | sed -E 's|.*/||; s|\.json$||' | sort -u)
+          if ((${#packages[@]})); then uv run catalog.py verify "${packages[@]}"; fi

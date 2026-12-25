@@ -1,0 +1,18 @@
+[
+  {"id": "tested-release", "level": "bronze", "title": "The published release passed the test checklist"},
+  {"id": "least-access", "level": "bronze", "title": "Requests only the hosts and credentials it needs"},
+  {"id": "setup-docs", "level": "bronze", "title": "Documents setup, permissions and known limits"},
+  {"id": "maintainer", "level": "silver", "title": "Has a named maintainer"},
+  {"id": "automated-tests", "level": "silver", "title": "Runs automated tests for every change"},
+  {"id": "clear-errors", "level": "silver", "title": "Explains sign-in failures, rate limits and outages"},
+  {"id": "paging", "level": "silver", "title": "Handles results that span several pages"},
+  {"id": "safe-upgrades", "level": "silver", "title": "Saved nodes keep working after an upgrade"},
+  {"id": "pickers", "level": "gold", "title": "Offers pickers where the service has IDs to choose"},
+  {"id": "field-help", "level": "gold", "title": "Explains its fields clearly"},
+  {"id": "example-flow", "level": "gold", "title": "Includes a tested example flow"},
+  {"id": "troubleshooting", "level": "gold", "title": "Documents common problems and solutions"},
+  {"id": "screenshots", "level": "gold", "title": "Shows at least two current screenshots"},
+  {"id": "all-operations", "level": "platinum", "title": "Every operation passed against a real service"},
+  {"id": "current-sdk", "level": "platinum", "title": "Uses the current stable plugin SDK"},
+  {"id": "memory-limits", "level": "platinum", "title": "Large results stay within documented memory limits"}
+]
