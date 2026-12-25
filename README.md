@@ -1,7 +1,7 @@
 # Wormation plugin catalog
 
 Plugins that the Wormation team has tested. Wormation shows them under
-**Settings → Plugins → Curated**, with a [quality level](docs/quality.md) and
+**Settings → Plugins → Plugin catalog**, with a [quality level](docs/quality.md) and
 screenshots.
 
 This repository holds descriptions and images only. Plugins are still downloaded
@@ -30,8 +30,9 @@ directory for a breaking change.
 
 ## Test a release
 
-1. Install the published release through the Marketplace on a stock Wormation
-   release.
+1. Install the published release on a stock Wormation release: through the
+   Marketplace, or by uploading the file from the GitHub release page after
+   comparing its SHA-256.
 2. Compare the requested hosts, credentials and lookups with the plugin's
    purpose.
 3. Run a representative read and, where offered, a write or trigger against the
@@ -39,6 +40,13 @@ directory for a breaking change.
    credential.
 4. Record the environment, results and known gaps in `records/`. Leave out
    secrets and account details.
+
+Coding agents can follow the [verify-plugin skill](.agents/skills/verify-plugin/SKILL.md).
+Its script lists what a release contains and requests:
+
+```sh
+uv run .agents/skills/verify-plugin/scripts/facts.py wormation/plugin-wordpress
+```
 
 ## Add or update a plugin
 
