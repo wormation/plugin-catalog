@@ -26,6 +26,7 @@ committed.
 | `gitlab` | `https://gitlab.bench.test` | `API` or read-only `RO` in `gl-tokens` |
 | `commerce` | `https://commerce.bench.test` | `co-token` |
 | `nocodb` | `https://nocodb.bench.test` | `token` in `nocodb`, with the IDs of an empty table |
+| `mastodon` | `https://mastodon.bench.test` | `ada` reads and `bea` publishes (see below) |
 
 `https://limit.bench.test` always answers HTTP 429 and `https://down.bench.test`
 HTTP 503. Use them to check error messages.
@@ -39,3 +40,37 @@ share one session.
 
 Pin a new version in `compose.yml` when you test against a newer service, and name
 that version in the test record.
+
+## Mastodon
+
+Run `python3 bench/bench.py up mastodon` and `bench/setup.sh mastodon` once on a
+fresh bench. The web service, PostgreSQL and Redis share an internal network.
+Only the HTTPS proxy connects it to the bench. No federation jobs run.
+
+Setup creates two confirmed users with `tootctl` and 45 public posts by `ada`.
+Both tokens have `read:accounts` for **Test connection**. Only `ada` has
+`read:statuses` and only `bea` has `write:statuses`. Keep the tokens in the
+disposable database. After installing the plugin, use this in a Python test
+from the repository root (`plugin` is the result of `install` or the first
+value returned by `upload`):
+
+```python
+from bench import bench
+
+rows = bench.compose("exec", "-T", "mastodon-db", "psql", "-U", "mastodon", "-Atc", """
+    SELECT a.username, t.token FROM oauth_access_tokens t
+    JOIN users u ON u.id = t.resource_owner_id
+    JOIN accounts a ON a.id = u.account_id
+    WHERE t.revoked_at IS NULL
+""")
+credentials = {}
+for row in rows.splitlines():
+    user, token = row.split("|", 1)
+    credentials[user] = bench.credential(plugin, "Mastodon account", f"Mastodon {user}",
+                                        origin="https://mastodon.bench.test", token=token)
+```
+
+Look up `ada`, list 40 statuses and pass the last ID as **Max ID** to get the
+remaining five. For writes, check `text`, `visibility`, `spoiler_text` and
+`in_reply_to_id` in the `statuses` table. `python3 bench/bench.py down` removes
+the database, tokens and posts.

@@ -552,6 +552,113 @@
       ]
     },
     {
+      "package": "mastodon",
+      "name": "Mastodon",
+      "summary": "Look up accounts, read posts and publish text updates or replies on your Mastodon instance. Choose an audience and add a content warning.",
+      "category": "communication",
+      "kind": "plugin",
+      "icon": "globe",
+      "repository": "wormation/plugin-mastodon",
+      "repositoryId": 1509933692,
+      "tested": {
+        "tag": "v0.1.0",
+        "bundleSha256": "da0f5e628ffdb551f1ff7634a54bf9c170a6f6ec8c947e8e69e568a07b5b345d",
+        "wormation": "0.65.0",
+        "date": "2026-12-25"
+      },
+      "screenshots": [
+        {
+          "sha256": "f10d1d0f27275d351dc67e07b09176a2d0aa9485349e7fd9cf2cd20e965ebce3",
+          "thumbnailSha256": "eb087e3aab80db53928d5d472fbe9e68d7a5040c9ff378cd6907ba778e51fca1",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Mastodon Publish set to Followers only with a content warning and an idempotency key",
+          "caption": "Share tasting notes with followers",
+          "release": "v0.1.0"
+        },
+        {
+          "sha256": "191a612696582a3d8b2a9cf8e1e1e2a83b54c7cbdbcbd7ab2f7aaa95f5436988",
+          "thumbnailSha256": "862939ee36a8c6e2252f84729b4d527e1d911e5b1d838b66928e731a55919e4d",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Successful Mastodon flow with an output table showing the author, status ID, visibility and content warning",
+          "caption": "Keep the post ID for a follow-up reply",
+          "release": "v0.1.0"
+        }
+      ],
+      "level": "silver",
+      "checks": [
+        {
+          "rule": "tested-release",
+          "status": "done"
+        },
+        {
+          "rule": "least-access",
+          "status": "done"
+        },
+        {
+          "rule": "setup-docs",
+          "status": "done"
+        },
+        {
+          "rule": "maintainer",
+          "status": "done"
+        },
+        {
+          "rule": "automated-tests",
+          "status": "done"
+        },
+        {
+          "rule": "clear-errors",
+          "status": "done"
+        },
+        {
+          "rule": "paging",
+          "status": "done"
+        },
+        {
+          "rule": "safe-upgrades",
+          "status": "exempt",
+          "note": "This is the first published release"
+        },
+        {
+          "rule": "pickers",
+          "status": "todo",
+          "note": "Enter account and status IDs by hand or map them from a previous step"
+        },
+        {
+          "rule": "field-help",
+          "status": "done"
+        },
+        {
+          "rule": "example-flow",
+          "status": "done"
+        },
+        {
+          "rule": "troubleshooting",
+          "status": "done"
+        },
+        {
+          "rule": "screenshots",
+          "status": "done"
+        },
+        {
+          "rule": "all-operations",
+          "status": "done"
+        },
+        {
+          "rule": "current-sdk",
+          "status": "todo",
+          "note": "Uses plugin SDK 0.4.0; the current version is 0.6.0"
+        },
+        {
+          "rule": "memory-limits",
+          "status": "todo",
+          "note": "Listing 40 statuses for each of 200 inputs exhausted the worker’s WebAssembly fuel. Split large batches."
+        }
+      ]
+    },
+    {
       "package": "nextcloud",
       "name": "Nextcloud",
       "summary": "Work with Nextcloud files, shares, Talk, Deck, calendars, contacts and users. Downloads text files only.",

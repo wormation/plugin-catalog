@@ -31,6 +31,9 @@ https://commerce.bench.test {
 https://nocodb.bench.test {
 	import service nocodb:8080
 }
+https://mastodon.bench.test {
+	import service mastodon:3000
+}
 # Error answers for the check of error messages.
 https://limit.bench.test {
 	tls /bench/server.crt /bench/server.key

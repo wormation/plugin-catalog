@@ -1,0 +1,66 @@
+{
+  "tested-release": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/mastodon-0.1.0.md"
+  },
+  "least-access": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/mastodon-0.1.0.md#requested-access"
+  },
+  "setup-docs": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-mastodon/blob/v0.1.0/README.md#install-and-connect"
+  },
+  "maintainer": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/docs/maintainers.md"
+  },
+  "automated-tests": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-mastodon/actions/runs/51563224651"
+  },
+  "clear-errors": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/mastodon-0.1.0.md#failures"
+  },
+  "paging": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/mastodon-0.1.0.md#results"
+  },
+  "safe-upgrades": {
+    "status": "exempt",
+    "reason": "This is the first published release"
+  },
+  "pickers": {
+    "status": "todo",
+    "reason": "Enter account and status IDs by hand or map them from a previous step"
+  },
+  "field-help": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/mastodon-0.1.0.md#interface"
+  },
+  "example-flow": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/mastodon-0.1.0.md#results"
+  },
+  "troubleshooting": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-mastodon/blob/v0.1.0/README.md#publish-and-reply"
+  },
+  "screenshots": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/mastodon-0.1.0.md#interface"
+  },
+  "all-operations": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/mastodon-0.1.0.md#results"
+  },
+  "current-sdk": {
+    "status": "todo",
+    "reason": "Uses plugin SDK 0.4.0; the current version is 0.6.0"
+  },
+  "memory-limits": {
+    "status": "todo",
+    "reason": "Listing 40 statuses for each of 200 inputs exhausted the worker’s WebAssembly fuel. Split large batches."
+  }
+}

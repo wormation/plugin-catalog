@@ -68,6 +68,9 @@ def prepare():
     values = dict(WORMATION_VERSION=VERSION, POSTGRES_PASSWORD=secrets.token_hex(16), SERVICE_PASSWORD="Bench-" + secrets.token_hex(12),
                   WORMATION_BOOTSTRAP_ADMIN_EMAIL=EMAIL, WORMATION_BOOTSTRAP_ADMIN_PASSWORD=secrets.token_hex(16),
                   WORMATION_CREDENTIALS_PUBLIC_KEY=keys[0], WORMATION_CREDENTIALS_PRIVATE_KEY=keys[1])
+    for key in ("SECRET_KEY_BASE", "ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY",
+                "ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY", "ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT"):
+        values[f"MASTODON_{key}"] = secrets.token_hex(32)
     (STATE / "env").write_text("".join(f"{k}={v}\n" for k, v in values.items()))
 
 
