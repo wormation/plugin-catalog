@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Prepare the test services: accounts, tokens and sample data.
-# Usage: bench/setup.sh wordpress|nextcloud|paperless|homeassistant|gitlab|commerce|nocodb|forgejo|pelican …
+# Usage: bench/setup.sh wordpress|nextcloud|paperless|homeassistant|gitlab|commerce|nocodb|forgejo|n8n|pelican …
 # Tokens are written to bench/.state. Run it once after "bench.py up".
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -142,6 +142,11 @@ forgejo() {
   post repos/team/tools/wiki/new '{"title":"Home","content_base64":"SGVsbG8K","message":"Start wiki"}'
 }
 
+n8n() {
+  until_ok 120 request n8n /healthz/readiness -f
+  python3 n8n.py
+}
+
 nocodb() {
   until_ok 120 request nocodb /api/v1/health -f
   NC_PASS="$PW" python3 - <<'PY'
@@ -165,7 +170,7 @@ PY
 pids=()
 for service in "$@"; do
   case $service in
-    wordpress|nextcloud|paperless|homeassistant|gitlab|commerce|nocodb|forgejo|pelican) ;;
+    wordpress|nextcloud|paperless|homeassistant|gitlab|commerce|nocodb|forgejo|n8n|pelican) ;;
     *) echo "Unknown service: $service" >&2; exit 2 ;;
   esac
   ( "$service" > ".state/$service.log" 2>&1 && echo "$service ready" || { echo "$service failed, see bench/.state/$service.log" >&2; exit 1; } ) &

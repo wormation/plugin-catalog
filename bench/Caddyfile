@@ -9,6 +9,9 @@
 https://wordpress.bench.test {
 	import service wordpress:80
 }
+https://n8n.bench.test {
+	import service n8n:5678
+}
 https://nextcloud.bench.test {
 	import service nextcloud:80
 }
