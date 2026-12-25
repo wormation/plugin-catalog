@@ -24,6 +24,7 @@ committed.
 | `paperless` | `https://paperless.bench.test` | `pl-token`, or `ada` with `SERVICE_PASSWORD` in `env` |
 | `homeassistant` | `https://homeassistant.bench.test` | `ha-token` |
 | `gitlab` | `https://gitlab.bench.test` | `API` or read-only `RO` in `gl-tokens` |
+| `forgejo` | `https://forgejo.bench.test` | `fj-work` for repository checks, `fj-read` for missing scope, `fj-admin` for administration reads, `fj-extra` for notifications and the ActivityPub actor |
 | `commerce` | `https://commerce.bench.test` | `co-token` |
 | `nocodb` | `https://nocodb.bench.test` | `token` in `nocodb`, with the IDs of an empty table |
 
