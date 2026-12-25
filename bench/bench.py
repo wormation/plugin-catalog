@@ -231,6 +231,7 @@ def main():
     if command == "up":
         up(rest)
     elif command == "down" and (STATE / "env").exists():
+        sh("docker", "rm", "-f", "plugin-bench-runner", check=False)
         compose("down", "--volumes", "--remove-orphans")
         shutil.rmtree(STATE)
     else:

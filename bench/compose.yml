@@ -47,11 +47,11 @@ services:
     volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "./.state/tls:/bench:ro"]
     networks:
       default:
-        aliases: [wordpress.bench.test, nextcloud.bench.test, paperless.bench.test, homeassistant.bench.test, gitlab.bench.test, commerce.bench.test]
+        aliases: [wordpress.bench.test, nextcloud.bench.test, paperless.bench.test, homeassistant.bench.test, gitlab.bench.test, commerce.bench.test, limit.bench.test, down.bench.test]
 
   wordpress:
     profiles: [wordpress]
-    image: wordpress:php8.3-apache
+    image: wordpress:7.2-php8.3-apache
     depends_on: { wordpress-db: { condition: service_healthy } }
     environment: { WORDPRESS_DB_HOST: wordpress-db, WORDPRESS_DB_USER: root, WORDPRESS_DB_PASSWORD: bench, WORDPRESS_DB_NAME: wordpress }
     volumes: [wordpress:/var/www/html]
@@ -62,7 +62,7 @@ services:
     healthcheck: { test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"], interval: 2s, retries: 60 }
   nextcloud:
     profiles: [nextcloud]
-    image: nextcloud:32-apache
+    image: nextcloud:32.0.15-apache
     environment:
       SQLITE_DATABASE: nextcloud
       NEXTCLOUD_ADMIN_USER: ada
@@ -72,7 +72,7 @@ services:
       OVERWRITEHOST: nextcloud.bench.test
   paperless:
     profiles: [paperless]
-    image: ghcr.io/paperless-ngx/paperless-ngx:latest
+    image: ghcr.io/paperless-ngx/paperless-ngx:3.6.3
     depends_on: [paperless-redis]
     environment:
       PAPERLESS_REDIS: redis://paperless-redis:6379
@@ -86,11 +86,11 @@ services:
     image: redis:7-alpine
   homeassistant:
     profiles: [homeassistant]
-    image: ghcr.io/home-assistant/home-assistant:stable
+    image: ghcr.io/home-assistant/home-assistant:2026.12.3
     volumes: ["./homeassistant.yaml:/config/configuration.yaml:ro"]
   gitlab:
     profiles: [gitlab]
-    image: gitlab/gitlab-ce:latest
+    image: gitlab/gitlab-ce:19.7.0-ce.0
     shm_size: 256m
     environment:
       GITLAB_ROOT_PASSWORD: ${SERVICE_PASSWORD}

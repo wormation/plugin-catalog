@@ -28,3 +28,13 @@ https://gitlab.bench.test {
 https://commerce.bench.test {
 	import service commerce:80
 }
+# Error answers for the check of error messages.
+https://limit.bench.test {
+	tls /bench/server.crt /bench/server.key
+	header Retry-After 60
+	respond "Too many requests" 429
+}
+https://down.bench.test {
+	tls /bench/server.crt /bench/server.key
+	respond "Down for maintenance" 503
+}
