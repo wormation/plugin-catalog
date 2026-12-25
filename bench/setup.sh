@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Prepare the test services: accounts, tokens and sample data.
-# Usage: bench/setup.sh wordpress|nextcloud|paperless|homeassistant|gitlab|commerce|nocodb|forgejo|n8n|pelican …
+# Usage: bench/setup.sh wordpress|nextcloud|paperless|homeassistant|gitlab|commerce|nocodb|forgejo|n8n|mastodon|pelican …
 # Tokens are written to bench/.state. Run it once after "bench.py up".
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -110,6 +110,30 @@ SH
     --data "{\"username\":\"ada\",\"password\":\"$PW\"}" | tr -d '"' > .state/co-token
 }
 
+mastodon() {
+  local user
+  for user in ada bea; do
+    # The internal network has no public MX records.
+    docker exec -e EMAIL_DOMAIN_ALLOWLIST=example.org plugin-bench-mastodon-1 bin/tootctl accounts create "$user" \
+      --email="$user@example.org" --confirmed --approve >/dev/null || return 1
+  done
+  docker exec -i plugin-bench-mastodon-1 bundle exec rails runner - <<'RUBY'
+reader = Account.find_local('ada')
+publisher = Account.find_local('bea')
+45.times do |i|
+  PostStatusService.new.call(reader, text: "Riverside Coffee: tasting note #{i + 1}", visibility: :public)
+end
+raise 'Missing sample posts' unless reader.statuses.count == 45
+[[reader, 'read:accounts read:statuses'], [publisher, 'read:accounts write:statuses']].each do |account, scopes|
+  user = account.user
+  raise 'Inactive test user' unless user.confirmed? && user.approved?
+  app = Doorkeeper::Application.create!(name: "Bench #{account.username}", owner: user,
+    redirect_uri: 'urn:ietf:wg:oauth:2.0:oob', scopes: scopes)
+  Doorkeeper::AccessToken.create!(application: app, resource_owner_id: user.id, scopes: scopes)
+end
+RUBY
+}
+
 pelican() {
   docker exec -i plugin-bench-pelican-1 php < pelican.php > .state/pelican || return 1
   python3 -c 'import json; keys = json.load(open(".state/pelican")); assert keys["application"] and keys["client"]'
@@ -170,7 +194,7 @@ PY
 pids=()
 for service in "$@"; do
   case $service in
-    wordpress|nextcloud|paperless|homeassistant|gitlab|commerce|nocodb|forgejo|n8n|pelican) ;;
+    wordpress|nextcloud|paperless|homeassistant|gitlab|commerce|nocodb|forgejo|n8n|mastodon|pelican) ;;
     *) echo "Unknown service: $service" >&2; exit 2 ;;
   esac
   ( "$service" > ".state/$service.log" 2>&1 && echo "$service ready" || { echo "$service failed, see bench/.state/$service.log" >&2; exit 1; } ) &

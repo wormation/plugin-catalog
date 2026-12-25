@@ -37,6 +37,12 @@ https://commerce.bench.test {
 https://nocodb.bench.test {
 	import service nocodb:8080
 }
+https://mastodon.bench.test {
+	import service mastodon:3000
+}
+https://postiz.bench.test {
+	import service postiz:5000
+}
 https://pelican.bench.test {
 	import service pelican:8000
 }

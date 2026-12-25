@@ -765,6 +765,113 @@
       ]
     },
     {
+      "package": "mastodon",
+      "name": "Mastodon",
+      "summary": "Look up accounts, read posts and publish text updates or replies on your Mastodon instance. Choose an audience and add a content warning.",
+      "category": "communication",
+      "kind": "plugin",
+      "icon": "globe",
+      "repository": "wormation/plugin-mastodon",
+      "repositoryId": 1509933692,
+      "tested": {
+        "tag": "v0.1.0",
+        "bundleSha256": "da0f5e628ffdb551f1ff7634a54bf9c170a6f6ec8c947e8e69e568a07b5b345d",
+        "wormation": "0.65.0",
+        "date": "2026-12-25"
+      },
+      "screenshots": [
+        {
+          "sha256": "f10d1d0f27275d351dc67e07b09176a2d0aa9485349e7fd9cf2cd20e965ebce3",
+          "thumbnailSha256": "eb087e3aab80db53928d5d472fbe9e68d7a5040c9ff378cd6907ba778e51fca1",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Mastodon Publish set to Followers only with a content warning and an idempotency key",
+          "caption": "Share tasting notes with followers",
+          "release": "v0.1.0"
+        },
+        {
+          "sha256": "191a612696582a3d8b2a9cf8e1e1e2a83b54c7cbdbcbd7ab2f7aaa95f5436988",
+          "thumbnailSha256": "862939ee36a8c6e2252f84729b4d527e1d911e5b1d838b66928e731a55919e4d",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Successful Mastodon flow with an output table showing the author, status ID, visibility and content warning",
+          "caption": "Keep the post ID for a follow-up reply",
+          "release": "v0.1.0"
+        }
+      ],
+      "level": "silver",
+      "checks": [
+        {
+          "rule": "tested-release",
+          "status": "done"
+        },
+        {
+          "rule": "least-access",
+          "status": "done"
+        },
+        {
+          "rule": "setup-docs",
+          "status": "done"
+        },
+        {
+          "rule": "maintainer",
+          "status": "done"
+        },
+        {
+          "rule": "automated-tests",
+          "status": "done"
+        },
+        {
+          "rule": "clear-errors",
+          "status": "done"
+        },
+        {
+          "rule": "paging",
+          "status": "done"
+        },
+        {
+          "rule": "safe-upgrades",
+          "status": "exempt",
+          "note": "This is the first published release"
+        },
+        {
+          "rule": "pickers",
+          "status": "todo",
+          "note": "Enter account and status IDs by hand or map them from a previous step"
+        },
+        {
+          "rule": "field-help",
+          "status": "done"
+        },
+        {
+          "rule": "example-flow",
+          "status": "done"
+        },
+        {
+          "rule": "troubleshooting",
+          "status": "done"
+        },
+        {
+          "rule": "screenshots",
+          "status": "done"
+        },
+        {
+          "rule": "all-operations",
+          "status": "done"
+        },
+        {
+          "rule": "current-sdk",
+          "status": "todo",
+          "note": "Uses plugin SDK 0.4.0; the current version is 0.6.0"
+        },
+        {
+          "rule": "memory-limits",
+          "status": "todo",
+          "note": "Listing 40 statuses for each of 200 inputs exhausted the worker’s WebAssembly fuel. Split large batches."
+        }
+      ]
+    },
+    {
       "package": "n8n",
       "name": "n8n",
       "summary": "Manage n8n workflows, investigate failed executions and update data tables. Some administrative actions require a paid n8n license.",
@@ -1326,6 +1433,114 @@
           "rule": "memory-limits",
           "status": "todo",
           "note": "Large uploads and responses near the 2 MiB limit were not tested"
+        }
+      ]
+    },
+    {
+      "package": "postiz",
+      "name": "Postiz",
+      "summary": "Schedule one text post at a time on a connected Postiz channel. Use the approved branch of an Approval node to review each post before scheduling.",
+      "category": "communication",
+      "kind": "plugin",
+      "repository": "wormation/plugin-postiz",
+      "repositoryId": 1499876040,
+      "tested": {
+        "tag": "v0.1.1",
+        "bundleSha256": "8b79b21fe01f71948e4e8fac03fe9e3982c23288f9bad60f2e4932cee95bfa43",
+        "wormation": "0.65.0",
+        "date": "2026-12-25"
+      },
+      "screenshots": [
+        {
+          "sha256": "778268b178cc476e6a3ca0bf728f983d3ba2652da7519dfb6c2e6a0cb328d039",
+          "thumbnailSha256": "77ec85d89d2dc96b9bda0458270f56fec11129bf28c1002706dfc46454806b15",
+          "width": 1740,
+          "height": 1120,
+          "alt": "Schedule post node on the approved branch with a Postiz connection and channel ID",
+          "caption": "Schedule a post after approval",
+          "release": "v0.1.1"
+        },
+        {
+          "sha256": "c60f62fe65ac8c926b0596cea0145f1986b2c4e43b9d5eea7acba099e4184bb9",
+          "thumbnailSha256": "9cf541de31c9105ce184558abfcf5868d53ed20423db12dea4fee31bb9a27fa8",
+          "width": 1740,
+          "height": 1120,
+          "alt": "Post receipt showing the scheduled post ID and UTC time after approval",
+          "caption": "Use the post ID and time in the next step",
+          "release": "v0.1.1"
+        }
+      ],
+      "level": "silver",
+      "checks": [
+        {
+          "rule": "tested-release",
+          "status": "done"
+        },
+        {
+          "rule": "least-access",
+          "status": "done"
+        },
+        {
+          "rule": "setup-docs",
+          "status": "done"
+        },
+        {
+          "rule": "maintainer",
+          "status": "done"
+        },
+        {
+          "rule": "automated-tests",
+          "status": "done"
+        },
+        {
+          "rule": "clear-errors",
+          "status": "done"
+        },
+        {
+          "rule": "paging",
+          "status": "exempt",
+          "note": "Schedule post handles one item and offers no paged reads."
+        },
+        {
+          "rule": "safe-upgrades",
+          "status": "done"
+        },
+        {
+          "rule": "pickers",
+          "status": "todo",
+          "note": "The channel ID must be copied from Postiz."
+        },
+        {
+          "rule": "field-help",
+          "status": "todo",
+          "note": "The integration ID field lacks instructions for finding the channel."
+        },
+        {
+          "rule": "example-flow",
+          "status": "done"
+        },
+        {
+          "rule": "troubleshooting",
+          "status": "todo",
+          "note": "The guide covers uncertain scheduling outcomes but lacks steps for API key errors and rate limits."
+        },
+        {
+          "rule": "screenshots",
+          "status": "done"
+        },
+        {
+          "rule": "all-operations",
+          "status": "done"
+        },
+        {
+          "rule": "current-sdk",
+          "status": "todo",
+          "note": "The release uses SDK 0.3.0. The stable version on the test date was 0.6.0."
+        },
+        {
+          "rule": "memory-limits",
+          "status": "todo",
+          "note": "Large account lists and long posts were not tested."
         }
       ]
     },
