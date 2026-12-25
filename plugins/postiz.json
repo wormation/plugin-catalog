@@ -1,0 +1,35 @@
+{
+  "package": "postiz",
+  "name": "Postiz",
+  "summary": "Schedule one text post at a time on a connected Postiz channel. Use the approved branch of an Approval node to review each post before scheduling.",
+  "category": "communication",
+  "kind": "plugin",
+  "repository": "wormation/plugin-postiz",
+  "repositoryId": 1499876040,
+  "tested": {
+    "tag": "v0.1.1",
+    "bundleSha256": "8b79b21fe01f71948e4e8fac03fe9e3982c23288f9bad60f2e4932cee95bfa43",
+    "wormation": "0.65.0",
+    "date": "2026-12-25"
+  },
+  "screenshots": [
+    {
+      "sha256": "778268b178cc476e6a3ca0bf728f983d3ba2652da7519dfb6c2e6a0cb328d039",
+      "thumbnailSha256": "77ec85d89d2dc96b9bda0458270f56fec11129bf28c1002706dfc46454806b15",
+      "width": 1740,
+      "height": 1120,
+      "alt": "Schedule post node on the approved branch with a Postiz connection and channel ID",
+      "caption": "Schedule a post after approval",
+      "release": "v0.1.1"
+    },
+    {
+      "sha256": "c60f62fe65ac8c926b0596cea0145f1986b2c4e43b9d5eea7acba099e4184bb9",
+      "thumbnailSha256": "9cf541de31c9105ce184558abfcf5868d53ed20423db12dea4fee31bb9a27fa8",
+      "width": 1740,
+      "height": 1120,
+      "alt": "Post receipt showing the scheduled post ID and UTC time after approval",
+      "caption": "Use the post ID and time in the next step",
+      "release": "v0.1.1"
+    }
+  ]
+}
