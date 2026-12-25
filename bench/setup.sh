@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Prepare the test services: accounts, tokens and sample data.
-# Usage: bench/setup.sh wordpress|nextcloud|paperless|homeassistant|gitlab|commerce …
+# Usage: bench/setup.sh wordpress|nextcloud|paperless|homeassistant|gitlab|commerce|nocodb …
 # Tokens are written to bench/.state. Run it once after "bench.py up".
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -110,11 +110,30 @@ SH
     --data "{\"username\":\"ada\",\"password\":\"$PW\"}" | tr -d '"' > .state/co-token
 }
 
+nocodb() {
+  until_ok 120 request nocodb /api/v1/health -f
+  NC_PASS="$PW" python3 - <<'PY'
+import json, os, subprocess
+login = ""
+def api(path, **body):
+    out = subprocess.run(["curl", "-sf", "--cacert", ".state/tls/ca.crt", "--resolve", "nocodb.bench.test:18443:127.0.0.1",
+                          "-H", "Content-Type: application/json", "-H", "@-", "--data", json.dumps(body),
+                          "https://nocodb.bench.test:18443" + path], input=login, text=True, capture_output=True, check=True).stdout
+    return json.loads(out)
+login = "xc-auth: " + api("/api/v1/auth/user/signin", email="ada@example.org", password=os.environ["NC_PASS"])["token"]
+base = api("/api/v2/meta/bases", title="Riverside")["id"]
+columns = [dict(title="Title", uidt="SingleLineText", pv=True), dict(title="City", uidt="SingleLineText"), dict(title="Cups", uidt="Number")]
+table = api(f"/api/v2/meta/bases/{base}/tables", table_name="Orders", title="Orders", columns=columns)["id"]
+with open(".state/nocodb", "w") as file:
+    file.write(json.dumps(dict(base=base, table=table, token=api("/api/v1/tokens", description="bench")["token"])))
+PY
+}
+
 (($#)) || { sed -n '2,4p' "$0"; exit 2; }
 pids=()
 for service in "$@"; do
   case $service in
-    wordpress|nextcloud|paperless|homeassistant|gitlab|commerce) ;;
+    wordpress|nextcloud|paperless|homeassistant|gitlab|commerce|nocodb) ;;
     *) echo "Unknown service: $service" >&2; exit 2 ;;
   esac
   ( "$service" > ".state/$service.log" 2>&1 && echo "$service ready" || { echo "$service failed, see bench/.state/$service.log" >&2; exit 1; } ) &

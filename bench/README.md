@@ -25,6 +25,7 @@ committed.
 | `homeassistant` | `https://homeassistant.bench.test` | `ha-token` |
 | `gitlab` | `https://gitlab.bench.test` | `API` or read-only `RO` in `gl-tokens` |
 | `commerce` | `https://commerce.bench.test` | `co-token` |
+| `nocodb` | `https://nocodb.bench.test` | `token` in `nocodb`, with the IDs of an empty table |
 
 `https://limit.bench.test` always answers HTTP 429 and `https://down.bench.test`
 HTTP 503. Use them to check error messages.
