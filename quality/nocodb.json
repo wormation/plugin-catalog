@@ -1,0 +1,66 @@
+{
+  "tested-release": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/nocodb-0.1.1.md"
+  },
+  "least-access": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/nocodb-0.1.1.md#requested-access"
+  },
+  "setup-docs": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-nocodb/blob/v0.1.1/README.md"
+  },
+  "maintainer": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/docs/maintainers.md"
+  },
+  "automated-tests": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-nocodb/actions/runs/50565679274"
+  },
+  "clear-errors": {
+    "status": "todo",
+    "reason": "Rate limits, outages and rejected values show only the HTTP status"
+  },
+  "paging": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/nocodb-0.1.1.md#results"
+  },
+  "safe-upgrades": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/nocodb-0.1.1.md#results"
+  },
+  "pickers": {
+    "status": "todo",
+    "reason": "Base, table and field names must be entered by hand"
+  },
+  "field-help": {
+    "status": "todo",
+    "reason": "Fields such as Writable fields and Record fields have no explanation"
+  },
+  "example-flow": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-nocodb/blob/v0.1.1/smoke.json"
+  },
+  "troubleshooting": {
+    "status": "todo",
+    "reason": "The documentation has no section about common problems"
+  },
+  "screenshots": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/nocodb-0.1.1.md#interface"
+  },
+  "all-operations": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/nocodb-0.1.1.md#results"
+  },
+  "current-sdk": {
+    "status": "todo",
+    "reason": "Uses plugin SDK 0.3.0"
+  },
+  "memory-limits": {
+    "status": "todo",
+    "reason": "Results and files near the documented limits were not tested"
+  }
+}
