@@ -1,0 +1,66 @@
+{
+  "tested-release": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/n8n-0.1.2.md"
+  },
+  "least-access": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/n8n-0.1.2.md#requested-access"
+  },
+  "setup-docs": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-n8n/blob/v0.1.2/README.md#connect"
+  },
+  "maintainer": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/docs/maintainers.md"
+  },
+  "automated-tests": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-n8n/actions/runs/51788529576"
+  },
+  "clear-errors": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/n8n-0.1.2.md#errors"
+  },
+  "paging": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/n8n-0.1.2.md#results"
+  },
+  "safe-upgrades": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/n8n-0.1.2.md#results"
+  },
+  "pickers": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/n8n-0.1.2.md#interface"
+  },
+  "field-help": {
+    "status": "todo",
+    "reason": "The form does not explain the JSON expected in Rules for policy changes or Payload for project execution limits"
+  },
+  "example-flow": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/n8n-0.1.2.md#results"
+  },
+  "troubleshooting": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-n8n/blob/v0.1.2/README.md#compatibility"
+  },
+  "screenshots": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/n8n-0.1.2.md#interface"
+  },
+  "all-operations": {
+    "status": "todo",
+    "reason": "Only a subset of the 221 operations was tested. Promotions, execution limits and policies require a license"
+  },
+  "current-sdk": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-n8n/blob/v0.1.2/Cargo.toml"
+  },
+  "memory-limits": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/n8n-0.1.2.md#results"
+  }
+}
