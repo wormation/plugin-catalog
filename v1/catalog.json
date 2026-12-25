@@ -671,6 +671,123 @@
       ]
     },
     {
+      "package": "nocodb",
+      "name": "NocoDB",
+      "summary": "List, filter, read, create and update records in NocoDB tables.",
+      "category": "productivity",
+      "kind": "plugin",
+      "repository": "wormation/plugin-nocodb",
+      "repositoryId": 1499876047,
+      "tested": {
+        "tag": "v0.1.1",
+        "bundleSha256": "96712ee4b51c1353fb9c6b0af714c201048e4d451aee29ef3d138c178bff9815",
+        "wormation": "0.65.0",
+        "date": "2026-12-25"
+      },
+      "screenshots": [
+        {
+          "sha256": "5dccdcec65f9dd28daa5d5ff7480c6cd0d648164fbd12dc341ead4b81e9baccc",
+          "thumbnailSha256": "92d61bfe0ad09c9bea30cae3b921c30c9930925f6aca9aaa586122ddee5a2809",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Flow after a successful run: list orders from NocoDB, split them into items and keep three fields",
+          "caption": "Report large orders",
+          "release": "v0.1.1"
+        },
+        {
+          "sha256": "2526abfca10520ebd3272540edf3ce5d2a59edc6bdba7d0de4ea327af7fd5a8a",
+          "thumbnailSha256": "921e4adf965a97c3602c7ec637112da8c8dd9353cfbb494dae66a68acf7c7ba0",
+          "width": 1600,
+          "height": 1000,
+          "alt": "List orders node open, showing connection, operation, API address, base ID and table ID",
+          "caption": "Choose the table to read",
+          "release": "v0.1.1"
+        },
+        {
+          "sha256": "330b83166dab9a785a72ba63fa2b60e65c78d2ea5f32bfd462aef336761d3bfa",
+          "thumbnailSha256": "f98fd369bbfd04d81358f2e713b605fc25acc79be4ef548b34e21566d7b3e8ed",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Output table with order, city and number of cups for the filtered orders",
+          "caption": "Work with every record",
+          "release": "v0.1.1"
+        }
+      ],
+      "level": "bronze",
+      "checks": [
+        {
+          "rule": "tested-release",
+          "status": "done"
+        },
+        {
+          "rule": "least-access",
+          "status": "done"
+        },
+        {
+          "rule": "setup-docs",
+          "status": "done"
+        },
+        {
+          "rule": "maintainer",
+          "status": "done"
+        },
+        {
+          "rule": "automated-tests",
+          "status": "done"
+        },
+        {
+          "rule": "clear-errors",
+          "status": "todo",
+          "note": "Rate limits, outages and rejected values show only the HTTP status"
+        },
+        {
+          "rule": "paging",
+          "status": "done"
+        },
+        {
+          "rule": "safe-upgrades",
+          "status": "done"
+        },
+        {
+          "rule": "pickers",
+          "status": "todo",
+          "note": "Base, table and field names must be entered by hand"
+        },
+        {
+          "rule": "field-help",
+          "status": "todo",
+          "note": "Fields such as Writable fields and Record fields have no explanation"
+        },
+        {
+          "rule": "example-flow",
+          "status": "done"
+        },
+        {
+          "rule": "troubleshooting",
+          "status": "todo",
+          "note": "The documentation has no section about common problems"
+        },
+        {
+          "rule": "screenshots",
+          "status": "done"
+        },
+        {
+          "rule": "all-operations",
+          "status": "done"
+        },
+        {
+          "rule": "current-sdk",
+          "status": "todo",
+          "note": "Uses plugin SDK 0.3.0"
+        },
+        {
+          "rule": "memory-limits",
+          "status": "todo",
+          "note": "Results and files near the documented limits were not tested"
+        }
+      ]
+    },
+    {
       "package": "paperless-ngx",
       "name": "Paperless-ngx",
       "summary": "List, search and read documents from Paperless-ngx. Read-only.",

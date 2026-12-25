@@ -47,7 +47,7 @@ services:
     volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "./.state/tls:/bench:ro"]
     networks:
       default:
-        aliases: [wordpress.bench.test, nextcloud.bench.test, paperless.bench.test, homeassistant.bench.test, gitlab.bench.test, commerce.bench.test, limit.bench.test, down.bench.test]
+        aliases: [wordpress.bench.test, nextcloud.bench.test, paperless.bench.test, homeassistant.bench.test, gitlab.bench.test, commerce.bench.test, nocodb.bench.test, limit.bench.test, down.bench.test]
 
   wordpress:
     profiles: [wordpress]
@@ -88,6 +88,14 @@ services:
     profiles: [homeassistant]
     image: ghcr.io/home-assistant/home-assistant:2026.12.3
     volumes: ["./homeassistant.yaml:/config/configuration.yaml:ro"]
+  nocodb:
+    profiles: [nocodb]
+    image: nocodb/nocodb:2026.12.0
+    environment:
+      NC_PUBLIC_URL: https://nocodb.bench.test
+      NC_ADMIN_EMAIL: ada@example.org
+      NC_ADMIN_PASSWORD: ${SERVICE_PASSWORD}
+      NC_DISABLE_TELE: "true"
   gitlab:
     profiles: [gitlab]
     image: gitlab/gitlab-ce:19.7.0-ce.0
