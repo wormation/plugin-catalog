@@ -202,6 +202,112 @@
       ]
     },
     {
+      "package": "capacities",
+      "name": "Capacities",
+      "summary": "Search your Capacities space, read pages as Markdown, update objects, append to daily notes and save web links. Each connection covers one space.",
+      "category": "productivity",
+      "kind": "plugin",
+      "repository": "wormation/plugin-capacities",
+      "repositoryId": 1499876032,
+      "tested": {
+        "tag": "v2.1.0",
+        "bundleSha256": "bf52e9e77a82a6ed306d3a55b108e3b8e02df63d36229dd7e17b5b9ef71e3a1f",
+        "wormation": "0.65.0",
+        "date": "2026-12-25"
+      },
+      "screenshots": [
+        {
+          "sha256": "d67b9d83a80b7850c259fb6da1399132d1773ba43831902ac009af86c422a498",
+          "thumbnailSha256": "f0ca578cdcefa68e34515c38af3e4fd972ef6b1830430a8948d766bac2ef6b8a",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Capacities Search with the Workshop notes connection and a search query",
+          "caption": "Find workshop notes in a Capacities space",
+          "release": "v2.1.0"
+        },
+        {
+          "sha256": "7b455cf07fe7022037c2fa5d64652e54c3ae4f7b9fe1d2dac8978cb70f19016c",
+          "thumbnailSha256": "9f5dd13b281ff1ec945058073570eb1669b2cf3fc43389224883d7c54236f84a",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Reading list table with the titles and object types of two pages and a web link",
+          "caption": "Keep the title and type of each search result",
+          "release": "v2.1.0"
+        }
+      ],
+      "level": "silver",
+      "checks": [
+        {
+          "rule": "tested-release",
+          "status": "done"
+        },
+        {
+          "rule": "least-access",
+          "status": "done"
+        },
+        {
+          "rule": "setup-docs",
+          "status": "done"
+        },
+        {
+          "rule": "maintainer",
+          "status": "done"
+        },
+        {
+          "rule": "automated-tests",
+          "status": "done"
+        },
+        {
+          "rule": "clear-errors",
+          "status": "done"
+        },
+        {
+          "rule": "paging",
+          "status": "done"
+        },
+        {
+          "rule": "safe-upgrades",
+          "status": "done"
+        },
+        {
+          "rule": "pickers",
+          "status": "todo",
+          "note": "Object and block IDs must be entered or mapped from a previous step."
+        },
+        {
+          "rule": "field-help",
+          "status": "todo",
+          "note": "The Block ID field does not explain where to find the ID."
+        },
+        {
+          "rule": "example-flow",
+          "status": "done"
+        },
+        {
+          "rule": "troubleshooting",
+          "status": "done"
+        },
+        {
+          "rule": "screenshots",
+          "status": "done"
+        },
+        {
+          "rule": "all-operations",
+          "status": "todo",
+          "note": "Tasks, some list filters and several editing operations remain untested."
+        },
+        {
+          "rule": "current-sdk",
+          "status": "done"
+        },
+        {
+          "rule": "memory-limits",
+          "status": "todo",
+          "note": "Large batches and responses near the 512 KiB limit remain untested."
+        }
+      ]
+    },
+    {
       "package": "forgejo",
       "name": "Forgejo",
       "summary": "Triage issues, review pull requests, manage repositories and releases, and transfer files on your Forgejo instance. The Federation node cannot read the instance actor on Forgejo 15.0.2.",
