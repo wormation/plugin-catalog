@@ -1,11 +1,13 @@
 # WordPress 0.3.3
 
-Tested on 2026-12-25 with the published Wormation v0.65.0 images (server, worker and Admin
-UI) and PostgreSQL 18, in a new installation. The release was installed through **Marketplace → Open repository**. The bundle has the SHA-256
-`2fad40bc7db887d10f2299bcccfb6ca3f4b7ab196d41decfab3b19b34c6b2156`.
+Tested on 2026-12-25 with the published Wormation v0.65.0 images (server, worker and
+Admin UI) and PostgreSQL 18, in a new installation. The release was installed from
+its GitHub repository through the marketplace. The bundle has the SHA-256
+`2fad40bc7db887d10f2299bcccfb6ca3f4b7ab196d41decfab3b19b34c6b2156`. Installation and
+tests used the Wormation API. The flows in the screenshots ran in the editor.
 
-The test service was WordPress 7.2, in a container behind an HTTPS proxy. All accounts
-and data were made up for the test. The setup is in [`bench/`](../bench/).
+The test service was WordPress 7.2, in a container behind an HTTPS proxy. All
+accounts and data were made up for the test. The setup is in [`bench/`](../bench/).
 
 ## Requested access
 

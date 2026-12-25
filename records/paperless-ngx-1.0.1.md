@@ -1,11 +1,13 @@
 # Paperless-ngx 1.0.1
 
-Tested on 2026-12-25 with the published Wormation v0.65.0 images (server, worker and Admin
-UI) and PostgreSQL 18, in a new installation. The release was installed through **Marketplace → Open repository**. The bundle has the SHA-256
-`90e44a57c0bf4bba93d7110c1caa9332716303fb1c08307b3522e08f69aa4a90`.
+Tested on 2026-12-25 with the published Wormation v0.65.0 images (server, worker and
+Admin UI) and PostgreSQL 18, in a new installation. The release was installed from
+its GitHub repository through the marketplace. The bundle has the SHA-256
+`90e44a57c0bf4bba93d7110c1caa9332716303fb1c08307b3522e08f69aa4a90`. Installation and
+tests used the Wormation API. The flows in the screenshots ran in the editor.
 
-The test service was Paperless-ngx 3.6.3, in a container behind an HTTPS proxy. All accounts
-and data were made up for the test. The setup is in [`bench/`](../bench/).
+The test service was Paperless-ngx 3.6.3, in a container behind an HTTPS proxy. All
+accounts and data were made up for the test. The setup is in [`bench/`](../bench/).
 
 ## Requested access
 

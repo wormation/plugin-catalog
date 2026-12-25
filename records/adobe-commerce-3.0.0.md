@@ -1,11 +1,14 @@
 # Adobe Commerce 3.0.0
 
-Tested on 2026-12-25 with the published Wormation v0.65.0 images (server, worker and Admin
-UI) and PostgreSQL 18, in a new installation. The release file was downloaded from GitHub and installed with **Upload package**. The bundle has the SHA-256
-`d6c86910c7a81b6befdaf71675c623212c1a0ba605d1ccd00a83b35ee3e07889`.
+Tested on 2026-12-25 with the published Wormation v0.65.0 images (server, worker and
+Admin UI) and PostgreSQL 18, in a new installation. The release file was downloaded
+from GitHub and uploaded. The bundle has the SHA-256
+`d6c86910c7a81b6befdaf71675c623212c1a0ba605d1ccd00a83b35ee3e07889`. Installation and
+tests used the Wormation API. The flows in the screenshots ran in the editor.
 
-The test service was Mage-OS 4.2.0 (based on Magento Open Source 2.4.9), in a container behind an HTTPS proxy. All accounts
-and data were made up for the test. The setup is in [`bench/`](../bench/).
+The test service was Mage-OS 4.2.0 (based on Magento Open Source 2.4.9), in a
+container behind an HTTPS proxy. All accounts and data were made up for the test.
+The setup is in [`bench/`](../bench/).
 
 ## Requested access
 

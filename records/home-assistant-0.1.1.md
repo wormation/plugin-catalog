@@ -1,11 +1,14 @@
 # Home Assistant 0.1.1
 
-Tested on 2026-12-25 with the published Wormation v0.65.0 images (server, worker and Admin
-UI) and PostgreSQL 18, in a new installation. The release file was downloaded from GitHub and installed with **Upload package**. The bundle has the SHA-256
-`167c1decf3f3768fc1c8ab8d8bc98930cd935ca2cb1c1f318be6ffda8c5bc77f`.
+Tested on 2026-12-25 with the published Wormation v0.65.0 images (server, worker and
+Admin UI) and PostgreSQL 18, in a new installation. The release file was downloaded
+from GitHub and uploaded. The bundle has the SHA-256
+`167c1decf3f3768fc1c8ab8d8bc98930cd935ca2cb1c1f318be6ffda8c5bc77f`. Installation and
+tests used the Wormation API. The flows in the screenshots ran in the editor.
 
-The test service was Home Assistant 2026.12.3 with its demo devices, in a container behind an HTTPS proxy. All accounts
-and data were made up for the test. The setup is in [`bench/`](../bench/).
+The test service was Home Assistant 2026.12.3 with its demo devices, in a container
+behind an HTTPS proxy. All accounts and data were made up for the test. The setup is
+in [`bench/`](../bench/).
 
 ## Requested access
 

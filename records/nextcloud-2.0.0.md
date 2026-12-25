@@ -1,11 +1,14 @@
 # Nextcloud 2.0.0
 
-Tested on 2026-12-25 with the published Wormation v0.65.0 images (server, worker and Admin
-UI) and PostgreSQL 18, in a new installation. The release was installed through **Marketplace → Open repository**. The bundle has the SHA-256
-`02f0321629b3d01f1decb3cc982c63026c2003e7768c54ac12dbbc96b1526ca4`.
+Tested on 2026-12-25 with the published Wormation v0.65.0 images (server, worker and
+Admin UI) and PostgreSQL 18, in a new installation. The release was installed from
+its GitHub repository through the marketplace. The bundle has the SHA-256
+`02f0321629b3d01f1decb3cc982c63026c2003e7768c54ac12dbbc96b1526ca4`. Installation and
+tests used the Wormation API. The flows in the screenshots ran in the editor.
 
-The test service was Nextcloud 32.0.15 with Talk 22.0.20 and Deck 1.16.9, in a container behind an HTTPS proxy. All accounts
-and data were made up for the test. The setup is in [`bench/`](../bench/).
+The test service was Nextcloud 32.0.15 with Talk 22.0.20 and Deck 1.16.9, in a
+container behind an HTTPS proxy. All accounts and data were made up for the test.
+The setup is in [`bench/`](../bench/).
 
 ## Requested access
 
