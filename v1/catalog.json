@@ -765,6 +765,110 @@
       ]
     },
     {
+      "package": "n8n",
+      "name": "n8n",
+      "summary": "Manage n8n workflows, investigate failed executions and update data tables. Some administrative actions require a paid n8n license.",
+      "category": "productivity",
+      "kind": "plugin",
+      "repository": "wormation/plugin-n8n",
+      "repositoryId": 1511321102,
+      "tested": {
+        "tag": "v0.1.2",
+        "bundleSha256": "500cf65975c03a83c981723bb6deb6d508b108a81619fa38f6fe9ac938cab98e",
+        "wormation": "0.65.0",
+        "date": "2026-12-25"
+      },
+      "screenshots": [
+        {
+          "sha256": "cf6b684e53f2f7aebc60b93a6815527141d9ba2ffb6567cec67e32e955472b5d",
+          "thumbnailSha256": "c4e0bfe6f84bb5dff4946ebaa45c39484cf7b502541e6c7a7515d152fbe0126a",
+          "width": 1600,
+          "height": 1000,
+          "alt": "The n8n node with the Roastery operations connection, Workflow resource and List operation selected",
+          "caption": "List workflows from a saved n8n connection",
+          "release": "v0.1.2"
+        },
+        {
+          "sha256": "db3d6c6e6ab8919f856a1aa67d3e6687ea130e66f471861292b1519674f36475",
+          "thumbnailSha256": "0f8317cdb3d01d22cddf14b98326123e477ebb1f62d8e1327e59611184db1ff0",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Successful run of Review n8n workflows showing five workflow names, publication status and trigger counts",
+          "caption": "Summarize five workflows across three pages",
+          "release": "v0.1.2"
+        }
+      ],
+      "level": "silver",
+      "checks": [
+        {
+          "rule": "tested-release",
+          "status": "done"
+        },
+        {
+          "rule": "least-access",
+          "status": "done"
+        },
+        {
+          "rule": "setup-docs",
+          "status": "done"
+        },
+        {
+          "rule": "maintainer",
+          "status": "done"
+        },
+        {
+          "rule": "automated-tests",
+          "status": "done"
+        },
+        {
+          "rule": "clear-errors",
+          "status": "done"
+        },
+        {
+          "rule": "paging",
+          "status": "done"
+        },
+        {
+          "rule": "safe-upgrades",
+          "status": "done"
+        },
+        {
+          "rule": "pickers",
+          "status": "done"
+        },
+        {
+          "rule": "field-help",
+          "status": "todo",
+          "note": "The form does not explain the JSON expected in Rules for policy changes or Payload for project execution limits"
+        },
+        {
+          "rule": "example-flow",
+          "status": "done"
+        },
+        {
+          "rule": "troubleshooting",
+          "status": "done"
+        },
+        {
+          "rule": "screenshots",
+          "status": "done"
+        },
+        {
+          "rule": "all-operations",
+          "status": "todo",
+          "note": "Only a subset of the 221 operations was tested. Promotions, execution limits and policies require a license"
+        },
+        {
+          "rule": "current-sdk",
+          "status": "done"
+        },
+        {
+          "rule": "memory-limits",
+          "status": "done"
+        }
+      ]
+    },
+    {
       "package": "nextcloud",
       "name": "Nextcloud",
       "summary": "Work with Nextcloud files, shares, Talk, Deck, calendars, contacts and users. Downloads text files only.",
