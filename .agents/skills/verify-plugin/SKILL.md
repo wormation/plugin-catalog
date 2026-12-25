@@ -14,6 +14,7 @@ the rules, and this skill only explains how to follow them:
 
 - `README.md`: test checklist, file formats and commands
 - `docs/quality.md`: evidence for each rule
+- `docs/maintainers.md`: evidence for `maintainer`
 - `records/magento-watch-0.2.0.md` with its `plugins/` and `quality/` files: a finished example
 
 If `../specs/plans/active/` has a plan named `*-check-plugin-<package>.md`, it lists
@@ -56,8 +57,8 @@ evidence for `automated-tests` but not for `tested-release`.
 ## 3. Install it like a user
 
 Use the published images of the latest Wormation release in a new installation,
-not a development build. Use the scripts in `bench/` if they exist. Otherwise start
-from `docker/compose.production.yml` in the Wormation repository.
+not a development build. `bench/README.md` explains how to start them with local
+services, accounts and sample data. Add a service there if yours is missing.
 
 Connections need HTTPS, and private addresses are blocked by default. Put a local
 service behind an HTTPS proxy whose certificate the worker trusts, and allow its
@@ -76,12 +77,22 @@ Build the flows in the editor at least once, as a user would. Note where you had
 guess, because that decides `field-help` and `pickers`. After that you can use
 the API for the remaining runs.
 
+Compare a failed write with the same request sent directly, for example with `curl`.
+This shows whether the plugin or the service rejects it. Point a connection at
+`limit.bench.test` and `down.bench.test` to see the messages for rate limits and
+outages, and try a wrong password on a read of public data too: some services ignore it.
+
+If the repository contains a `smoke.json` or another example flow, run it with the
+tested release. That is the evidence for `example-flow`.
+
 For each check note what you ran, the result, and the exact error text for failures.
 Confirm writes in the service itself, since a successful run does not prove the
 data arrived. Look for the credential in errors, run data and logs.
 
 For `safe-upgrades`, install the previous release first, save and run a node, then
-install the new one and run that saved node again.
+install the new one and run that saved node again. `upgrade` in `bench/bench.py` does
+this through the same review that users see. If the review blocks the upgrade, read the
+plugin's upgrade notes. Users who must replace nodes by hand mean `todo`.
 
 If a check fails, find out whether the plugin, the service or your setup is at
 fault before you record it. Report plugin bugs with steps to reproduce them. Fix them
@@ -108,8 +119,9 @@ Report what is missing instead.
 2. Write `plugins/<package>.json` and `quality/<package>.json`. The summary says what
    users can do with the plugin. Mention an important limit, such as read-only access.
 3. Take at least two screenshots with demo data: the open node and a finished run.
-   Look at each image for names, tokens and private addresses, then add it with
-   `catalog.py image`.
+   Name flows and connections like a user would, keep all nodes in view, and end with a
+   step that keeps a few fields, so the result table is readable. Look at each image for
+   names, tokens and private addresses, then add it with `catalog.py image`.
 4. Run all checks:
 
    ```sh
