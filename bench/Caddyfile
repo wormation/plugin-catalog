@@ -37,6 +37,9 @@ https://commerce.bench.test {
 https://nocodb.bench.test {
 	import service nocodb:8080
 }
+https://pelican.bench.test {
+	import service pelican:8000
+}
 # Error answers for the check of error messages.
 https://limit.bench.test {
 	tls /bench/server.crt /bench/server.key
