@@ -47,7 +47,17 @@ services:
     volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "./.state/tls:/bench:ro"]
     networks:
       default:
-        aliases: [wordpress.bench.test, nextcloud.bench.test, paperless.bench.test, homeassistant.bench.test, gitlab.bench.test, commerce.bench.test, nocodb.bench.test, pelican.bench.test, limit.bench.test, down.bench.test]
+        aliases: [wordpress.bench.test, nextcloud.bench.test, paperless.bench.test, homeassistant.bench.test, gitlab.bench.test, commerce.bench.test, nocodb.bench.test, pelican.bench.test, limit.bench.test, down.bench.test, forgejo.bench.test]
+
+  forgejo:
+    profiles: [forgejo]
+    image: codeberg.org/forgejo/forgejo:15.0.2
+    environment:
+      FORGEJO__security__INSTALL_LOCK: "true"
+      FORGEJO__server__ROOT_URL: https://forgejo.bench.test/
+      FORGEJO__service__DISABLE_REGISTRATION: "true"
+      FORGEJO__federation__ENABLED: "true"
+      FORGEJO__quota__ENABLED: "true"
 
   wordpress:
     profiles: [wordpress]
