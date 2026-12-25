@@ -1,0 +1,5 @@
+#!/bin/sh
+# Disposable bench: keep mail inside this container.
+set -eu
+umask 077
+cat > "$(mktemp /var/local/commerce-mail/message.XXXXXXXX)"

@@ -52,6 +52,46 @@ share one session.
 Pin a new version in `compose.yml` when you test against a newer service, and name
 that version in the test record.
 
+## Adobe Commerce on Mage-OS
+
+Use a fresh bench with the local `commerce` image, including its mail sink.
+The checks create products, customers, guest orders and sales documents, use
+the offline check/money order method and verify mail inside the container.
+The direct REST client needs curl with `--json`. Run `python3 tests/test_commerce.py`
+for the offline inventory checks. Run the following from the catalog root:
+
+```sh
+export WORMATION_VERSION=v0.66.0
+python3 bench/bench.py up commerce
+bench/setup.sh commerce
+plugin=../_plugins/plugin-adobe-commerce
+gh release download v3.0.0 -R wormation/plugin-adobe-commerce -p '*.wormation-plugin' -O bench/.state/previous.wormation-plugin
+echo 'd6c86910c7a81b6befdaf71675c623212c1a0ba605d1ccd00a83b35ee3e07889  bench/.state/previous.wormation-plugin' | shasum -a 256 -c -
+PYTHONPATH=bench python3 bench/commerce/check.py "$plugin" "$plugin/adobe-commerce.wormation-plugin" --previous bench/.state/previous.wormation-plugin
+PYTHONPATH=bench python3 bench/commerce/limits.py 3.1.0
+```
+
+For a release, point `check.py` at the downloaded bundle and pass
+`--release-sha256` with its independently verified digest. The checkout needs
+the corresponding `v<version>` tag. Without that flag, the script reads local
+sources and marks the report as a rehearsal. `--inventory-only` installs and
+compares the selector with the source without creating shop fixtures.
+
+The script approves only the access-token connection. Inspect
+`bench/.state/commerce-<version>-<local|release|inventory>.json` even when it exits nonzero. Failures
+and untested operations block complete coverage. Stock Mage-OS lacks several
+routes, including the Import API and B2B. Its 4.2.0 invoice refund endpoint
+can also reject an offline refund with a quantity type error. Check for
+persisted side effects before retrying any write. The limits script runs
+separately. It checks real attribute paging and uses temporary synthetic HTTP
+responses and a byte counter under the shop's web root for transport tests.
+These probes never count as successful imports.
+
+Review the private matrix before copying any results into a record. Keep
+secrets, mail, customer data and connection references out of public evidence.
+Run `python3 bench/bench.py down` to remove the test accounts, flows, mail,
+keys, volumes and private matrix.
+
 ## n8n Community Edition
 
 Run `python3 bench/bench.py up n8n` and `bench/setup.sh n8n`. Setup creates an
