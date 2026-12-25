@@ -1,0 +1,44 @@
+{
+  "package": "paperless-ngx",
+  "name": "Paperless-ngx",
+  "summary": "List, search and read documents from Paperless-ngx. Read-only.",
+  "category": "files",
+  "kind": "plugin",
+  "repository": "wormation/plugin-paperless-ngx",
+  "repositoryId": 1499690194,
+  "tested": {
+    "tag": "v1.0.1",
+    "bundleSha256": "90e44a57c0bf4bba93d7110c1caa9332716303fb1c08307b3522e08f69aa4a90",
+    "wormation": "0.65.0",
+    "date": "2026-12-25"
+  },
+  "screenshots": [
+    {
+      "sha256": "f576c2d9a0024ad5c63b43ed328004d83aafeeccb6abc3637033c4d1f2bbc97b",
+      "thumbnailSha256": "e7dbffafdf95f16419666daca3f3563e768760af6de37cf0e32d4d88654b39b6",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Flow after a successful run: search invoices and keep ID and title",
+      "caption": "Find documents and pass them on",
+      "release": "v1.0.1"
+    },
+    {
+      "sha256": "c2958c458374be912c4c6b22a6af18e92ffe51c24545e40cc180d5d354ce3bd4",
+      "thumbnailSha256": "9df6dbc6e2488d4822973cc6eeb2e10109a376b4fb8397765498e535cb965e34",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Search invoices node open, showing connection, operation and search query",
+      "caption": "Search with the Paperless-ngx query language",
+      "release": "v1.0.1"
+    },
+    {
+      "sha256": "85badd98b101965f01d7f8c220ee8d0e4ff27cb08b23688fa28da81d5f76cee1",
+      "thumbnailSha256": "a18e4b2b601ffa60f97d459402c6fca3295f6b7c33d25e7b41f79d1886739c6a",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Output table with the IDs and titles of six invoices",
+      "caption": "Work with every document found",
+      "release": "v1.0.1"
+    }
+  ]
+}
