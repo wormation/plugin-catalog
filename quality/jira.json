@@ -1,0 +1,66 @@
+{
+  "tested-release": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/jira-0.1.0.md"
+  },
+  "least-access": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/jira-0.1.0.md#requested-access"
+  },
+  "setup-docs": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-jira/blob/v0.1.0/README.md#connect-a-site"
+  },
+  "maintainer": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/docs/maintainers.md"
+  },
+  "automated-tests": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-jira/actions/runs/50698523480"
+  },
+  "clear-errors": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/jira-0.1.0.md#failures"
+  },
+  "paging": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-jira/blob/v0.1.0/README.md#read-and-change-issues"
+  },
+  "safe-upgrades": {
+    "status": "exempt",
+    "reason": "This is the first published release."
+  },
+  "pickers": {
+    "status": "todo",
+    "reason": "Issue, project, issue type and transition identifiers must be entered or mapped."
+  },
+  "field-help": {
+    "status": "todo",
+    "reason": "The issue type field does not explain where to find the numeric ID for the selected project."
+  },
+  "example-flow": {
+    "status": "todo",
+    "reason": "The tagged example refers to different node and credential types. Only a corrected copy ran with the published bundle."
+  },
+  "troubleshooting": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-jira/blob/v0.1.0/README.md#connect-a-site"
+  },
+  "screenshots": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/jira-0.1.0.md#interface"
+  },
+  "all-operations": {
+    "status": "todo",
+    "reason": "Seven of eight issue operations passed. Transition issue and all release and component operations remain unverified."
+  },
+  "current-sdk": {
+    "status": "todo",
+    "reason": "The release uses SDK 0.3.0. The stable version at verification was 0.7.0."
+  },
+  "memory-limits": {
+    "status": "todo",
+    "reason": "Large batches and responses near the 2 MiB limit were outside this check."
+  }
+}

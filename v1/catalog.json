@@ -858,6 +858,115 @@
       ]
     },
     {
+      "package": "jira",
+      "name": "Jira Cloud",
+      "summary": "Create, find and update Jira Cloud issues, add comments and list transitions. Live testing covered issue operations only. Changing releases or components requires project administration access.",
+      "category": "development",
+      "kind": "plugin",
+      "repository": "wormation/plugin-jira",
+      "repositoryId": 1504946675,
+      "tested": {
+        "tag": "v0.1.0",
+        "bundleSha256": "6afc3330e2a1c9ac00d5ec94680af86fd78e9efd59f44c515bcd265b07f580e6",
+        "wormation": "0.67.1",
+        "date": "2026-12-26"
+      },
+      "screenshots": [
+        {
+          "sha256": "339865778a41fad05b483d9fbefd3b0a812412f46ee8e77795ae4e568dc06837",
+          "thumbnailSha256": "0a3aa6dd85821157612a78731b9d710ba07f8f32ae4131904074f7f8ec04ee8a",
+          "width": 1740,
+          "height": 1160,
+          "alt": "Jira Issues search configured with a mapped issue key and the summary field",
+          "caption": "Find a Jira issue by its key",
+          "release": "v0.1.0"
+        },
+        {
+          "sha256": "c60e9ed265858a0894ef4d05ce42510a79db4f42653f46b097787e1378126f64",
+          "thumbnailSha256": "c2e4fe9305f0e15aed05457996b640a08c4880641099b8a0e2d2f3409739013f",
+          "width": 1740,
+          "height": 1160,
+          "alt": "Successful flow showing the synthetic Jira issue summary in the output table",
+          "caption": "Keep only the issue summary",
+          "release": "v0.1.0"
+        }
+      ],
+      "level": "silver",
+      "checks": [
+        {
+          "rule": "tested-release",
+          "status": "done"
+        },
+        {
+          "rule": "least-access",
+          "status": "done"
+        },
+        {
+          "rule": "setup-docs",
+          "status": "done"
+        },
+        {
+          "rule": "maintainer",
+          "status": "done"
+        },
+        {
+          "rule": "automated-tests",
+          "status": "done"
+        },
+        {
+          "rule": "clear-errors",
+          "status": "done"
+        },
+        {
+          "rule": "paging",
+          "status": "done"
+        },
+        {
+          "rule": "safe-upgrades",
+          "status": "exempt",
+          "note": "This is the first published release."
+        },
+        {
+          "rule": "pickers",
+          "status": "todo",
+          "note": "Issue, project, issue type and transition identifiers must be entered or mapped."
+        },
+        {
+          "rule": "field-help",
+          "status": "todo",
+          "note": "The issue type field does not explain where to find the numeric ID for the selected project."
+        },
+        {
+          "rule": "example-flow",
+          "status": "todo",
+          "note": "The tagged example refers to different node and credential types. Only a corrected copy ran with the published bundle."
+        },
+        {
+          "rule": "troubleshooting",
+          "status": "done"
+        },
+        {
+          "rule": "screenshots",
+          "status": "done"
+        },
+        {
+          "rule": "all-operations",
+          "status": "todo",
+          "note": "Seven of eight issue operations passed. Transition issue and all release and component operations remain unverified."
+        },
+        {
+          "rule": "current-sdk",
+          "status": "todo",
+          "note": "The release uses SDK 0.3.0. The stable version at verification was 0.7.0."
+        },
+        {
+          "rule": "memory-limits",
+          "status": "todo",
+          "note": "Large batches and responses near the 2 MiB limit were outside this check."
+        }
+      ]
+    },
+    {
       "package": "magento-watch",
       "name": "Magento Watch",
       "summary": "Check Magento Open Source, Adobe Commerce and Mage-OS releases for support status and security bulletins, and download fixes.",
