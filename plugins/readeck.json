@@ -1,0 +1,35 @@
+{
+  "package": "readeck",
+  "name": "Readeck",
+  "summary": "Save links and HTML, organize bookmarks with labels and collections, and read highlights from your Readeck instance. Download articles as EPUB or Markdown. Requires a Readeck API token.",
+  "category": "content",
+  "kind": "plugin",
+  "repository": "wormation/plugin-readeck",
+  "repositoryId": 1513118101,
+  "tested": {
+    "tag": "v0.1.0",
+    "bundleSha256": "4027347f975076a12f7eccaf904b12dcc1e45e8ba0ce40386eebcd3d2ead95a1",
+    "wormation": "0.69.0",
+    "date": "2026-12-26"
+  },
+  "screenshots": [
+    {
+      "sha256": "61802290fec07ac90c082a26a418e3fe8f6cc68ba16668496887c880ed1374aa",
+      "thumbnailSha256": "b1fea1a7a263de2f0d3401e859ca74df4da82343fd148a397e97ccb8dd49eb91",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Readeck node with the Reading list credential, Label resource and List labels operation selected.",
+      "caption": "Choose a saved Readeck connection and list its labels",
+      "release": "v0.1.0"
+    },
+    {
+      "sha256": "fa07528183fa48d37a1b1421ed1979554f35563fac73f5b13e2288bd34dd5427",
+      "thumbnailSha256": "9d9db9774918392afd7510dc04c6d467c172250492e77fcd083fd6d3553daf4c",
+      "width": 1600,
+      "height": 1000,
+      "alt": "Successful flow with a two-row output table showing three bookmarks each for Outdoors and Weekend.",
+      "caption": "Count the bookmarks for each label",
+      "release": "v0.1.0"
+    }
+  ]
+}
