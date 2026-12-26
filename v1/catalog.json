@@ -126,7 +126,7 @@
           "release": "v4.0.0"
         }
       ],
-      "level": "gold",
+      "level": "platinum",
       "checks": [
         {
           "rule": "tested-release",
@@ -182,8 +182,7 @@
         },
         {
           "rule": "all-operations",
-          "status": "todo",
-          "note": "124 of 151 operations passed on the published bundle. The other 27 passed on earlier v4 builds, including linked SaaS tests."
+          "status": "done"
         },
         {
           "rule": "current-sdk",

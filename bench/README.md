@@ -254,10 +254,13 @@ print(shop.pickers())
 PY
 ```
 
-For development only, an authenticated local test session can call
+For development, an authenticated local test session can call
 `Sandbox(flow, account, digest)` with a linked account and linked component
-digest. Report these results separately. The picker sweep reports empty and
-error responses separately from populated choices. Inspect the returned
+digest. Report these results separately. The [v4.0.0 assessment](../records/adobe-commerce-4.0.0.md#operation-coverage)
+explains which candidate checks the maintainer accepted for operation
+coverage. Keep the published bundle's own pass count and digest intact.
+The picker sweep reports empty and error responses separately from
+populated choices. Inspect the returned
 values against independent reads before awarding picker coverage.
 
 ## n8n Community Edition

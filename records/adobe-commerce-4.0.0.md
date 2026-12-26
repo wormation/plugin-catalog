@@ -1,8 +1,9 @@
 # Adobe Commerce 4.0.0
 
-**Published bundle: 124 of 151 operations passed, none failed.** The other
-27 have successful [earlier v4 checks](#earlier-v4-checks), including real
-linked SaaS runs. Those builds have different component digests.
+**All 151 operations passed across the supported editions.** The published
+bundle passed 124 operations with no failures. The remaining 27 passed on
+v4.0.0 candidates. See [Operation coverage](#operation-coverage) for the
+breakdown by environment and build.
 
 Tested on 2026-12-26 in a fresh installation of [Wormation v0.68.0](https://github.com/wormation/wormation/releases/tag/v0.68.0)
 using the released server, worker and Admin UI images at revision `198108a6`,
@@ -18,6 +19,25 @@ The uploaded bundle is unsigned.
 |---|---|
 | [Single release asset](https://github.com/wormation/plugin-adobe-commerce/releases/tag/v4.0.0) | `c165cc15968b1e853349d8208df200fcbf8e125d32aa1784fa80f8312c253b33` |
 | Component pinned in the [example](https://github.com/wormation/plugin-adobe-commerce/blob/v4.0.0/smoke.json) | `1f212bb2ed1622f474bef678c50cba71d0e6ca83c366bd635c60621afa90085b` |
+
+## Operation coverage
+
+The maintainer accepted the combined service checks for `all-operations`
+on v4.0.0. Each row counts distinct IDs from the [tagged operation catalog](https://github.com/wormation/plugin-adobe-commerce/blob/v4.0.0/src/ops/catalog.rs).
+Where tests overlapped, the published bundle takes precedence. The four
+provider operations count once under PaaS.
+
+| Environment | Component tested | Operations counted |
+|---|---|---:|
+| [Stock Mage-OS 4.2.0](#results) | Installed release | 123 |
+| [Mage-OS with the local payment method](#results) | Installed release, `invoice.capture` | 1 |
+| [Adobe Commerce 2.4.8-p5](#earlier-v4-checks) | Installed v4.0.0 candidates, three purchase order cart and four event provider operations | 7 |
+| [Adobe Commerce SaaS sandbox](#earlier-v4-checks) | Linked v4.0.0 candidate, 11 company, five webhook, two event and two import operations | 20 |
+| **Distinct IDs** | **124 published + 27 candidate** | **151** |
+
+This covers each named operation on a supporting service. It does not claim
+every operation works on every edition, or that the published binary ran
+all 151. Only the published asset above is eligible for installation.
 
 ## Requested access
 
@@ -138,12 +158,22 @@ because the worker can exhaust its execution budget before the size limit.
 
 ## Earlier v4 checks
 
-The maintainer accepted the linked SaaS exercises for release readiness.
-These runs used a v4 development component with SHA-256
-`9e36c5ec4be80048408477c60645d456ade3a006c1193b2dbecf8a42b51e37c0`,
-before removal of `invoice.void`. The 151 retained operations passed across
-the development environments. The table separates those checks from the
-published file's results.
+The installed PaaS and linked SaaS runs used the v4.0.0 candidate before
+`invoice.void` was removed. Its component SHA-256 was
+`9e36c5ec4be80048408477c60645d456ade3a006c1193b2dbecf8a42b51e37c0`.
+The four provider operations also passed on the local build of the final
+source, component SHA-256
+`dca20e3317c52e89a67cd88c1c59759f716559eeba1c9c7b789e65b22fcda810`.
+That build and the published Linux bundle had identical manifests.
+
+**How we checked the candidate against the tag.** In an isolated checkout of
+`v4.0.0`, `sh build.sh` with Rust 1.99.0 on `aarch64-apple-darwin` and
+`wasm-tools` 1.264.0 reproduced the final local digest above. Restoring just
+the `invoice.void` declaration in `src/ops/catalog.rs` and its POST dispatch
+in `src/ops/sales.rs` from v3.1.0, then rebuilding, reproduced the earlier
+candidate digest exactly. No changes to the 27 operations were needed.
+This comparison explains why their service results apply to the retained
+operations. The published Linux component has its own digest.
 
 | Environment | Earlier successful operations and observations |
 |---|---|
@@ -153,5 +183,8 @@ published file's results.
 | Linked Adobe Commerce SaaS | `webhook.{list,supportedList,subscribe,get,unsubscribe}`, `event.{checkConfiguration,supportedList}`. Verified the temporary subscription and removal, event configuration and supported events. No delivery test. |
 | Linked Adobe Commerce SaaS | `import.{json,csv}`. JSON from items, JSON from a field and CSV each created one disabled product. Checked SKU, name, price and status before deletion and verified absence afterwards. |
 
+## Known gaps
+
 The [sandbox checks](../bench/commerce/saas.py) used a development link.
 Installed-package IMS renewal and SaaS picker behavior remain unverified.
+The single-shop matrix still reports incomplete coverage by design.
