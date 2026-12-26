@@ -2,9 +2,67 @@
 import json
 import secrets
 import sys
+import time
 
 import bench
 from check import shop
+
+
+# Routes beyond the focused paging, identity and access checks below.
+# Each tuple names the operation and an independently known value from the shop.
+def additional_checks():
+    order = shop("orders/1")
+    shipment = shop("shipment/1")
+    memo = shop("creditmemo/1")
+    transaction = shop("transactions/1")
+    cart = shop("carts", {})
+    return {
+        "attribute": {"id_eav_attribute_sets_list": ("attributeSet.get", "4")},
+        "cart": {"id_carts_search": ("cart.get", str(cart))},
+        "category": {
+            "attributeCode_categories_attributes": ("categoryAttribute.get", "is_active"),
+            "parentId_categories_list": ("category.move", "2"),
+            "rootCategoryId_categories_list": ("category.tree", "2"),
+            "sku_products": ("category.assignProduct", "DEMO-01"),
+        },
+        "creditmemo": {
+            "id_creditmemos_number": ("creditMemo.get", memo["increment_id"]),
+            "orderId_orders": ("creditMemo.list", "1"),
+        },
+        "customer": {"websiteId_store_websites": ("customer.confirm", "1")},
+        "directory": {"code_directory_countries": ("country.get", "AD")},
+        "inventory": {"salesChannelCode_store_websites": ("stock.resolve", "base")},
+        "invoice": {
+            "id_invoices": ("invoice.get", "1"),
+            "id_orders": ("invoice.create", "1"),
+            "id_orders_number": ("invoice.create", order["increment_id"]),
+            "orderId_orders": ("invoice.list", "1"),
+        },
+        "order": {
+            "id_orders_number": ("order.get", order["increment_id"]),
+            "orderId_orders": ("orderItem.list", "1"),
+            "storeId_store_storeViews": ("order.list", "1"),
+        },
+        "shipment": {
+            "id_orders": ("shipment.create", "1"),
+            "id_shipments_number": ("shipment.get", shipment["increment_id"]),
+            "orderId_orders": ("shipment.list", "1"),
+        },
+        "store": {"code_store_storeViews": ("store.resolve", "default")},
+        "storegroup": {
+            "code_store_storeGroups": ("storeGroup.getByCode", "main_website_store"),
+            "id_store_storeGroups": ("storeGroup.get", "1"),
+        },
+        "storeview": {"id_store_storeViews": ("storeView.get", "1")},
+        "transaction": {
+            "id_transactions": ("transaction.get", str(transaction["transaction_id"])),
+            "orderId_orders": ("transaction.list", "1"),
+        },
+        "website": {
+            "code_store_websites": ("website.getByCode", "base"),
+            "id_store_websites": ("website.get", "1"),
+        },
+    }
 
 
 def outlet():
@@ -50,6 +108,7 @@ def verify(plugin):
         "attribute": {"attributeCode_products_attributes"},
         "taxclass": {"id_taxClasses_search"},
     }
+    extra = additional_checks()
     grants = []
     for k, kind in routes.items():
         for key, d in kind["routes"].items():
@@ -57,18 +116,28 @@ def verify(plugin):
             if d["connection"] == "paas":
                 assert d["path"].startswith("/rest/") and key.startswith("paas_")
                 resource = k.split("@")[0].split(".")[-1]
+                if key == "paas_scopeCode_store_storeViews" and resource != "product":
+                    extra.setdefault(resource, {})[key[5:]] = (d["when"]["operation"][0], "outlet")
+                if key[5:] in extra.get(resource, {}):
+                    requested.setdefault(resource, set()).add(key[5:])
                 if key[5:] in requested.get(resource, set()):
                     grants.append(dict(kind=k, operation="choices:" + key, approved=True))
             else:
                 assert key.startswith("saas_") and d["path"].startswith("/V1/") and "inherit" not in d
-    assert len(grants) == sum(map(len, requested.values()))
+    assert len(grants) == sum(map(len, requested.values())) == 68
 
     def approve(ops):
         bench.call("PluginService/SetPluginActivation", package=plugin["package"], version=plugin["version"],
                    installation=plugin["installation"], enabled=True, acknowledgeUnsigned=True,
                    approvedTypes=[shop_type], operations=ops)
 
+    # Respect the per-user window even when every lookup returns immediately.
+    calls = []
+
     def lookup(resource="product", field="sku", operation="product.get", continuation="", **parents):
+        if len(calls) == 30:
+            time.sleep(max(0, calls.pop(0) + 61 - time.monotonic()))
+        calls.append(time.monotonic())
         return bench.call("PluginService/LookupPluginChoices", flowId=flow["id"],
                           kind=bench.node(plugin, "adobecommerce." + resource), credentialId=account,
                           field=field, parents=dict(parents, operation=operation), continuation=continuation)
@@ -139,6 +208,15 @@ def verify(plugin):
     finally:
         shop(f"customers/{customer['id']}", method="DELETE")
     assert lookup("storeview", "code", "storeView.getByCode")["choices"]
+    for resource, checks in extra.items():
+        for route, (operation, expected) in checks.items():
+            parents = {}
+            if route.endswith("_number"):
+                parents["idType"] = "increment"
+            elif route in ("id_orders", "id_invoices"):
+                parents["idType"] = "entity"
+            result = lookup(resource, route.split("_")[0], operation, **parents)
+            assert expected in [c["value"] for c in result["choices"]], (resource, route, expected)
     approve([g for g in grants if g["operation"] != "choices:paas_sku_products"])
     refused()
     assert bench.run(bench.node(plugin, "adobecommerce.product"), config)[0] == "succeeded"

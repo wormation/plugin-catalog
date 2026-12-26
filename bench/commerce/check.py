@@ -8,11 +8,18 @@ import re
 import secrets
 import subprocess
 from pathlib import Path
+from urllib.parse import urlencode
 
 import bench
 
 
-def inventory(source, schema):
+REMOVED_IN_V4 = {
+    "creditMemo.cancel", "website.update", "website.delete", "storeGroup.update",
+    "storeGroup.delete", "storeView.update", "storeView.delete", "invoice.void",
+}
+
+
+def inventory(source, schema, *, major):
     """Compare the Rust operation catalog with the installed selector, including duplicates."""
     catalog = source.split("pub const OPERATIONS:", 1)[1].split("\n];", 1)[0]
     ids = re.findall(r'op!\(\s*"([^"]+)"', catalog)
@@ -27,11 +34,26 @@ def inventory(source, schema):
         if resource not in resources or choice["value"] in by_id:
             raise ValueError(f"Invalid operation choice: {choice}")
         by_id[choice["value"]] = resource
-    if len(ids) != 159 or len(resources) != 24:
-        raise ValueError(f"Review changes to the 159 operations and 24 resources: {len(ids)}, {len(resources)}")
+    expected = {3: 159, 4: 151}.get(major)
+    legacy = REMOVED_IN_V4 if major == 3 else set()
+    if len(ids) != expected or len(resources) != 24 or REMOVED_IN_V4.intersection(ids) != legacy:
+        raise ValueError(f"Review v{major} inventory: {len(ids)} operations, {len(resources)} resources")
     if len(ids) != len(set(ids)) or set(ids) != set(by_id) or set(by_id.values()) != resources:
         raise ValueError(f"Operation catalog mismatch or duplicates: {set(ids) ^ set(by_id)}")
     return by_id
+
+
+def check_v4_upgrade(previous_schema, operations):
+    """Keep the exact v3.1 operation-to-resource mapping except for the eight removals."""
+    selector, = [f for f in previous_schema["fields"] if f["name"] == "operation"]
+    previous = {}
+    for choice in selector["options"]:
+        resource, = choice["parents"]
+        previous[choice["value"]] = resource
+    if len(previous) != 159 or len(selector["options"]) != 159 or not REMOVED_IN_V4 <= previous.keys():
+        raise ValueError("Unexpected v3.1 operation selector")
+    if operations != {op: resource for op, resource in previous.items() if op not in REMOVED_IN_V4}:
+        raise ValueError("Unexpected change to retained operation IDs or resources")
 
 
 def shop(path, data=None, method=None):
@@ -65,11 +87,13 @@ def seed():
     return rows[::-1]
 
 
-def order():
-    """Create an independent guest order with the bench's offline payment method."""
+def order(qty=1, *, payment="checkmo"):
+    """Create an independent guest order with a local bench payment method."""
+    if payment not in ("checkmo", "wormation_test"):
+        raise ValueError("Only disposable bench payments are allowed")
     cart = shop("guest-carts", {})
     prefix = f"guest-carts/{cart}/"
-    shop(prefix + "items", {"cartItem": {"sku": "DEMO-01", "qty": 1, "quote_id": cart}})
+    shop(prefix + "items", {"cartItem": {"sku": "DEMO-01", "qty": qty, "quote_id": cart}})
     address = dict(firstname="Ada", lastname="Example", email="ada@example.test",
                    street=["10 Demo St"], city="Boston", country_id="US", region_id=32,
                    postcode="02108", telephone="6175550100")
@@ -77,7 +101,7 @@ def order():
         "shipping_address": address, "billing_address": address,
         "shipping_carrier_code": "flatrate", "shipping_method_code": "flatrate"}})
     return shop(prefix + "payment-information", dict(email=address["email"], billingAddress=address,
-                                                     paymentMethod={"method": "checkmo"}))
+                                                     paymentMethod={"method": payment}))
 
 
 def reads(check, order_id, shipment_id):
@@ -244,7 +268,110 @@ def comments(check, resource, path, key):
         c["comment"] == "Checked" for c in rows), id=str(key))
 
 
-def sales(check):
+def label(check, shipment_id):
+    """The operation retrieves a stored label. Give the shipment a printable ZPL label."""
+    shipment = shop(f"shipment/{shipment_id}")
+    text = f"^XA^FO50,50^A0N,40,40^FDTEST ONLY - {shipment['increment_id']}^FS^XZ"
+    shop("shipment/", {"entity": dict(entity_id=shipment_id, order_id=shipment["order_id"],
+                                      shipping_label=text)})
+    encoded = base64.b64encode(text.encode()).decode()
+    assert shop(f"shipment/{shipment_id}")["shipping_label"] == encoded
+    check("shipment.label", "stored ZPL and shipment ID match",
+          lambda rows: rows == [{"shipmentId": int(shipment_id), "label": encoded}], id=str(shipment_id))
+
+
+def paid_invoice(key):
+    """Import a capture notification into Sales. No gateway credentials or online calls."""
+    reference = "demo-" + secrets.token_hex(8)
+    invoice = bench.compose("exec", "-T", "-u", "www-data", "commerce", "php", "-r", r'''
+        require "app/bootstrap.php";
+        $objects = Magento\Framework\App\Bootstrap::create(BP, $_SERVER)->getObjectManager();
+        $objects->get(Magento\Framework\App\State::class)->setAreaCode("adminhtml");
+        $orders = $objects->get(Magento\Sales\Api\OrderRepositoryInterface::class);
+        $order = $orders->get((int)$argv[1]);
+        $payment = $order->getPayment();
+        $payment->setMethod("paypal_express")->setTransactionId($argv[2])
+                ->registerCaptureNotification($order->getBaseGrandTotal());
+        $orders->save($order);
+        echo $payment->getCreatedInvoice()->getId();
+    ''', str(key), reference)
+    prefix = "searchCriteria[filter_groups][0][filters][0]"
+    query = urlencode({prefix + "[field]": "order_id", prefix + "[value]": key})
+    capture, = [t for t in shop(f"transactions?{query}")["items"]
+                if t["txn_id"] == reference and t["order_id"] == key and t["txn_type"] == "capture"]
+    return int(invoice), capture
+
+
+def invoice_refund(check, *, full=False):
+    # Separate orders: never replay a failed or uncertain refund.
+    key = int(order(qty=1 if full else 2))
+    invoice, capture = paid_invoice(key)
+    check("transaction.get", "persisted capture, transaction and order match",
+          lambda rows: rows == [capture], id=str(capture["transaction_id"]))
+    placed = shop(f"orders/{key}")
+    item, = placed["items"]
+    assert item["qty_invoiced"] == (1 if full else 2) and placed["total_paid"] == placed["grand_total"]
+    total = placed["grand_total"] if full else item["price"]
+    settings = {} if full else dict(items=json.dumps([{"order_item_id": item["item_id"], "qty": 1}]),
+                                    arguments='{"shipping_amount":0}')
+
+    def verified(rows):
+        result, = rows
+        memo = shop(f"creditmemo/{result['creditMemoId']}")
+        line, = memo["items"]
+        updated = shop(f"orders/{key}")
+        return (result["invoiceId"] == invoice and memo["invoice_id"] == invoice and
+                memo["order_id"] == key and line["order_item_id"] == item["item_id"] and
+                line["qty"] == updated["items"][0]["qty_refunded"] == 1 and
+                memo["grand_total"] == updated["total_refunded"] == updated["total_offline_refunded"] == total and
+                shop(f"invoices/{invoice}")["base_total_refunded"] == total)
+
+    check("invoice.refund", f"offline refund of one unit, total {total}, verified on memo, order and invoice",
+          verified, id=str(invoice), confirm=True, online=False, **settings)
+
+
+def cancel_memo(check, record):
+    """Try cancellation once on an open memo. Never reuse a posted refund."""
+    key = int(order())
+    invoice = int(shop(f"order/{key}/invoice", {"capture": False}))
+    memo = int(bench.compose("exec", "-T", "-u", "www-data", "commerce", "php", "-r", r'''
+        require "app/bootstrap.php";
+        $objects = Magento\Framework\App\Bootstrap::create(BP, $_SERVER)->getObjectManager();
+        $objects->get(Magento\Framework\App\State::class)->setAreaCode("adminhtml");
+        $invoice = $objects->get(Magento\Sales\Api\InvoiceRepositoryInterface::class)->get((int)$argv[1]);
+        $memo = $objects->get(Magento\Sales\Model\Order\CreditmemoFactory::class)->createByInvoice($invoice);
+        $memo->setState(Magento\Sales\Model\Order\Creditmemo::STATE_OPEN);
+        $objects->get(Magento\Sales\Api\CreditmemoRepositoryInterface::class)->save($memo);
+        echo $memo->getId();
+    ''', str(invoice)))
+
+    def snapshot():
+        doc = shop(f"creditmemo/{memo}")
+        placed = shop(f"orders/{key}")
+        billed = shop(f"invoices/{invoice}")
+        assert doc["entity_id"] == memo and doc["order_id"] == billed["order_id"] == key
+        assert doc["invoice_id"] == billed["entity_id"] == invoice
+        assert doc["grand_total"] == billed["grand_total"] == placed["grand_total"] == 24
+        return dict(state=doc["state"], orderRefunded=placed.get("total_refunded") or 0,
+                    invoiceRefunded=billed.get("base_total_refunded") or 0)
+
+    record["before"] = snapshot()
+    assert record["before"] == dict(state=1, orderRefunded=0, invoiceRefunded=0)
+
+    def verified(rows):
+        record["readBack"] = snapshot()
+        return (len(rows) == 1 and rows[0].get("creditMemoId") == memo and rows[0].get("result") is True and
+                record["readBack"] == dict(state=3, orderRefunded=0, invoiceRefunded=0))
+
+    try:
+        check("creditMemo.cancel", "open memo becomes canceled without a refund",
+              verified, id=str(memo), confirm=True)
+    finally:
+        if "readBack" not in record:
+            record["readBack"] = snapshot()
+
+
+def sales(check, *, full_refund=False):
     order_id = str(order())
     def state(expected):
         return lambda rows: shop(f"orders/{order_id}")["state"] == expected
@@ -290,11 +417,7 @@ def sales(check):
           lambda rows: shop(f"orders/{order_id}")["total_refunded"] == 19 and
           shop(f"creditmemo/{rows[0]['entity_id']}")["grand_total"] == 19,
           data=json.dumps(memo), confirm=True, online=False)
-    order_id = str(order())
-    invoice = shop(f"order/{order_id}/invoice", {"capture": False})
-    check("invoice.refund", "offline credit memo for second invoice", lambda rows:
-          str(shop(f"creditmemo/{rows[0]['creditMemoId']}")["order_id"]) == order_id,
-          id=str(invoice), confirm=True, online=False)
+    invoice_refund(check, full=full_refund)
 
 
 def failures(plugin, kind, account):
@@ -351,9 +474,13 @@ def run(args):
     if args.previous:
         previous, old = installed(args.previous.read_bytes())
     plugin, kind = installed(data)
-    forms = {t["type"]: json.loads(t["configSchemaJson"]) for t in bench.call("FlowService/ListNodeTypes")["types"]
+    types = bench.call("FlowService/ListNodeTypes")["types"]
+    forms = {t["type"]: json.loads(t["configSchemaJson"]) for t in types
              if t["type"] in plugin["kinds"]}
-    operations = inventory(source("src/ops/catalog.rs"), forms[kind])
+    operations = inventory(source("src/ops/catalog.rs"), forms[kind], major=int(version.split(".")[0]))
+    if args.previous and previous["version"] == "3.1.0" and version.startswith("4."):
+        previous_form, = [t for t in types if t["type"] == old]
+        check_v4_upgrade(json.loads(previous_form["configSchemaJson"]), operations)
     split = {r: bench.node(plugin, f"adobecommerce.{r.lower()}") for r in set(operations.values())}
     assert set(forms) == {kind, *split.values()}
     for r, k in split.items():
@@ -365,17 +492,21 @@ def run(args):
             row["requires"] = "Supporting edition or module absent from stock Mage-OS"
         elif op.endswith((".update", ".delete")) and row["resource"] in ("website", "storeView", "storeGroup"):
             row["requires"] = "Writable store routes"
-        elif op in ("invoice.capture", "invoice.void", "transaction.get"):
+        elif op in ("invoice.capture", "invoice.void"):
             row["requires"] = "Sandbox payment gateway"
         elif op == "creditMemo.cancel":
-            row["requires"] = "Service supporting cancellation; Mage-OS CreditmemoService::cancel always throws"
-        elif op == "shipment.label":
-            row["requires"] = "Sandbox carrier with label support"
+            row["requires"] = "Service supporting cancellation"
     report = dict(version=version, sha256=digest, source="release" if args.release_sha256 else "local",
                   wormation=bench.env()["WORMATION_VERSION"], operations=matrix,
                   service=bench.compose("exec", "-T", "commerce", "php", "bin/magento", "--version"),
                   modules=shop("modules"))
     suffix = "inventory" if args.inventory_only else report["source"]
+    if args.full_refund:
+        suffix += "-full"
+    report["validator"] = bench.compose(
+        "exec", "-T", "commerce", "sha256sum",
+        "vendor/mage-os/module-sales/Model/Order/Creditmemo/Validation/QuantityValidator.php",
+    ).split()[0]
     path = bench.STATE / f"commerce-{version}-{suffix}.json"
 
     def save():
@@ -463,6 +594,7 @@ def run(args):
     mail(check, "order", order_id)
     mail(check, "shipment", shipment_id)
     save_document(check, "shipment", "shipment", shipment_id, "total_weight", 3)
+    label(check, shipment_id)
     repository_order(check, order_id)
     comments(check, "shipment", "shipment", shipment_id)
     tracks = f"shipment/{shipment_id}"
@@ -478,7 +610,7 @@ def run(args):
     report["negativeChecks"] = ["bad token", "unknown SKU", "429", "503", "refund without confirmation"]
     save()
     try:
-        sales(check)
+        sales(check, full_refund=args.full_refund)
     except AssertionError as error:
         if matrix["invoice.refund"]["status"] != "failed":
             raise
@@ -488,6 +620,15 @@ def run(args):
         placed = shop(f"orders/{invoice['order_id']}")
         matrix["invoice.refund"]["readBack"] = dict(status=placed["status"],
                                                    refunded=placed.get("total_refunded", 0))
+        save()
+    if "creditMemo.cancel" in matrix:
+        cancellation = matrix["creditMemo.cancel"]
+        try:
+            cancel_memo(check, cancellation)
+        except AssertionError as error:
+            if cancellation["status"] != "failed":
+                raise
+            print(error)
         save()
     passed = sum(r["status"] == "passed" for r in matrix.values())
     print(f"{passed}/{len(matrix)} passed. See matrix for gaps.")
@@ -504,4 +645,6 @@ if __name__ == "__main__":
     parser.add_argument("--previous", type=Path, help="Reviewed previous bundle for the upgrade check")
     parser.add_argument("--release-sha256", help="Reviewed published digest; use tagged sources")
     parser.add_argument("--inventory-only", action="store_true")
+    parser.add_argument("--full-refund", action="store_true",
+                        help="Test a full invoice refund on a supporting shop instead of one of two units")
     run(parser.parse_args())
