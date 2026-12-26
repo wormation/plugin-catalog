@@ -498,7 +498,7 @@ def run(args):
             row["requires"] = "Service supporting cancellation"
     report = dict(version=version, sha256=digest, source="release" if args.release_sha256 else "local",
                   wormation=bench.env()["WORMATION_VERSION"], operations=matrix,
-                  service=bench.compose("exec", "-T", "commerce", "php", "bin/magento", "--version"),
+                  service=bench.compose("exec", "-T", "-u", "www-data", "commerce", "php", "bin/magento", "--version"),
                   modules=shop("modules"))
     suffix = "inventory" if args.inventory_only else report["source"]
     if args.full_refund:
