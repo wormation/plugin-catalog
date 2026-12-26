@@ -6,6 +6,23 @@ import bench
 from check import shop
 
 
+def outlet():
+    """Localize a single SKU in a second view of the same disposable website."""
+    bench.compose("exec", "-T", "-u", "www-data", "commerce", "php", "-r", r'''
+        require "app/bootstrap.php";
+        $objects = Magento\Framework\App\Bootstrap::create(BP, $_SERVER)->getObjectManager();
+        $objects->get(Magento\Framework\App\State::class)->setAreaCode("adminhtml");
+        $store = $objects->create(Magento\Store\Model\Store::class)->load("outlet", "code");
+        $store->setCode("outlet")->setWebsiteId(1)->setGroupId(1)
+              ->setName("Outlet")->setIsActive(1)->save();
+        $product = $objects->get(Magento\Catalog\Api\ProductRepositoryInterface::class)
+                           ->get("PICK-26", false, $store->getId());
+        $product->setName("Outlet product 26");
+        $product->getResource()->saveAttribute($product, "name");
+    ''')
+    bench.compose("exec", "-T", "-u", "www-data", "commerce", "php", "bin/magento", "cache:clean", "config")
+
+
 def verify(plugin):
     shop_type, = [c["id"] for c in plugin["credentialRequests"] if "access token" in c["label"]]
     account = bench.credential(plugin, "access token", "Commerce demo", origin="https://commerce.bench.test",
@@ -50,6 +67,7 @@ def verify(plugin):
             row = dict(sku=sku, name=f"Picker product {i}", price=i, type_id="simple",
                        attribute_set_id=4, status=1, visibility=4, weight=1)
             assert shop("products", {"product": row})["sku"] == sku
+    outlet()
     approve([])
     refused()
     approve(grants)
@@ -63,11 +81,18 @@ def verify(plugin):
     refused(scopeCode="{{ $json.store }}")
     for code in ("default", "/", "all"):
         assert len(lookup(scopeCode=code)["choices"]) == 25
-    sku = second["choices"][0]["value"]
+    scoped = lookup(scopeCode="outlet")
+    scoped_page = lookup(scopeCode="outlet", continuation=scoped["continuation"])
+    sku = "PICK-26"
+    for page, label in ((second, "Picker product 26"), (scoped_page, "Outlet product 26")):
+        assert [c["label"] for c in page["choices"] if c["value"] == sku] == [label]
     config = dict(credential=account, resource="product", operation="product.get", sku=sku)
+    status, rows, error = bench.run(bench.node(plugin, "adobecommerce.product"), dict(config, scopeCode="outlet"))
+    assert status == "succeeded" and rows[0]["name"] == "Outlet product 26", error
     keep = []
-    status, rows, error = bench.run(bench.node(plugin, "adobecommerce.product"), config, keep=keep)
-    assert status == "succeeded" and rows[0]["sku"] == sku, error
+    status, rows, error = bench.run(bench.node(plugin, "adobecommerce.product"), config, keep=keep,
+                                   name="Adobe Commerce · Get a product")
+    assert status == "succeeded" and rows[0]["sku"] == sku and rows[0]["name"] == "Picker product 26", error
     (bench.STATE / "flow").write_text(keep[0])
     orders = lookup("order", "id", "order.get", idType="entity")["choices"]
     numbers = lookup("shipment", "id", "shipment.create", idType="increment")["choices"]
