@@ -1,0 +1,35 @@
+{
+  "package": "todoist",
+  "name": "Todoist",
+  "summary": "List active tasks in a project, get a task by ID, or create tasks with optional due dates. Reuse a command UUID to avoid duplicates when repeating a write.",
+  "category": "productivity",
+  "kind": "plugin",
+  "repository": "wormation/plugin-todoist",
+  "repositoryId": 1499876096,
+  "tested": {
+    "tag": "v0.1.1",
+    "bundleSha256": "53dd510293d5a0471bd25996557e942915540c35e1e186caf768f054ec33626d",
+    "wormation": "0.68.0",
+    "date": "2026-12-26"
+  },
+  "screenshots": [
+    {
+      "sha256": "b92de2bc3050a847f917fa68f8681715628890b7fb5c2368607a4b69c01419bc",
+      "thumbnailSha256": "b4d634383a9de2d9bfeef01e28f1031e0fafb9a4d29a3fa7813d88d7fe2cebd6",
+      "width": 1740,
+      "height": 1160,
+      "alt": "Todoist List Project Tasks with a mapped project ID and a page size of three",
+      "caption": "Read the first three tasks from a workshop project",
+      "release": "v0.1.1"
+    },
+    {
+      "sha256": "39072b710f8ad338b3b9b37771fe7e13f8e2fdde17fa32d30aa2e06b09c29172",
+      "thumbnailSha256": "0a0785ac22a096c590e05ba52f7eaa95b7018962fabaccc75688921ecd4619b3",
+      "width": 1740,
+      "height": 1160,
+      "alt": "Successful Todoist workflow showing the first three workshop tasks as a checklist",
+      "caption": "Extract task names for a workshop checklist",
+      "release": "v0.1.1"
+    }
+  ]
+}
