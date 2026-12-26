@@ -104,6 +104,71 @@ secrets, mail, customer data and connection references out of public evidence.
 Run `python3 bench/bench.py down` to remove the test accounts, flows, mail,
 keys, volumes and private matrix.
 
+## Forgejo
+
+Use the reviewed checkout for the bundle. This test grants all declared
+operations on a disposable installation, creates test accounts and performs
+destructive writes. Never point it at production. It requires Docker, `curl`,
+`ssh-keygen`, `gpg`, Python 3.11+, `uv`, Playwright Chromium and the core
+checkout described above. Run from the catalog root, with no other
+`plugin-bench` project or `bench/.state` present:
+
+```sh
+src=../_plugins/plugin-forgejo
+bash bench/check-forgejo.sh "$src" "$src/target/forgejo-3.0.0.wormation-plugin" \
+  "$src/target/baseline446/forgejo-2.0.0.wormation-plugin"
+```
+
+The script pins Wormation v0.67.1 by default for the inspector reopen fix.
+If a separate Docker project
+already occupies the default loopback ports or subnet, export `BENCH_UI_PORT`,
+`BENCH_TLS_PORT` and `BENCH_SUBNET` with unused values first. Use a /24 subnet
+reserved for this bench. The wrapper prints a private temporary directory,
+copies just the results, limit measurements, lookup counts, form coverage, supplementary
+checks and two screenshots, and removes the containers, volumes and
+credentials on exit. Review the
+evidence before sharing. A nonzero exit means the check is incomplete or
+failed. Never merge receipts from separate executions or different builds.
+
+The main instance and peer use Forgejo 17.0.4. Forgejo 15.0.2 exercises the
+instance actor regression. The services share an internal network through
+the TLS proxy. Private IP federation, Git hook editing and local migrations
+are for these fixtures only. Only a comment is installed as the Git hook.
+Runner RPCs produce a controlled failure, log and artifact without executing
+workflow code. The peer accepts mirror updates and ActivityPub deliveries.
+An independent read or delivery check verifies each write. Setup calls
+cannot earn operation coverage. The signed-in UI check uses one pull request
+whose database ID and local number differ.
+
+`fj-seed` creates the initial fixtures. `fj-work` runs the example flows;
+`fj-account` adds account, organization, package, notification and federation
+access. `fj-reviewer` belongs to the second user. `fj-manage` is for the
+administrator API, and `fj-flags` combines repository and administrator scopes
+for repository flags. The peer and legacy token files belong to their own
+instances. Never include these files or raw API responses in a record.
+
+Version 3 retires `userCurrentPostKey` because Forgejo 17.0.4 rejects token
+authentication for `POST /user/keys`. The matrix rejects that mapping and
+requires all 454 supported operations (237 GET, 83 POST, 27 PUT, 22 PATCH,
+85 DELETE). The admin API seeds a separate personal key for independent
+read and delete checks. Setup requests never contribute coverage.
+
+`forgejo.py` checks installed permissions against the manifest and selectors
+against `src/routes.json`. It records one row per operation and checks choices
+for short-lived records before deleting them. `forgejo_limits.py` measures the worker's
+cumulative cgroup peak after each transfer or paged read. `forgejo_checks.py`
+exercises the old draft, connection, failures, field grants and five imported
+examples. It respects the host's lookup rate limit, requires a nonempty result
+for each grant, and scans run data, logs and JSON evidence for the fixture
+access tokens. `forgejo_ui.py` checks the pull request picker, a change of
+repository and the scoped label picker after closing and reopening the inspector.
+Its `--forms-only` pass compares field order and unclipped help with the installed
+descriptors for every combination of operation, repository mode, payload mode
+and upload mode in both inspectors. The drafts are disabled and never run. The
+offline inventory and evidence checks run with `python3 tests/test_forgejo.py`.
+Candidate results are local development evidence. Published catalog changes
+require a separate verification of the released artifact.
+
 ## n8n Community Edition
 
 Run `python3 bench/bench.py up n8n` and `bench/setup.sh n8n`. Setup creates an

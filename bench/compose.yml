@@ -12,7 +12,7 @@ services:
   admin-ui:
     image: ghcr.io/wormation/wormation-admin-ui:${WORMATION_VERSION}
     depends_on: { server: { condition: service_healthy } }
-    ports: ["127.0.0.1:18484:80"]
+    ports: ["127.0.0.1:${BENCH_UI_PORT:-18484}:80"]
   postgres:
     image: postgres:18
     environment: { POSTGRES_DB: wormation, POSTGRES_USER: wormation, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}" }
@@ -27,7 +27,7 @@ services:
       WORMATION_BOOTSTRAP_ADMIN_PASSWORD: ${WORMATION_BOOTSTRAP_ADMIN_PASSWORD}
       WORMATION_CREDENTIALS_PUBLIC_KEY: ${WORMATION_CREDENTIALS_PUBLIC_KEY}
       WORMATION_OIDC_KEY_FILE: /run/wormation-oidc/key
-      WORMATION_PUBLIC_BASE_URL: http://127.0.0.1:18484
+      WORMATION_PUBLIC_BASE_URL: http://127.0.0.1:${BENCH_UI_PORT:-18484}
     volumes: ["./.state/oidc:/run/wormation-oidc:ro", "./.state/tls:/bench:ro"]
     healthcheck:
       test: ["CMD", "bash", "-ec", "exec 3<>/dev/tcp/127.0.0.1/8080; printf 'GET /readyz HTTP/1.0\\r\\n\\r\\n' >&3; read -r status <&3; [[ \"$$status\" == HTTP/*' 200 '* ]]"]
@@ -43,11 +43,13 @@ services:
     volumes: ["./.state/tls:/bench:ro"]
   proxy:
     image: caddy:2-alpine
-    ports: ["127.0.0.1:18443:443"]
+    ports: ["127.0.0.1:${BENCH_TLS_PORT:-18443}:443"]
     volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "./.state/tls:/bench:ro"]
     networks:
       default:
-        aliases: [wordpress.bench.test, nextcloud.bench.test, paperless.bench.test, homeassistant.bench.test, gitlab.bench.test, commerce.bench.test, nocodb.bench.test, mastodon.bench.test, limit.bench.test, down.bench.test, forgejo.bench.test, n8n.bench.test, postiz.bench.test, pelican.bench.test]
+        aliases: [wordpress.bench.test, nextcloud.bench.test, paperless.bench.test, homeassistant.bench.test, gitlab.bench.test, commerce.bench.test, nocodb.bench.test, mastodon.bench.test, limit.bench.test, down.bench.test, forgejo.bench.test, peer.bench.test, legacy.bench.test, n8n.bench.test, postiz.bench.test, pelican.bench.test]
+      forgejo-local:
+        aliases: [forgejo.bench.test, peer.bench.test, legacy.bench.test]
       mastodon-local: {}
       postiz-local:
         aliases: [mastodon.bench.test, postiz.bench.test]
@@ -84,15 +86,45 @@ services:
     image: redis:7-alpine
     networks: [mastodon-local]
 
-  forgejo:
+  forgejo: &forgejo
     profiles: [forgejo]
-    image: codeberg.org/forgejo/forgejo:15.0.2
-    environment:
+    image: codeberg.org/forgejo/forgejo:17.0.4-rootless
+    networks: [forgejo-local]
+    volumes: ["./.state/tls/ca-bundle.crt:/etc/ssl/certs/ca-certificates.crt:ro"]
+    environment: &forgejo-env
       FORGEJO__security__INSTALL_LOCK: "true"
+      FORGEJO__security__DISABLE_GIT_HOOKS: "false"
       FORGEJO__server__ROOT_URL: https://forgejo.bench.test/
       FORGEJO__service__DISABLE_REGISTRATION: "true"
       FORGEJO__federation__ENABLED: "true"
+      # Only on forgejo-local (internal), where both .bench.test peers use private IPs.
+      FORGEJO__federation__INSECURE_ALLOW_INVALID_HOSTS: "true"
       FORGEJO__quota__ENABLED: "true"
+      FORGEJO__repository__ENABLE_FLAGS: "true"
+      FORGEJO__repository__SETTABLE_FLAGS: "checked,review"
+      FORGEJO__webhook__ALLOWED_HOST_LIST: peer.bench.test
+      FORGEJO__attachment__MAX_SIZE: "10"
+      FORGEJO__repository_0X2E_release__ATTACHMENT_MAX_SIZE: "10"
+      FORGEJO__migrations__ALLOWED_DOMAINS: peer.bench.test
+      FORGEJO__migrations__ALLOW_LOCALNETWORKS: "true"
+  peer:
+    <<: *forgejo
+    volumes:
+      - "./.state/tls/ca-bundle.crt:/etc/ssl/certs/ca-certificates.crt:ro"
+      - "./.state/peer-signing.pub:/etc/peer-signing.pub:ro"
+    environment:
+      <<: *forgejo-env
+      FORGEJO__server__ROOT_URL: https://peer.bench.test/
+      FORGEJO__repository_0X2E_signing__FORMAT: ssh
+      FORGEJO__repository_0X2E_signing__SIGNING_KEY: /etc/peer-signing.pub
+      FORGEJO__repository_0X2E_signing__INITIAL_COMMIT: never
+      FORGEJO__repository_0X2E_signing__CRUD_ACTIONS: never
+  legacy:
+    <<: *forgejo
+    image: codeberg.org/forgejo/forgejo:15.0.2
+    environment:
+      <<: *forgejo-env
+      FORGEJO__server__ROOT_URL: https://legacy.bench.test/
 
   n8n:
     profiles: [n8n]
@@ -273,12 +305,14 @@ services:
     healthcheck: { test: ["CMD", "curl", "-sf", "http://127.0.0.1:9200"], interval: 3s, retries: 60 }
 
 networks:
+  forgejo-local:
+    internal: true
   postiz-local:
     internal: true
   mastodon-local:
     internal: true
   default:
-    ipam: { config: [{ subnet: 172.30.77.0/24 }] }
+    ipam: { config: [{ subnet: "${BENCH_SUBNET:-172.30.77.0/24}" }] }
 volumes:
   pgdata:
   wordpress:

@@ -31,6 +31,12 @@ https://gitlab.bench.test {
 https://forgejo.bench.test {
 	import service forgejo:3000
 }
+https://peer.bench.test {
+	import service peer:3000
+}
+https://legacy.bench.test {
+	import service legacy:3000
+}
 https://commerce.bench.test {
 	import service commerce:80
 }

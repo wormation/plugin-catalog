@@ -23,7 +23,10 @@ HERE = Path(__file__).resolve().parent
 STATE = HERE / ".state"
 CORE = Path(os.environ.get("WORMATION_CHECKOUT", HERE.parents[1] / "wormation"))
 VERSION = os.environ.get("WORMATION_VERSION", "v0.65.0")
-URL, SUBNET, EMAIL = "http://127.0.0.1:18484", "172.30.77.0/24", "bench@example.test"
+URL = "http://127.0.0.1:" + os.environ.get("BENCH_UI_PORT", "18484")
+TLS_PORT = os.environ.get("BENCH_TLS_PORT", "18443")
+SUBNET = os.environ.get("BENCH_SUBNET", "172.30.77.0/24")
+EMAIL = "bench@example.test"
 token = ""
 
 
@@ -98,6 +101,12 @@ def call(method, **request):
 
 def up(services):
     prepare()
+    if "forgejo" in services:
+        signing = STATE / "peer-signing"
+        if not signing.exists():
+            sh("ssh-keygen", "-q", "-t", "ed25519", "-N", "", "-C", "bench", "-f", signing)
+            signing.with_suffix(".pub").chmod(0o644)
+        services = [*services, "peer", "legacy"]
     base = ["admin-ui", "postgres", "server", "worker", "proxy"]
     compose("up", "-d", "--wait", "--wait-timeout", "400", *base, *services)
     tenant = call("AuthService/GetCurrentUser")["user"]["tenantId"]
@@ -186,8 +195,15 @@ def execute(flow, items=None, limit=500, step="step"):
     state = call("RunService/GetRun", runId=run_id)["state"]["run"]
     if state["status"] != "succeeded":
         return state["status"], [], state.get("error", "")
-    data = call("RunService/GetNodeData", runId=run_id, nodeId=step, side="DATA_SIDE_OUTPUT", limit=limit)
-    return "succeeded", json.loads(data.get("itemsJson") or "[]"), ""
+    rows = []
+    while len(rows) < limit:
+        data = call("RunService/GetNodeData", runId=run_id, nodeId=step, side="DATA_SIDE_OUTPUT",
+                    limit=min(500, limit - len(rows)), offset=len(rows))
+        page = json.loads(data.get("itemsJson") or "[]")
+        rows.extend(page)
+        if not page or len(rows) >= int(data.get("total", 0)):
+            break
+    return "succeeded", rows, ""
 
 
 def upgrade(old_kind, old_config, new_kind, new_credential, items=None, drop=()):
