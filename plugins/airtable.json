@@ -1,0 +1,35 @@
+{
+  "package": "airtable",
+  "name": "Airtable",
+  "summary": "List, filter and create Airtable records. Select the fields you need, pass the offset to read another page, or create several records in one request.",
+  "category": "productivity",
+  "kind": "plugin",
+  "repository": "wormation/plugin-airtable",
+  "repositoryId": 1499876150,
+  "tested": {
+    "tag": "v0.2.0",
+    "bundleSha256": "819cd1cce550b8ed331deb4647709af8dba216f623b91424b69a38ab115aac13",
+    "wormation": "0.68.0",
+    "date": "2026-12-26"
+  },
+  "screenshots": [
+    {
+      "sha256": "ca083d243bce288975f46540c52e4bac9c0f92d972e745460d7b57de91698fe4",
+      "thumbnailSha256": "e0c6cbe6735662167a3b30c30f784c0813f3bef659c21f851facaac5ffe8bb6d",
+      "width": 1740,
+      "height": 1160,
+      "alt": "Airtable List records with the base and table mapped from an earlier step",
+      "caption": "List records for the selected workshop table",
+      "release": "v0.2.0"
+    },
+    {
+      "sha256": "b5a25d49682ea1c95b6ff038329816437072c56c47f7745ee3c9c2791c9da6f0",
+      "thumbnailSha256": "ffe2b6274eade32fb7539a90dcddabbe48403205b1422db295d487a9b63c131d",
+      "width": 1740,
+      "height": 1160,
+      "alt": "Successful flow showing the names of three synthetic Airtable records in JSON",
+      "caption": "Map the names from the first three records",
+      "release": "v0.2.0"
+    }
+  ]
+}

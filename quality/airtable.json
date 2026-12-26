@@ -1,0 +1,66 @@
+{
+  "tested-release": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/airtable-0.2.0.md"
+  },
+  "least-access": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/airtable-0.2.0.md#requested-access"
+  },
+  "setup-docs": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-airtable/blob/v0.2.0/README.md"
+  },
+  "maintainer": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/docs/maintainers.md"
+  },
+  "automated-tests": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-airtable/actions/runs/50565676301"
+  },
+  "clear-errors": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/airtable-0.2.0.md#failures"
+  },
+  "paging": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/airtable-0.2.0.md#results"
+  },
+  "safe-upgrades": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/airtable-0.2.0.md#upgrade-and-restore"
+  },
+  "pickers": {
+    "status": "todo",
+    "reason": "The base ID and table name or ID must be entered or mapped."
+  },
+  "field-help": {
+    "status": "todo",
+    "reason": "The query parameter and JSON payload fields lack examples for filtering, paging and creating records."
+  },
+  "example-flow": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/airtable-0.2.0.md#results"
+  },
+  "troubleshooting": {
+    "status": "todo",
+    "reason": "The guide covers uncertain writes but lacks steps for distinguishing invalid tokens, inaccessible bases and unknown fields."
+  },
+  "screenshots": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/airtable-0.2.0.md#interface"
+  },
+  "all-operations": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/airtable-0.2.0.md#results"
+  },
+  "current-sdk": {
+    "status": "todo",
+    "reason": "The release uses SDK 0.3.0. The stable SDK at verification was 0.8.0."
+  },
+  "memory-limits": {
+    "status": "todo",
+    "reason": "The live check covered 101 records. Responses near 10 MiB and the cumulative output limit remain unverified on this installation."
+  }
+}
