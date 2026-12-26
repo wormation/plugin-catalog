@@ -1,15 +1,15 @@
 {
   "tested-release": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/adobe-commerce-3.1.0.md"
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/adobe-commerce-4.0.0.md"
   },
   "least-access": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/adobe-commerce-3.1.0.md#requested-access"
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/adobe-commerce-4.0.0.md#requested-access"
   },
   "setup-docs": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-adobe-commerce/blob/v3.1.0/README.md#install"
+    "evidence": "https://github.com/wormation/plugin-adobe-commerce/blob/v4.0.0/README.md#install"
   },
   "maintainer": {
     "status": "done",
@@ -17,50 +17,50 @@
   },
   "automated-tests": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-adobe-commerce/actions/runs/51871758396"
+    "evidence": "https://github.com/wormation/plugin-adobe-commerce/actions/runs/51994975424"
   },
   "clear-errors": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/adobe-commerce-3.1.0.md#results"
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/adobe-commerce-4.0.0.md#results"
   },
   "paging": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/adobe-commerce-3.1.0.md#interface"
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/adobe-commerce-4.0.0.md#interface"
   },
   "safe-upgrades": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/adobe-commerce-3.1.0.md#results"
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/adobe-commerce-4.0.0.md#results"
   },
   "pickers": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/adobe-commerce-3.1.0.md#interface"
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/adobe-commerce-4.0.0.md#interface"
   },
   "field-help": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-adobe-commerce/blob/v3.1.0/src/schema.rs"
+    "evidence": "https://github.com/wormation/plugin-adobe-commerce/blob/v4.0.0/src/schema.rs"
   },
   "example-flow": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/adobe-commerce-3.1.0.md#interface"
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/adobe-commerce-4.0.0.md#interface"
   },
   "troubleshooting": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-adobe-commerce/blob/v3.1.0/README.md#troubleshooting"
+    "evidence": "https://github.com/wormation/plugin-adobe-commerce/blob/v4.0.0/README.md#troubleshooting"
   },
   "screenshots": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/adobe-commerce-3.1.0.md#interface"
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/adobe-commerce-4.0.0.md#interface"
   },
   "all-operations": {
-    "status": "todo",
-    "reason": "120 of 159 operations passed; Mage-OS rejected an invoice refund and 38 operations need other services or features."
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/adobe-commerce-4.0.0.md#operation-coverage"
   },
   "current-sdk": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-adobe-commerce/blob/v3.1.0/Cargo.lock"
+    "evidence": "https://github.com/wormation/plugin-adobe-commerce/blob/v4.0.0/Cargo.lock"
   },
   "memory-limits": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/adobe-commerce-3.1.0.md#limits"
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/adobe-commerce-4.0.0.md#limits"
   }
 }
