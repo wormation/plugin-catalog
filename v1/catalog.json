@@ -2396,6 +2396,114 @@
       ]
     },
     {
+      "package": "trmnl",
+      "name": "TRMNL",
+      "summary": "Send data to a TRMNL ePaper display, read merge variables and markup, and browse the plugin catalog. Use a scoped Account API key. Live checks covered a private Webhook setting and catalog reads.",
+      "category": "smart-home",
+      "kind": "plugin",
+      "repository": "wormation/plugin-trmnl",
+      "repositoryId": 1511477699,
+      "tested": {
+        "tag": "v0.1.2",
+        "bundleSha256": "0cf7833a071f2d74d329b93a180649b97ffda7c77d01934da581f61acaabc5a9",
+        "wormation": "0.68.0",
+        "date": "2026-12-26"
+      },
+      "screenshots": [
+        {
+          "sha256": "be0c4df998834940a9f8d9d3247ce452ace156e1518f7016d281326ba61ad085",
+          "thumbnailSha256": "24183387ba5469fb6a9c8c83a12c573fa5ae62dd4a0b6f1f319125047b784dfa",
+          "width": 1740,
+          "height": 1160,
+          "alt": "TRMNL Get merge variables with the setting ID mapped from Find display setting",
+          "caption": "Read the data behind a departure board",
+          "release": "v0.1.2"
+        },
+        {
+          "sha256": "2a7a6392005e4eb36947039ad2ec5ab5ff64ed8a6c59430efe466aeaa9ece506",
+          "thumbnailSha256": "bfd612245a014a50c245e2180f28abcd9f95d708655571228bec8f810f26af32",
+          "width": 1740,
+          "height": 1160,
+          "alt": "Successful TRMNL workflow showing Workshop Central and two departure times",
+          "caption": "Check the station and both departures after the update",
+          "release": "v0.1.2"
+        }
+      ],
+      "level": "silver",
+      "checks": [
+        {
+          "rule": "tested-release",
+          "status": "done"
+        },
+        {
+          "rule": "least-access",
+          "status": "done"
+        },
+        {
+          "rule": "setup-docs",
+          "status": "done"
+        },
+        {
+          "rule": "maintainer",
+          "status": "done"
+        },
+        {
+          "rule": "automated-tests",
+          "status": "done"
+        },
+        {
+          "rule": "clear-errors",
+          "status": "done"
+        },
+        {
+          "rule": "paging",
+          "status": "done"
+        },
+        {
+          "rule": "safe-upgrades",
+          "status": "exempt",
+          "note": "This is the first published release."
+        },
+        {
+          "rule": "pickers",
+          "status": "todo",
+          "note": "Setting and model pickers work, but device, calendar and collection IDs require manual entry or mapping."
+        },
+        {
+          "rule": "field-help",
+          "status": "todo",
+          "note": "Get plugin configuration choices requires a Resolver ID without explaining where to find it."
+        },
+        {
+          "rule": "example-flow",
+          "status": "done"
+        },
+        {
+          "rule": "troubleshooting",
+          "status": "done"
+        },
+        {
+          "rule": "screenshots",
+          "status": "done"
+        },
+        {
+          "rule": "all-operations",
+          "status": "todo",
+          "note": "15 of 159 selectable operations passed live checks. Image transfers, playlist changes and physical displays remain unverified."
+        },
+        {
+          "rule": "current-sdk",
+          "status": "todo",
+          "note": "The release uses SDK 0.6.0. The stable SDK at verification was 0.8.0."
+        },
+        {
+          "rule": "memory-limits",
+          "status": "todo",
+          "note": "A declared oversize file was rejected. Near-limit transfers and JSON responses remain untested."
+        }
+      ]
+    },
+    {
       "package": "wordpress",
       "name": "WordPress",
       "summary": "Create and update posts, pages, users and media, upload images, and find categories and tags.",

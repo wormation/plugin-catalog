@@ -1,0 +1,66 @@
+{
+  "tested-release": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/trmnl-0.1.2.md"
+  },
+  "least-access": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/trmnl-0.1.2.md#requested-access"
+  },
+  "setup-docs": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-trmnl/blob/v0.1.2/README.md#connect"
+  },
+  "maintainer": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/docs/maintainers.md"
+  },
+  "automated-tests": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-trmnl/actions/runs/51802695805"
+  },
+  "clear-errors": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/trmnl-0.1.2.md#failures"
+  },
+  "paging": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/trmnl-0.1.2.md#results"
+  },
+  "safe-upgrades": {
+    "status": "exempt",
+    "reason": "This is the first published release."
+  },
+  "pickers": {
+    "status": "todo",
+    "reason": "Setting and model pickers work, but device, calendar and collection IDs require manual entry or mapping."
+  },
+  "field-help": {
+    "status": "todo",
+    "reason": "Get plugin configuration choices requires a Resolver ID without explaining where to find it."
+  },
+  "example-flow": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/trmnl-0.1.2.md#results"
+  },
+  "troubleshooting": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-trmnl/blob/v0.1.2/README.md#boundaries-and-troubleshooting"
+  },
+  "screenshots": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/trmnl-0.1.2.md#interface"
+  },
+  "all-operations": {
+    "status": "todo",
+    "reason": "15 of 159 selectable operations passed live checks. Image transfers, playlist changes and physical displays remain unverified."
+  },
+  "current-sdk": {
+    "status": "todo",
+    "reason": "The release uses SDK 0.6.0. The stable SDK at verification was 0.8.0."
+  },
+  "memory-limits": {
+    "status": "todo",
+    "reason": "A declared oversize file was rejected. Near-limit transfers and JSON responses remain untested."
+  }
+}

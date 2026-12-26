@@ -1,0 +1,35 @@
+{
+  "package": "trmnl",
+  "name": "TRMNL",
+  "summary": "Send data to a TRMNL ePaper display, read merge variables and markup, and browse the plugin catalog. Use a scoped Account API key. Live checks covered a private Webhook setting and catalog reads.",
+  "category": "smart-home",
+  "kind": "plugin",
+  "repository": "wormation/plugin-trmnl",
+  "repositoryId": 1511477699,
+  "tested": {
+    "tag": "v0.1.2",
+    "bundleSha256": "0cf7833a071f2d74d329b93a180649b97ffda7c77d01934da581f61acaabc5a9",
+    "wormation": "0.68.0",
+    "date": "2026-12-26"
+  },
+  "screenshots": [
+    {
+      "sha256": "be0c4df998834940a9f8d9d3247ce452ace156e1518f7016d281326ba61ad085",
+      "thumbnailSha256": "24183387ba5469fb6a9c8c83a12c573fa5ae62dd4a0b6f1f319125047b784dfa",
+      "width": 1740,
+      "height": 1160,
+      "alt": "TRMNL Get merge variables with the setting ID mapped from Find display setting",
+      "caption": "Read the data behind a departure board",
+      "release": "v0.1.2"
+    },
+    {
+      "sha256": "2a7a6392005e4eb36947039ad2ec5ab5ff64ed8a6c59430efe466aeaa9ece506",
+      "thumbnailSha256": "bfd612245a014a50c245e2180f28abcd9f95d708655571228bec8f810f26af32",
+      "width": 1740,
+      "height": 1160,
+      "alt": "Successful TRMNL workflow showing Workshop Central and two departure times",
+      "caption": "Check the station and both departures after the update",
+      "release": "v0.1.2"
+    }
+  ]
+}
