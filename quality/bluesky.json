@@ -1,0 +1,66 @@
+{
+  "tested-release": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/bluesky-0.1.0.md"
+  },
+  "least-access": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/bluesky-0.1.0.md#requested-access"
+  },
+  "setup-docs": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-bluesky/blob/v0.1.0/README.md"
+  },
+  "maintainer": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/docs/maintainers.md"
+  },
+  "automated-tests": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-bluesky/actions/runs/51565151452"
+  },
+  "clear-errors": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/bluesky-0.1.0.md#failures"
+  },
+  "paging": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/bluesky-0.1.0.md#results"
+  },
+  "safe-upgrades": {
+    "status": "exempt",
+    "reason": "This is the first published release."
+  },
+  "pickers": {
+    "status": "todo",
+    "reason": "Actors and post references must be entered or mapped from an earlier step."
+  },
+  "field-help": {
+    "status": "todo",
+    "reason": "The reply form does not explain where to find the parent URI and CID or how to distinguish them from the thread root."
+  },
+  "example-flow": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/bluesky-0.1.0.md#results"
+  },
+  "troubleshooting": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-bluesky/blob/v0.1.0/README.md#publish-a-post-or-reply"
+  },
+  "screenshots": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/bluesky-0.1.0.md#interface"
+  },
+  "all-operations": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/bluesky-0.1.0.md#results"
+  },
+  "current-sdk": {
+    "status": "todo",
+    "reason": "The release uses SDK 0.4.0. The stable SDK at verification was 0.8.0."
+  },
+  "memory-limits": {
+    "status": "todo",
+    "reason": "Live checks did not approach the 2 MiB response limit or 16 MiB execution output limit."
+  }
+}

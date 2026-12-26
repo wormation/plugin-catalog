@@ -303,6 +303,113 @@
       ]
     },
     {
+      "package": "bluesky",
+      "name": "Bluesky",
+      "summary": "Read public profiles and author feeds without signing in. Publish plain text posts and threaded replies with a short-lived access token. Renew the token outside Wormation.",
+      "category": "communication",
+      "kind": "plugin",
+      "repository": "wormation/plugin-bluesky",
+      "repositoryId": 1509933577,
+      "tested": {
+        "tag": "v0.1.0",
+        "bundleSha256": "cfaba7c41e2a8a7b38de436acbeca208a3a130f2d59f6d54c06ee17938218e1c",
+        "wormation": "0.68.0",
+        "date": "2026-12-26"
+      },
+      "screenshots": [
+        {
+          "sha256": "3c89f54abfa979ccc0d44a9e9b8844aea21e4dd5bc154e90ce00c343faa17568",
+          "thumbnailSha256": "7e06018e35b5eb31e8dc1fedf909e111cdd8168d341d3e9a9dc61883e5726e1d",
+          "width": 1740,
+          "height": 1160,
+          "alt": "Bluesky Public reading three feed posts with the actor mapped from Get profile",
+          "caption": "Read an author feed using the profile DID",
+          "release": "v0.1.0"
+        },
+        {
+          "sha256": "10f6cb11e67d3c1937cfda761ae09b755c17429433c464d58c8f0d8a7410951e",
+          "thumbnailSha256": "e543e9559aeb40776002ce4e42885abcefa3c52131f1c13592e09229983b6129",
+          "width": 1740,
+          "height": 1160,
+          "alt": "Successful Bluesky flow showing the public handle, three posts and an available next page",
+          "caption": "Check the page size and whether more posts are available",
+          "release": "v0.1.0"
+        }
+      ],
+      "level": "silver",
+      "checks": [
+        {
+          "rule": "tested-release",
+          "status": "done"
+        },
+        {
+          "rule": "least-access",
+          "status": "done"
+        },
+        {
+          "rule": "setup-docs",
+          "status": "done"
+        },
+        {
+          "rule": "maintainer",
+          "status": "done"
+        },
+        {
+          "rule": "automated-tests",
+          "status": "done"
+        },
+        {
+          "rule": "clear-errors",
+          "status": "done"
+        },
+        {
+          "rule": "paging",
+          "status": "done"
+        },
+        {
+          "rule": "safe-upgrades",
+          "status": "exempt",
+          "note": "This is the first published release."
+        },
+        {
+          "rule": "pickers",
+          "status": "todo",
+          "note": "Actors and post references must be entered or mapped from an earlier step."
+        },
+        {
+          "rule": "field-help",
+          "status": "todo",
+          "note": "The reply form does not explain where to find the parent URI and CID or how to distinguish them from the thread root."
+        },
+        {
+          "rule": "example-flow",
+          "status": "done"
+        },
+        {
+          "rule": "troubleshooting",
+          "status": "done"
+        },
+        {
+          "rule": "screenshots",
+          "status": "done"
+        },
+        {
+          "rule": "all-operations",
+          "status": "done"
+        },
+        {
+          "rule": "current-sdk",
+          "status": "todo",
+          "note": "The release uses SDK 0.4.0. The stable SDK at verification was 0.8.0."
+        },
+        {
+          "rule": "memory-limits",
+          "status": "todo",
+          "note": "Live checks did not approach the 2 MiB response limit or 16 MiB execution output limit."
+        }
+      ]
+    },
+    {
       "package": "capacities",
       "name": "Capacities",
       "summary": "Search your Capacities space, read pages as Markdown, update objects, append to daily notes and save web links. Each connection covers one space.",
