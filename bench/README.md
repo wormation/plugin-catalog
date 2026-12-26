@@ -61,13 +61,14 @@ The direct REST client needs curl with `--json`. Run `python3 tests/test_commerc
 for the offline inventory checks. Run the following from the catalog root:
 
 ```sh
-export WORMATION_VERSION=v0.66.0
+export WORMATION_VERSION=v0.67.0
 python3 bench/bench.py up commerce
 bench/setup.sh commerce
 plugin=../_plugins/plugin-adobe-commerce
 gh release download v3.0.0 -R wormation/plugin-adobe-commerce -p '*.wormation-plugin' -O bench/.state/previous.wormation-plugin
 echo 'd6c86910c7a81b6befdaf71675c623212c1a0ba605d1ccd00a83b35ee3e07889  bench/.state/previous.wormation-plugin' | shasum -a 256 -c -
 PYTHONPATH=bench python3 bench/commerce/check.py "$plugin" "$plugin/adobe-commerce.wormation-plugin" --previous bench/.state/previous.wormation-plugin
+PYTHONPATH=bench python3 bench/commerce/pickers.py 3.1.0
 PYTHONPATH=bench python3 bench/commerce/limits.py 3.1.0
 ```
 
@@ -75,7 +76,11 @@ For a release, point `check.py` at the downloaded bundle and pass
 `--release-sha256` with its independently verified digest. The checkout needs
 the corresponding `v<version>` tag. Without that flag, the script reads local
 sources and marks the report as a rehearsal. `--inventory-only` installs and
-compares the selector with the source without creating shop fixtures.
+compares the legacy selector and 24 resource nodes with `src/ops/catalog.rs`
+without creating shop fixtures. After the sales fixtures exist, `pickers.py`
+reviews the route inventory, enables only PaaS lookups, checks two product
+pages, scope changes, document number selection, manual input and revocation.
+It leaves the PaaS routes enabled for the editor checks.
 
 The script approves only the access-token connection. Inspect
 `bench/.state/commerce-<version>-<local|release|inventory>.json` even when it exits nonzero. Failures

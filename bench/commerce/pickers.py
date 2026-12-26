@@ -1,0 +1,92 @@
+"""Verify the split Commerce picker contract on a disposable shop after check.py."""
+import json
+import sys
+
+import bench
+from check import shop
+
+
+def verify(plugin):
+    shop_type, = [c["id"] for c in plugin["credentialRequests"] if "access token" in c["label"]]
+    account = bench.credential(plugin, "access token", "Commerce demo", origin="https://commerce.bench.test",
+                               store_code="default", token=(bench.STATE / "co-token").read_text().strip())
+    flow = bench.call("FlowService/CreateFlow", name="Commerce product picker")["flow"]
+    routes = json.loads(plugin["lookupsJson"])
+    declared = {(k, "choices:" + key) for k, kind in routes.items() for key in kind["routes"]}
+    assert declared == {(x["kind"], x["operation"]) for x in plugin["operations"]}
+    assert len(routes) == 24 and max(len(r["routes"]) for r in routes.values()) <= 16
+    grants = []
+    for k, kind in routes.items():
+        for key, d in kind["routes"].items():
+            assert d["connection"] in ("paas", "saas") and d["when"]["operation"]
+            if d["connection"] == "paas":
+                assert d["path"].startswith("/rest/") and key.startswith("paas_")
+                grants.append(dict(kind=k, operation="choices:" + key, approved=True))
+            else:
+                assert d["path"].startswith("/V1/") and "inherit" not in d
+
+    def approve(ops):
+        bench.call("PluginService/SetPluginActivation", package=plugin["package"], version=plugin["version"],
+                   installation=plugin["installation"], enabled=True, acknowledgeUnsigned=True,
+                   approvedTypes=[shop_type], operations=ops)
+
+    def lookup(resource="product", field="sku", operation="product.get", continuation="", **parents):
+        return bench.call("PluginService/LookupPluginChoices", flowId=flow["id"],
+                          kind=bench.node(plugin, "adobecommerce." + resource), credentialId=account,
+                          field=field, parents=dict(parents, operation=operation), continuation=continuation)
+
+    def refused(**kwargs):
+        try:
+            lookup(**kwargs)
+        except RuntimeError as error:
+            assert "Check lookup approval" in str(error) or "literal parent" in str(error), error
+            return
+        raise AssertionError("Unexpected lookup approval")
+
+    existing = {p["sku"] for p in shop("products?searchCriteria%5BpageSize%5D=100&fields=items%5Bsku%5D")["items"]}
+    for i in range(13, 32):
+        sku = f"PICK-{i:02}"
+        if sku not in existing:
+            row = dict(sku=sku, name=f"Picker product {i}", price=i, type_id="simple",
+                       attribute_set_id=4, status=1, visibility=4, weight=1)
+            assert shop("products", {"product": row})["sku"] == sku
+    approve([])
+    refused()
+    approve(grants)
+    first = lookup()
+    second = lookup(continuation=first["continuation"])
+    assert len(first["choices"]) == 25 and second["choices"]
+    ids = [r["value"] for r in first["choices"] + second["choices"]]
+    assert len(ids) == len(set(ids)) and len(ids) >= 31
+    refused(continuation=first["continuation"], scopeCode="all")
+    refused(operation="product.list")
+    refused(scopeCode="{{ $json.store }}")
+    for code in ("default", "/", "all"):
+        assert len(lookup(scopeCode=code)["choices"]) == 25
+    sku = second["choices"][0]["value"]
+    config = dict(credential=account, resource="product", operation="product.get", sku=sku)
+    keep = []
+    status, rows, error = bench.run(bench.node(plugin, "adobecommerce.product"), config, keep=keep)
+    assert status == "succeeded" and rows[0]["sku"] == sku, error
+    (bench.STATE / "flow").write_text(keep[0])
+    orders = lookup("order", "id", "order.get", idType="entity")["choices"]
+    numbers = lookup("shipment", "id", "shipment.create", idType="increment")["choices"]
+    assert orders[0]["label"] == numbers[0]["value"]
+    assert str(shop("orders/" + orders[0]["value"])["increment_id"]) == numbers[0]["value"]
+    assert lookup("category", "id", "category.get")["choices"]
+    assert lookup("customer", "id", "customerGroup.get")["choices"]
+    assert lookup("storeview", "code", "storeView.getByCode")["choices"]
+    approve([g for g in grants if g["operation"] != "choices:paas_sku_products"])
+    refused()
+    assert bench.run(bench.node(plugin, "adobecommerce.product"), config)[0] == "succeeded"
+    approve(grants)
+    return dict(routes=len(declared), shopGrants=len(grants), distinct=len(ids), selected=sku,
+                order=orders[0]["value"], number=numbers[0]["value"])
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run without -O so the checks are active.")
+    candidate, = [p for p in bench.call("PluginService/ListPlugins")["plugins"]
+                  if p["package"] == "adobe-commerce" and p["version"] == sys.argv[1]]
+    print(json.dumps(verify(candidate), indent=2))

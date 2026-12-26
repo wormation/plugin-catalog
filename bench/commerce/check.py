@@ -50,7 +50,7 @@ def shop(path, data=None, method=None):
 
 def seed():
     rows = []
-    existing = {p["sku"]: p for p in shop("products?searchCriteria%5BpageSize%5D=100&fields=items%5Bsku,name,price%5D")["items"]}
+    existing = {p["sku"]: p for p in shop("products?searchCriteria%5BpageSize%5D=100&fields=items%5Bsku,name,price%5D")["items"] or []}
     for n in range(1, 13):
         row = dict(sku=f"DEMO-{n:02}", name=f"Demo product {n}", price=20 - n)
         if row["sku"] in existing:
@@ -316,7 +316,7 @@ def installed(bundle):
     """Allow only the PaaS credential. Never approve IMS or lookup grants here."""
     package = json.loads(bundle)
     manifest = package["manifest"]
-    assert manifest["id"] == "adobe-commerce" and manifest["kinds"] == ["adobecommerce.api"]
+    assert manifest["id"] == "adobe-commerce" and "adobecommerce.api" in manifest["kinds"]
     if not re.fullmatch(r"\d+\.\d+\.\d+", manifest["version"]):
         raise ValueError("Expected a stable version")
     digest = hashlib.sha256(base64.b64decode(package["component"], validate=True)).hexdigest()
@@ -348,9 +348,17 @@ def run(args):
 
     if args.release_sha256 and not args.previous and not args.inventory_only:
         raise ValueError("Pass the reviewed previous release for the upgrade check")
+    if args.previous:
+        previous, old = installed(args.previous.read_bytes())
     plugin, kind = installed(data)
-    descriptor, = [t for t in bench.call("FlowService/ListNodeTypes")["types"] if t["type"] == kind]
-    operations = inventory(source("src/ops.rs"), json.loads(descriptor["configSchemaJson"]))
+    forms = {t["type"]: json.loads(t["configSchemaJson"]) for t in bench.call("FlowService/ListNodeTypes")["types"]
+             if t["type"] in plugin["kinds"]}
+    operations = inventory(source("src/ops/catalog.rs"), forms[kind])
+    split = {r: bench.node(plugin, f"adobecommerce.{r.lower()}") for r in set(operations.values())}
+    assert set(forms) == {kind, *split.values()}
+    for r, k in split.items():
+        selector, = [f for f in forms[k]["fields"] if f["name"] == "operation"]
+        assert sorted(o["value"] for o in selector["options"]) == sorted(op for op, group in operations.items() if group == r)
     matrix = {key: dict(resource=value, status="untested") for key, value in operations.items()}
     for op, row in matrix.items():
         if row["resource"] in ("company", "purchaseOrderCart", "webhook", "event", "import"):
@@ -387,7 +395,7 @@ def run(args):
     account = bench.credential(plugin, "access token", f"Demo shop {version}", origin=origin, token=token)
 
     def check(op, expected, verify, **config):
-        status, rows, error = bench.run(kind, dict(config, resource=operations[op],
+        status, rows, error = bench.run(split[operations[op]], dict(config, resource=operations[op],
                                                    operation=op, credential=account))
         if token in error or token in json.dumps(rows):
             raise RuntimeError("Credential in result")
@@ -405,7 +413,7 @@ def run(args):
 
     expected = seed()
     flow = json.loads(source("smoke.json"))
-    assert flow["nodes"][1]["type"] == kind
+    assert flow["nodes"][1]["type"] == split["product"]
     assert "credential" not in json.loads(flow["nodes"][1]["configJson"])
     draft = bench.call("FlowService/SaveFlow", flow=flow, importDraft=True)["flow"]
     products, = [n for n in draft["nodes"] if n["id"] == "products"]
@@ -420,7 +428,6 @@ def run(args):
                                   observed="SKU, name and price match the sorted fixture")
     save()
     if args.previous:
-        previous, old = installed(args.previous.read_bytes())
         old_account = bench.credential(previous, "access token", "Previous demo shop", origin=origin, token=token)
         review, before, after, restored = bench.upgrade(old, dict(settings, credential=old_account), kind, account)
         assert before == after == restored == ("succeeded", expected, ""), review
