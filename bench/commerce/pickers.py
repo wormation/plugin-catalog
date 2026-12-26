@@ -1,5 +1,6 @@
 """Verify the split Commerce picker contract on a disposable shop after check.py."""
 import json
+import secrets
 import sys
 
 import bench
@@ -31,16 +32,36 @@ def verify(plugin):
     routes = json.loads(plugin["lookupsJson"])
     declared = {(k, "choices:" + key) for k, kind in routes.items() for key in kind["routes"]}
     assert declared == {(x["kind"], x["operation"]) for x in plugin["operations"]}
-    assert len(routes) == 24 and max(len(r["routes"]) for r in routes.values()) <= 16
+    assert len(routes) == 24 and len(declared) == 120
+    assert sum(key.startswith("choices:paas_") for _, key in declared) == 72
+    assert max(len(r["routes"]) for r in routes.values()) <= 16
+    # Only approve the exact shop routes exercised below, even when other
+    # resources request identically named grants.
+    requested = {
+        "product": {"sku_products", "scopeCode_store_storeViews"},
+        "order": {"id_orders", "id_orders_items"},
+        "shipment": {"id_orders_number", "id_shipments"},
+        "invoice": {"id_invoices_number"},
+        "creditmemo": {"id_creditmemos"},
+        "category": {"id_categories_list", "afterId_categories_list"},
+        "customer": {"id_customerGroups_search", "id_customers_search"},
+        "storeview": {"code_store_storeViews"},
+        "inventory": {"id_inventory_stocks"},
+        "attribute": {"attributeCode_products_attributes"},
+        "taxclass": {"id_taxClasses_search"},
+    }
     grants = []
     for k, kind in routes.items():
         for key, d in kind["routes"].items():
             assert d["connection"] in ("paas", "saas") and d["when"]["operation"]
             if d["connection"] == "paas":
                 assert d["path"].startswith("/rest/") and key.startswith("paas_")
-                grants.append(dict(kind=k, operation="choices:" + key, approved=True))
+                resource = k.split("@")[0].split(".")[-1]
+                if key[5:] in requested.get(resource, set()):
+                    grants.append(dict(kind=k, operation="choices:" + key, approved=True))
             else:
-                assert d["path"].startswith("/V1/") and "inherit" not in d
+                assert key.startswith("saas_") and d["path"].startswith("/V1/") and "inherit" not in d
+    assert len(grants) == sum(map(len, requested.values()))
 
     def approve(ops):
         bench.call("PluginService/SetPluginActivation", package=plugin["package"], version=plugin["version"],
@@ -99,12 +120,29 @@ def verify(plugin):
     assert orders[0]["label"] == numbers[0]["value"]
     assert str(shop("orders/" + orders[0]["value"])["increment_id"]) == numbers[0]["value"]
     assert lookup("category", "id", "category.get")["choices"]
+    assert lookup("category", "afterId", "category.move", parentId="1")["choices"]
+    assert lookup("order", "id", "orderItem.get")["choices"]
+    assert lookup("shipment", "id", "shipment.get", idType="standard")["choices"]
+    assert lookup("invoice", "id", "invoice.get", idType="increment")["choices"]
+    assert lookup("creditmemo", "id", "creditMemo.get", idType="entity")["choices"]
+    assert lookup("attribute", "attributeCode", "productAttribute.get")["choices"]
+    assert lookup("inventory", "id", "stock.get")["choices"]
+    assert lookup("taxclass", "id", "taxClass.get")["choices"]
+    assert "outlet" in [c["value"] for c in lookup(field="scopeCode")["choices"]]
     assert lookup("customer", "id", "customerGroup.get")["choices"]
+    customer = shop("customers", dict(customer=dict(email=f"picker-{secrets.token_hex(4)}@example.test",
+                                                    firstname="Ada", lastname="Example")))
+    try:
+        key = str(customer["id"])
+        choices = lookup("customer", "id", "customer.get")["choices"]
+        assert {"value": key, "label": key} in choices
+    finally:
+        shop(f"customers/{customer['id']}", method="DELETE")
     assert lookup("storeview", "code", "storeView.getByCode")["choices"]
     approve([g for g in grants if g["operation"] != "choices:paas_sku_products"])
     refused()
     assert bench.run(bench.node(plugin, "adobecommerce.product"), config)[0] == "succeeded"
-    approve(grants)
+    approve([g for g in grants if g["kind"] == bench.node(plugin, "adobecommerce.product")])
     return dict(routes=len(declared), shopGrants=len(grants), distinct=len(ids), selected=sku,
                 order=orders[0]["value"], number=numbers[0]["value"])
 

@@ -67,20 +67,27 @@ bench/setup.sh commerce
 plugin=../_plugins/plugin-adobe-commerce
 gh release download v3.0.0 -R wormation/plugin-adobe-commerce -p '*.wormation-plugin' -O bench/.state/previous.wormation-plugin
 echo 'd6c86910c7a81b6befdaf71675c623212c1a0ba605d1ccd00a83b35ee3e07889  bench/.state/previous.wormation-plugin' | shasum -a 256 -c -
-PYTHONPATH=bench python3 bench/commerce/check.py "$plugin" "$plugin/adobe-commerce.wormation-plugin" --previous bench/.state/previous.wormation-plugin
+gh release download v3.1.0 -R wormation/plugin-adobe-commerce -p '*.wormation-plugin' -O bench/.state/release.wormation-plugin
+PYTHONPATH=bench python3 bench/commerce/check.py "$plugin" bench/.state/release.wormation-plugin \
+  --previous bench/.state/previous.wormation-plugin \
+  --release-sha256 e386ae162d5b86fbdc878a88727e7e7bb3333990436b568cccb46a07fb810d02
 PYTHONPATH=bench python3 bench/commerce/pickers.py 3.1.0
 PYTHONPATH=bench python3 bench/commerce/limits.py 3.1.0
 ```
 
-For a release, point `check.py` at the downloaded bundle and pass
-`--release-sha256` with its independently verified digest. The checkout needs
-the corresponding `v<version>` tag. Without that flag, the script reads local
-sources and marks the report as a rehearsal. `--inventory-only` installs and
+The checkout needs the corresponding `v<version>` tag. The matrix exits
+with `Coverage incomplete` on this edition. Inspect the report before
+running the picker and limits checks. For a rehearsal use a local bundle
+and omit `--release-sha256`. The example pins the component built on the
+release runner; a different local digest requires a matching local example.
+`--inventory-only` installs and
 compares the legacy selector and 24 resource nodes with `src/ops/catalog.rs`
 without creating shop fixtures. After the sales fixtures exist, `pickers.py`
-reviews the route inventory, enables only PaaS lookups, checks two product
-pages, scope changes, document number selection, manual input and revocation.
-It leaves the PaaS routes enabled for the editor checks.
+reviews the route inventory and enables only the PaaS lookups under test.
+It checks two product pages, two store views with different product names,
+document numbers, customer ID projection, manual input and revocation.
+It leaves the two Products routes enabled for editor checks. Allow for the
+30-lookups-per-minute user limit before repeating the test.
 
 The script approves only the access-token connection. Inspect
 `bench/.state/commerce-<version>-<local|release|inventory>.json` even when it exits nonzero. Failures
