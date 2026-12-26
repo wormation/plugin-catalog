@@ -1,35 +1,35 @@
 {
   "package": "forgejo",
   "name": "Forgejo",
-  "summary": "Triage issues, review pull requests, manage repositories and releases, and transfer files on your Forgejo instance. The Federation node cannot read the instance actor on Forgejo 15.0.2.",
+  "summary": "Triage issues, review pull requests, manage repositories and releases, and transfer files on your Forgejo instance. Requires Wormation 0.68.0 or later. Create personal SSH keys in Forgejo account settings.",
   "category": "development",
   "kind": "plugin",
   "repository": "wormation/plugin-forgejo",
   "repositoryId": 1499876238,
   "tested": {
-    "tag": "v2.0.0",
-    "bundleSha256": "0829b22765abef94463e2a6a23b47e6a2d3d023239ff39c8614bfbc6dd0916a1",
-    "wormation": "0.65.0",
-    "date": "2026-12-25"
+    "tag": "v3.0.0",
+    "bundleSha256": "83325afd4335fbb8b05cc40410cf0d7eab7202f1304c0311b128e82e820c26f0",
+    "wormation": "0.68.0",
+    "date": "2026-12-26"
   },
   "screenshots": [
     {
-      "sha256": "04b2ce2c9259e939fddba6b270762d0da56ec016a86c4f9363df0878bd109576",
-      "thumbnailSha256": "3a3385d128a02cacab62766b6b670b473396502d3348cea7356b0db719592ec7",
+      "sha256": "2bde336293198c260696f5b5e8a2033ef5e43c38934f93acbba2c8f8bdd74880",
+      "thumbnailSha256": "7177b441f6d117b88fdbb4a0c9f01b3f6bc0cd34d61b7c5e3edb333c9d4f5266",
       "width": 1600,
       "height": 1000,
-      "alt": "Forgejo List issues node with the Riverside connection and separate owner and repository fields",
-      "caption": "Choose a repository and list its issues",
-      "release": "v2.0.0"
+      "alt": "Forgejo 3.0.0 pull request picker showing Add guide, number 3, in the team/tools repository",
+      "caption": "Choose a pull request by title and save its number",
+      "release": "v3.0.0"
     },
     {
-      "sha256": "fcd3da99eaeb459a7972d46aa39eaa7b6bf03bcdaa136e528ab9706cd8ce2bda",
-      "thumbnailSha256": "1308ffb18762c5421b5598de01749506f8c3c7ee3edde8c43660a2c822d48d6a",
+      "sha256": "2ee98368255e4aae96e0a5ffbc8311193125e503013ecdfd97786c632e73a05a",
+      "thumbnailSha256": "e372c92a21042811a260c3718232db9794112613d7a43b793f1c3006bdc748fc",
       "width": 1600,
       "height": 1000,
-      "alt": "Successful run showing the number, state and title of three open Forgejo issues in a table",
-      "caption": "Keep the issue details needed for review",
-      "release": "v2.0.0"
+      "alt": "Successful Review summary step showing pull request 3, open, Add guide, after a Forgejo read",
+      "caption": "Keep the number, state and title for review",
+      "release": "v3.0.0"
     }
   ]
 }
