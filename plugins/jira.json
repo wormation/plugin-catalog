@@ -1,0 +1,35 @@
+{
+  "package": "jira",
+  "name": "Jira Cloud",
+  "summary": "Create, find and update Jira Cloud issues, add comments and list transitions. Live testing covered issue operations only. Changing releases or components requires project administration access.",
+  "category": "development",
+  "kind": "plugin",
+  "repository": "wormation/plugin-jira",
+  "repositoryId": 1504946675,
+  "tested": {
+    "tag": "v0.1.0",
+    "bundleSha256": "6afc3330e2a1c9ac00d5ec94680af86fd78e9efd59f44c515bcd265b07f580e6",
+    "wormation": "0.67.1",
+    "date": "2026-12-26"
+  },
+  "screenshots": [
+    {
+      "sha256": "339865778a41fad05b483d9fbefd3b0a812412f46ee8e77795ae4e568dc06837",
+      "thumbnailSha256": "0a3aa6dd85821157612a78731b9d710ba07f8f32ae4131904074f7f8ec04ee8a",
+      "width": 1740,
+      "height": 1160,
+      "alt": "Jira Issues search configured with a mapped issue key and the summary field",
+      "caption": "Find a Jira issue by its key",
+      "release": "v0.1.0"
+    },
+    {
+      "sha256": "c60e9ed265858a0894ef4d05ce42510a79db4f42653f46b097787e1378126f64",
+      "thumbnailSha256": "c2e4fe9305f0e15aed05457996b640a08c4880641099b8a0e2d2f3409739013f",
+      "width": 1740,
+      "height": 1160,
+      "alt": "Successful flow showing the synthetic Jira issue summary in the output table",
+      "caption": "Keep only the issue summary",
+      "release": "v0.1.0"
+    }
+  ]
+}
