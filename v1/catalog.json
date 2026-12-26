@@ -308,6 +308,113 @@
       ]
     },
     {
+      "package": "discord",
+      "name": "Discord",
+      "summary": "Send bot messages and polls, post files through webhooks and review Wormation approvals in Discord. Approval buttons require a public HTTPS endpoint and a linked reviewer.",
+      "category": "communication",
+      "kind": "plugin",
+      "repository": "wormation/plugin-discord",
+      "repositoryId": 1499876447,
+      "tested": {
+        "tag": "v2.0.0",
+        "bundleSha256": "6bdb7e784bbda768e8864734b5c817e669d1a6b61db201088cd73cdf2a505750",
+        "wormation": "0.66.0",
+        "date": "2026-12-26"
+      },
+      "screenshots": [
+        {
+          "sha256": "e9e307bea77af734ef76bf94de9ea15c9cd81edd8ca11a70363421196e40920e",
+          "thumbnailSha256": "383dff077a5a0387e298d146a9a665179530fe08055979296fa7a5e8c1b0f95e",
+          "width": 1740,
+          "height": 1120,
+          "alt": "Discord Get Many configured with a channel and a message boundary from the previous step",
+          "caption": "Read messages before a given message ID",
+          "release": "v2.0.0"
+        },
+        {
+          "sha256": "c46dc920e9c5e15f102c3a469a0954d1aabfe79960ee08f483d89db9f519742d",
+          "thumbnailSha256": "e0637ba3e60e5f315ca43a119e593d94b801290fe2c7370bc5ef634b478e72b1",
+          "width": 1740,
+          "height": 1120,
+          "alt": "Successful workshop schedule flow showing two announcements read from Discord",
+          "caption": "Keep the text of each announcement",
+          "release": "v2.0.0"
+        }
+      ],
+      "level": "silver",
+      "checks": [
+        {
+          "rule": "tested-release",
+          "status": "done"
+        },
+        {
+          "rule": "least-access",
+          "status": "done"
+        },
+        {
+          "rule": "setup-docs",
+          "status": "done"
+        },
+        {
+          "rule": "maintainer",
+          "status": "done"
+        },
+        {
+          "rule": "automated-tests",
+          "status": "done"
+        },
+        {
+          "rule": "clear-errors",
+          "status": "done"
+        },
+        {
+          "rule": "paging",
+          "status": "done"
+        },
+        {
+          "rule": "safe-upgrades",
+          "status": "done"
+        },
+        {
+          "rule": "pickers",
+          "status": "todo",
+          "note": "Channel and message IDs must be entered or mapped in the editor."
+        },
+        {
+          "rule": "field-help",
+          "status": "todo",
+          "note": "The approval form does not explain where to find the downstream Approval node ID."
+        },
+        {
+          "rule": "example-flow",
+          "status": "done"
+        },
+        {
+          "rule": "troubleshooting",
+          "status": "done"
+        },
+        {
+          "rule": "screenshots",
+          "status": "done"
+        },
+        {
+          "rule": "all-operations",
+          "status": "todo",
+          "note": "The live checks covered all three nodes but only a subset of bot operations, excluding server administration and moderation."
+        },
+        {
+          "rule": "current-sdk",
+          "status": "todo",
+          "note": "The release uses SDK 0.3.0. The stable version on the test date was 0.6.0."
+        },
+        {
+          "rule": "memory-limits",
+          "status": "todo",
+          "note": "Large batches and attachments near the 2 MiB request limit remain untested."
+        }
+      ]
+    },
+    {
       "package": "forgejo",
       "name": "Forgejo",
       "summary": "Triage issues, review pull requests, manage repositories and releases, and transfer files on your Forgejo instance. The Federation node cannot read the instance actor on Forgejo 15.0.2.",
