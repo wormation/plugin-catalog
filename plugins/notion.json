@@ -1,0 +1,35 @@
+{
+  "package": "notion",
+  "name": "Notion",
+  "summary": "Create, retrieve and search Notion pages shared with your connection. Map a JSON payload to create a page or pass a cursor to continue a search.",
+  "category": "productivity",
+  "kind": "plugin",
+  "repository": "wormation/plugin-notion",
+  "repositoryId": 1499876221,
+  "tested": {
+    "tag": "v0.2.0",
+    "bundleSha256": "abe649db4a4c547467d6597747313db5271231d91a2aeff7fc3873680347ffb1",
+    "wormation": "0.67.0",
+    "date": "2026-12-26"
+  },
+  "screenshots": [
+    {
+      "sha256": "1fe2179fe5bebec523dc4cfda84d20ba625fe24e2d72a84c03baa9b08c8d973d",
+      "thumbnailSha256": "dfd71a9adc257600537dffb90303bdca1def6c4f42e93de2bc3ebccc9cbe08c5",
+      "width": 1740,
+      "height": 1210,
+      "alt": "Notion Search pages with a workshop agenda query and page size of two",
+      "caption": "Find workshop agendas by title",
+      "release": "v0.2.0"
+    },
+    {
+      "sha256": "704de67d92533772993e4faecb71e90bdc34caa295a247e4ebcca6ca58d4d3e5",
+      "thumbnailSha256": "b1d204d13a388a8453a99058d60ede6992804b0988f479206df900e9b93003db",
+      "width": 1740,
+      "height": 1210,
+      "alt": "Successful Notion workshop reading list flow with the topics Retrospective and Planning",
+      "caption": "Extract topics from two page titles",
+      "release": "v0.2.0"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "tested-release": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/notion-0.2.0.md"
+  },
+  "least-access": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/notion-0.2.0.md#requested-access"
+  },
+  "setup-docs": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-notion/blob/v0.2.0/README.md"
+  },
+  "maintainer": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/docs/maintainers.md"
+  },
+  "automated-tests": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-notion/actions/runs/50565676045"
+  },
+  "clear-errors": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/notion-0.2.0.md#failures"
+  },
+  "paging": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/notion-0.2.0.md#results"
+  },
+  "safe-upgrades": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/notion-0.2.0.md#upgrade-from-v010"
+  },
+  "pickers": {
+    "status": "todo",
+    "reason": "Get page requires a typed or mapped page ID."
+  },
+  "field-help": {
+    "status": "todo",
+    "reason": "The JSON payload field lacks an example of the parent and title properties needed to create a page."
+  },
+  "example-flow": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/notion-0.2.0.md#results"
+  },
+  "troubleshooting": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-notion/blob/v0.2.0/README.md#operations"
+  },
+  "screenshots": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/notion-0.2.0.md#interface"
+  },
+  "all-operations": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/notion-0.2.0.md#results"
+  },
+  "current-sdk": {
+    "status": "todo",
+    "reason": "The release uses SDK 0.3.0. The stable version at verification was 0.7.0."
+  },
+  "memory-limits": {
+    "status": "todo",
+    "reason": "Batches near 1,024 inputs and responses near 10 MiB were not tested."
+  }
+}
