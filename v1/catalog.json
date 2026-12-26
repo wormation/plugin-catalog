@@ -92,38 +92,38 @@
       "repository": "wormation/plugin-adobe-commerce",
       "repositoryId": 1497071395,
       "tested": {
-        "tag": "v3.1.0",
-        "bundleSha256": "e386ae162d5b86fbdc878a88727e7e7bb3333990436b568cccb46a07fb810d02",
-        "wormation": "0.67.0",
+        "tag": "v4.0.0",
+        "bundleSha256": "c165cc15968b1e853349d8208df200fcbf8e125d32aa1784fa80f8312c253b33",
+        "wormation": "0.68.0",
         "date": "2026-12-26"
       },
       "screenshots": [
         {
-          "sha256": "20ab5dd3b3e75da758f5a3731e54be0360b00744d16f2ccafb6ce95bf454e6dc",
-          "thumbnailSha256": "f6aa412857b00eeee62d51e714e4cce9b980a8fd0ab9aa6690e254b8c4c5e790",
-          "width": 1600,
-          "height": 1180,
-          "alt": "Adobe Commerce Products node open with store scope, the SKU picker and six products on page two",
-          "caption": "Choose a product by name and save its SKU",
-          "release": "v3.1.0"
-        },
-        {
-          "sha256": "7cf5adcd4a8b699d4990ca8f878f16717e654cad794177244b45f982d405f643",
-          "thumbnailSha256": "490f4fca49c53bd6be21b1712694a265a6a11c1816840aa03c5210a2c460c62f",
+          "sha256": "0fad8917a04f1a34242e404b36c9c5f1f430ed72afa25a8675ad9130a3865250",
+          "thumbnailSha256": "fa9d542b5c59ca32557dbec2f3ea8c533b39ca8a104bd525e6438ae9c231a23a",
           "width": 1800,
           "height": 1050,
           "alt": "Successful Products by price flow with twelve rows of SKU, name and price, sorted from 8 to 19",
           "caption": "Read three pages and keep SKU, name and price",
-          "release": "v3.1.0"
+          "release": "v4.0.0"
         },
         {
-          "sha256": "63c980b796cad1323cd586e6ca041eb6a9cbb0b9f616d4866a2f97af05ae226b",
-          "thumbnailSha256": "f5b1b790abdbe80d4b4d87183cf40c28a2dc04f5b4ea12d2ba2828cb6fc74a7a",
+          "sha256": "d691e2aa4684427d3bc1dd51c063d9508069e33a679d78e11b9a9ed4721216f9",
+          "thumbnailSha256": "e270e8e380aa63032d3989f26e48fbba7c5c97874379488b59b5693389b3ef37",
           "width": 1800,
           "height": 1050,
-          "alt": "Successful run of Start, List demo products and Keep SKU, name and price, showing 12 items",
-          "caption": "Run the included Products by price example",
-          "release": "v3.1.0"
+          "alt": "Expanded Products node with page size, maximum items and the response projection used in the example",
+          "caption": "Limit a catalog search and choose the fields to return",
+          "release": "v4.0.0"
+        },
+        {
+          "sha256": "d531c44d74a93a2aa85dea4ed5e84adc46a03d9660e29a6771c3777cf41846d3",
+          "thumbnailSha256": "79b3079b1c3ee6656d2b55af6f3cf96f57d0c410af9a1d2660aed606a5a00a51",
+          "width": 1600,
+          "height": 1180,
+          "alt": "Adobe Commerce Products 4.0.0 with the SKU picker showing the six products on page two",
+          "caption": "Choose a product by name and save its SKU",
+          "release": "v4.0.0"
         }
       ],
       "level": "gold",
@@ -183,7 +183,7 @@
         {
           "rule": "all-operations",
           "status": "todo",
-          "note": "120 of 159 operations passed; Mage-OS rejected an invoice refund and 38 operations need other services or features."
+          "note": "124 of 151 operations passed on the published bundle. The other 27 passed on earlier v4 builds, including linked SaaS tests."
         },
         {
           "rule": "current-sdk",

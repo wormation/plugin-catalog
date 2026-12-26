@@ -72,14 +72,14 @@ export WORMATION_VERSION=v0.68.0
 python3 bench/bench.py up commerce
 bench/setup.sh commerce
 plugin=../_plugins/plugin-adobe-commerce
-gh release download v3.0.0 -R wormation/plugin-adobe-commerce -p '*.wormation-plugin' -O bench/.state/previous.wormation-plugin
-echo 'd6c86910c7a81b6befdaf71675c623212c1a0ba605d1ccd00a83b35ee3e07889  bench/.state/previous.wormation-plugin' | shasum -a 256 -c -
-gh release download v3.1.0 -R wormation/plugin-adobe-commerce -p '*.wormation-plugin' -O bench/.state/release.wormation-plugin
+gh release download v3.1.0 -R wormation/plugin-adobe-commerce -p '*.wormation-plugin' -O bench/.state/previous.wormation-plugin
+echo 'e386ae162d5b86fbdc878a88727e7e7bb3333990436b568cccb46a07fb810d02  bench/.state/previous.wormation-plugin' | shasum -a 256 -c -
+gh release download v4.0.0 -R wormation/plugin-adobe-commerce -p '*.wormation-plugin' -O bench/.state/release.wormation-plugin
 PYTHONPATH=bench python3 bench/commerce/check.py "$plugin" bench/.state/release.wormation-plugin \
   --previous bench/.state/previous.wormation-plugin \
-  --release-sha256 e386ae162d5b86fbdc878a88727e7e7bb3333990436b568cccb46a07fb810d02
-PYTHONPATH=bench python3 bench/commerce/pickers.py 3.1.0
-PYTHONPATH=bench python3 bench/commerce/limits.py 3.1.0
+  --release-sha256 c165cc15968b1e853349d8208df200fcbf8e125d32aa1784fa80f8312c253b33
+PYTHONPATH=bench python3 bench/commerce/pickers.py 4.0.0
+PYTHONPATH=bench python3 bench/commerce/limits.py 4.0.0
 ```
 
 The checkout needs the corresponding `v<version>` tag. The matrix exits
