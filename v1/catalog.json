@@ -957,38 +957,38 @@
       "repository": "wormation/plugin-home-assistant",
       "repositoryId": 1499876107,
       "tested": {
-        "tag": "v0.3.0",
-        "bundleSha256": "8352f76104e8185d6cdc1c524096b5f5fb08b0797a630b52b095fd1da3e78d7d",
+        "tag": "v1.0.0",
+        "bundleSha256": "c77e98aa5a9f55912bd6d86f250bde9ad30228726e137962a435ef7d1ad12a11",
         "wormation": "0.71.0",
         "date": "2026-12-27"
       },
       "screenshots": [
         {
-          "sha256": "d9f8976533868ce96837e51568eb1d50bddc72a51f8520c738d901e0cdb7a07b",
-          "thumbnailSha256": "fdcfee583d09690d32a05b0a79930b4d17e20250bb5483e1fb3dd19abb588ec0",
+          "sha256": "b7206fd9aac0aa8d9de49c4e906d1036a3aab17432a08b6170636309e03b2755",
+          "thumbnailSha256": "ec2188271ae22f583841abb9f6d9514ee86982fc9b5c5ee104687913a89ecf5d",
           "width": 1600,
           "height": 1000,
           "alt": "The Home Assistant node in Outdoor temperature shows the menu of eleven read operations.",
           "caption": "Choose a Home Assistant operation",
-          "release": "v0.3.0"
+          "release": "v1.0.0"
         },
         {
-          "sha256": "52c6952038b56ee52cb709cf8340c095d88eb42eeb1d148cac27e00331e1c7e8",
-          "thumbnailSha256": "536f6c683a21ff167041376a426a28b9f4fb7c23b373e05231636979d661e510",
+          "sha256": "b52856518de7d1167f2c9e7439daf32cadbcfedeeefe560648a537b68402eaa9",
+          "thumbnailSha256": "099d52169fee3366d86c6fc6088225b6316fe96c12b3cb0d9522b1a7aa5c475e",
           "width": 1600,
           "height": 1000,
           "alt": "The entity picker shows four matches for Outside with sensor.outside_temperature selected.",
           "caption": "Find an entity by name or ID",
-          "release": "v0.3.0"
+          "release": "v1.0.0"
         },
         {
-          "sha256": "094843c4f8be67398ac00f2f71d21eef8b6e499380cf621d424e207aff641248",
-          "thumbnailSha256": "f4cde67a3b3984a1c4e6da3089f82878a8ce3c9b74bdac47247c64623e55ad47",
+          "sha256": "0235a81c6ded0fe9f5c4040925df967a71d7881d3c02c23863a57bc17915f8f7",
+          "thumbnailSha256": "c5250b322d1d81ed60f4816449246c6ecfe01165731f5c0b65754ed20f4b48ff",
           "width": 1600,
           "height": 1000,
           "alt": "The completed flow shows Outside Temperature, 15.6 and °C in the Edit Fields output.",
           "caption": "Keep the sensor name, reading and unit",
-          "release": "v0.3.0"
+          "release": "v1.0.0"
         }
       ],
       "level": "platinum",
