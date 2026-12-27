@@ -2710,47 +2710,38 @@
     {
       "package": "wordpress",
       "name": "WordPress",
-      "summary": "Create and update posts, pages, users and media, upload images, and find categories and tags.",
+      "summary": "Draft and publish posts and pages, upload featured images, manage users and find categories and tags. Sync articles by modification date.",
       "category": "content",
       "kind": "plugin",
       "repository": "wormation/plugin-wordpress",
       "repositoryId": 1499876115,
       "tested": {
-        "tag": "v0.3.3",
-        "bundleSha256": "2fad40bc7db887d10f2299bcccfb6ca3f4b7ab196d41decfab3b19b34c6b2156",
-        "wormation": "0.65.0",
-        "date": "2026-12-25"
+        "tag": "v1.0.0",
+        "bundleSha256": "d843f061acae0fc82cb2f874ed3da7dd028f1cde4d52ef925b7cd25d6b363bb9",
+        "wormation": "0.71.0",
+        "date": "2026-12-27"
       },
       "screenshots": [
         {
-          "sha256": "bfa0f8f7ce84c840b20d72aebc31f0fad0abd70d69e46e9f1e7e6cc318060776",
-          "thumbnailSha256": "20d67252d4b2e2a6dc67ee306e93441aa0cb0a6a35047039c669051076431740",
+          "sha256": "5495afb7fdb6f6e7287277d961be967fa3dc9c18d3ae56aa12a87ddb976f11bc",
+          "thumbnailSha256": "2a38c769d4585095f90d0a78cbfe4b3de5ca827be87f5a1f9ec75048fd93d030",
           "width": 1600,
           "height": 1000,
-          "alt": "Flow after a successful run: get an image, upload it to WordPress, add alt text and create a draft",
-          "caption": "Publish a post with a cover image",
-          "release": "v0.3.3"
+          "alt": "The WordPress node searches posts on the Riverside Journal connection. Four matching articles pass to Edit Fields.",
+          "caption": "Find published articles by search term",
+          "release": "v1.0.0"
         },
         {
-          "sha256": "bc0ace1513fbaaaa199886553095897eeb4afc23004debb5c741ca9544253e0d",
-          "thumbnailSha256": "0ce045d86f28d5875eb8942c1bdb30d52454627f969843d18ce05c8248b26c0c",
+          "sha256": "4436d53ac2f3e45e9d7c57b42c8659489688d8590f9cded48584e1205cadd2cc",
+          "thumbnailSha256": "4d04a2212586e3d57250ab995aa1bdc54dc082cf6d9a26c2dfba61bbe5e399f6",
           "width": 1600,
           "height": 1000,
-          "alt": "Create draft node open, showing connection, resource, operation and content",
-          "caption": "Choose what to create or update",
-          "release": "v0.3.3"
-        },
-        {
-          "sha256": "ed2616b137805f5c30797947c0c34f85841e98d2c09f5fa9f892022b1e8e3a10",
-          "thumbnailSha256": "404d082b5b39723f819ab6baaa90c7d060fa4a26704f8b532785c2ce9dd415a3",
-          "width": 1600,
-          "height": 1000,
-          "alt": "Output of the Create draft node with the ID, link and status of the new post",
-          "caption": "Use the new post in the next step",
-          "release": "v0.3.3"
+          "alt": "The completed River guide index flow shows four rows with the WordPress post ID, publication status and title.",
+          "caption": "Keep the ID, status and title for each article",
+          "release": "v1.0.0"
         }
       ],
-      "level": "bronze",
+      "level": "platinum",
       "checks": [
         {
           "rule": "tested-release",
@@ -2774,8 +2765,7 @@
         },
         {
           "rule": "clear-errors",
-          "status": "todo",
-          "note": "Outages are reported as rejected input, and reading public posts hides a wrong password"
+          "status": "done"
         },
         {
           "rule": "paging",
@@ -2815,8 +2805,7 @@
         },
         {
           "rule": "memory-limits",
-          "status": "todo",
-          "note": "Results and files near the documented limits were not tested"
+          "status": "done"
         }
       ]
     }
