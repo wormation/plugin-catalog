@@ -1500,47 +1500,38 @@
     {
       "package": "nextcloud",
       "name": "Nextcloud",
-      "summary": "Work with Nextcloud files, shares, Talk, Deck, calendars, contacts and users. Downloads text files only.",
+      "summary": "Download binary files, manage shares, send Talk messages and work with Deck cards, calendars and contacts. Check paths in batches and compare snapshots. Requires Wormation 0.71.0 or later.",
       "category": "files",
       "kind": "plugin",
       "repository": "wormation/plugin-nextcloud",
       "repositoryId": 1499708353,
       "tested": {
-        "tag": "v2.0.0",
-        "bundleSha256": "02f0321629b3d01f1decb3cc982c63026c2003e7768c54ac12dbbc96b1526ca4",
-        "wormation": "0.65.0",
-        "date": "2026-12-25"
+        "tag": "v3.0.0",
+        "bundleSha256": "7f09bf5d2faa5d2b719c858ed6c3d8cc4b951d438c5bf4d985f52db63660721b",
+        "wormation": "0.71.0",
+        "date": "2026-12-27"
       },
       "screenshots": [
         {
-          "sha256": "4c81af02bdfd1c69ea26469ef1dd9d2c2ed65df2514d53a7198545b07b476af7",
-          "thumbnailSha256": "be3269d68543ca0da9f95a73e77d2e4948a529b54abc7d860a0e1723b684f36e",
+          "sha256": "dafc8c0a8d0f8bfba54f4760d02b1afab7072841647b91b93bc3cc4c178fa123",
+          "thumbnailSha256": "c9d64f45e7b0e923796532c64c5eeea0e3e89cdb9a274a646731e93fa2c6cbc8",
           "width": 1600,
           "height": 1000,
-          "alt": "Flow after a successful run: list a Nextcloud folder and keep two fields",
-          "caption": "List files in a folder",
-          "release": "v2.0.0"
+          "alt": "The completed Nextcloud flow shows three Deck cards with their titles, IDs and positions in the Edit Fields output.",
+          "caption": "Review the cards in the selected stack",
+          "release": "v3.0.0"
         },
         {
-          "sha256": "b3bddc36b81b790020b9da7553cd4bff2e67b48318e2d275b14affc5c700b9fa",
-          "thumbnailSha256": "7773122f5a7370dda9e8af4f3247f86b9b8767a7a8f21e372cfb8eac66e40f03",
+          "sha256": "d88427d1ec8bff16d0b927ff56963d02adec091c88634ba857a727d9fc8ddaa9",
+          "thumbnailSha256": "9879a7c7d9f09c7f396c404a9f885c8a53f1e74433d9873d6a0f0c2422b36529",
           "width": 1600,
           "height": 1000,
-          "alt": "List folder node open, showing connection, operation and path",
-          "caption": "Choose from file, Talk, Deck and calendar operations",
-          "release": "v2.0.0"
-        },
-        {
-          "sha256": "9661fef041d33d35adbec489b54a60f04ce928e6ccb5309b8eeeacc3c774d7d9",
-          "thumbnailSha256": "da4ee5c973c4d85e86e48f3e97559002db3ab5d307db55e88886df81bf484124",
-          "width": 1600,
-          "height": 1000,
-          "alt": "Output table with the names and change dates of five files",
-          "caption": "Use each file in the next step",
-          "release": "v2.0.0"
+          "alt": "Nextcloud Deck Cards form showing a saved connection, the selected board and four stack choices.",
+          "caption": "Choose a stack from the selected board",
+          "release": "v3.0.0"
         }
       ],
-      "level": "bronze",
+      "level": "gold",
       "checks": [
         {
           "rule": "tested-release",
@@ -1564,8 +1555,7 @@
         },
         {
           "rule": "clear-errors",
-          "status": "todo",
-          "note": "Errors mostly show only the HTTP status, and the connection test fails with a correct password"
+          "status": "done"
         },
         {
           "rule": "paging",
@@ -1577,23 +1567,19 @@
         },
         {
           "rule": "pickers",
-          "status": "todo",
-          "note": "Rooms, boards, calendars and users must be entered by ID or name"
+          "status": "done"
         },
         {
           "rule": "field-help",
-          "status": "todo",
-          "note": "Many fields show only a technical name"
+          "status": "done"
         },
         {
           "rule": "example-flow",
-          "status": "todo",
-          "note": "The plugin does not include an example flow"
+          "status": "done"
         },
         {
           "rule": "troubleshooting",
-          "status": "todo",
-          "note": "The documentation has no section about common problems"
+          "status": "done"
         },
         {
           "rule": "screenshots",
@@ -1602,17 +1588,15 @@
         {
           "rule": "all-operations",
           "status": "todo",
-          "note": "Tasks, contacts, webhooks and groups were not tested, and binary downloads fail"
+          "note": "The live checks covered selected operations. User creation, webhook registration, shares and calendar or contact writes remain unverified."
         },
         {
           "rule": "current-sdk",
-          "status": "todo",
-          "note": "Uses plugin SDK 0.3.0"
+          "status": "done"
         },
         {
           "rule": "memory-limits",
-          "status": "todo",
-          "note": "Results and files near the documented limits were not tested"
+          "status": "done"
         }
       ]
     },
