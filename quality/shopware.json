@@ -1,0 +1,66 @@
+{
+  "tested-release": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/shopware-1.0.0.md"
+  },
+  "least-access": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/shopware-1.0.0.md#requested-access"
+  },
+  "setup-docs": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-shopware/blob/v1.0.0/README.md#set-up"
+  },
+  "maintainer": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/docs/maintainers.md"
+  },
+  "automated-tests": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-shopware/actions/runs/52081053342"
+  },
+  "clear-errors": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/shopware-1.0.0.md#results"
+  },
+  "paging": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/shopware-1.0.0.md#results"
+  },
+  "safe-upgrades": {
+    "status": "exempt",
+    "reason": "This is the first published Shopware release."
+  },
+  "pickers": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/shopware-1.0.0.md#interface"
+  },
+  "field-help": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-shopware/blob/v1.0.0/src/forms/product.json"
+  },
+  "example-flow": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/shopware-1.0.0.md#interface"
+  },
+  "troubleshooting": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-shopware/blob/3aa7241242dfe9506e12e032226b407446b2d3db/README.md#troubleshooting"
+  },
+  "screenshots": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/shopware-1.0.0.md#interface"
+  },
+  "all-operations": {
+    "status": "todo",
+    "reason": "59 operations were refused by the test shop, and plugin records were not tested."
+  },
+  "current-sdk": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-shopware/blob/v1.0.0/Cargo.lock"
+  },
+  "memory-limits": {
+    "status": "todo",
+    "reason": "Large results were tested, but not files near the upload and download limits."
+  }
+}

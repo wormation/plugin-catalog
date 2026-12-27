@@ -2284,6 +2284,111 @@
       ]
     },
     {
+      "package": "shopware",
+      "name": "Shopware",
+      "summary": "Manage products, orders, customers, documents and media in your Shopware 6 shop. Pick records by name and change the status of orders, payments and deliveries. Requires a Shopware integration and Wormation 0.70.0 or later.",
+      "category": "commerce",
+      "kind": "plugin",
+      "repository": "wormation/plugin-shopware",
+      "repositoryId": 1513111082,
+      "tested": {
+        "tag": "v1.0.0",
+        "bundleSha256": "b6db8472dbe4f1952f2778d2a02b54b170818433631d19586c0b876be74350e0",
+        "wormation": "0.70.0",
+        "date": "2026-12-27"
+      },
+      "screenshots": [
+        {
+          "sha256": "d10c4aa6d467958ed18c5bd3ba926cdc4993baced6e29f5f1ea6578024c5ff87",
+          "thumbnailSha256": "702c2294682e7c89d8be0398b78e918cfc0d6ace114b4de2ddd02c86243cfc05",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Successful Products low on stock flow with a table of six products and their stock, from 1 to 8",
+          "caption": "Find the products that are running low",
+          "release": "v1.0.0"
+        },
+        {
+          "sha256": "3b201a6f895984bac0a8886c53bebcefcf5f570157019bb9485d594bcdc54fef",
+          "thumbnailSha256": "dc70358e061087f3cb8861327fa60f9db96a0c0e22a8910b4c5bda10a25f3049",
+          "width": 1600,
+          "height": 1000,
+          "alt": "Shopware product node with the Update operation and a picker listing eight products by number and name",
+          "caption": "Search for a product instead of copying its ID",
+          "release": "v1.0.0"
+        }
+      ],
+      "level": "gold",
+      "checks": [
+        {
+          "rule": "tested-release",
+          "status": "done"
+        },
+        {
+          "rule": "least-access",
+          "status": "done"
+        },
+        {
+          "rule": "setup-docs",
+          "status": "done"
+        },
+        {
+          "rule": "maintainer",
+          "status": "done"
+        },
+        {
+          "rule": "automated-tests",
+          "status": "done"
+        },
+        {
+          "rule": "clear-errors",
+          "status": "done"
+        },
+        {
+          "rule": "paging",
+          "status": "done"
+        },
+        {
+          "rule": "safe-upgrades",
+          "status": "exempt",
+          "note": "This is the first published Shopware release."
+        },
+        {
+          "rule": "pickers",
+          "status": "done"
+        },
+        {
+          "rule": "field-help",
+          "status": "done"
+        },
+        {
+          "rule": "example-flow",
+          "status": "done"
+        },
+        {
+          "rule": "troubleshooting",
+          "status": "done"
+        },
+        {
+          "rule": "screenshots",
+          "status": "done"
+        },
+        {
+          "rule": "all-operations",
+          "status": "todo",
+          "note": "59 operations were refused by the test shop, and plugin records were not tested."
+        },
+        {
+          "rule": "current-sdk",
+          "status": "done"
+        },
+        {
+          "rule": "memory-limits",
+          "status": "todo",
+          "note": "Large results were tested, but not files near the upload and download limits."
+        }
+      ]
+    },
+    {
       "package": "slack",
       "name": "Slack",
       "summary": "List Slack channels and send messages using a bot token. Pass the cursor to fetch another page and check the ok field before using a message receipt.",
