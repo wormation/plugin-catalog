@@ -1,35 +1,44 @@
 {
   "package": "home-assistant",
   "name": "Home Assistant",
-  "summary": "Find Home Assistant entities by name or ID and read their current state, attributes and timestamps. Read-only.",
+  "summary": "Read entity states, history and logbook entries. Explore calendars, available actions and system status. Read-only.",
   "category": "smart-home",
   "kind": "plugin",
   "repository": "wormation/plugin-home-assistant",
   "repositoryId": 1499876107,
   "tested": {
-    "tag": "v0.2.0",
-    "bundleSha256": "4f655b817313b4b64cca1e28f2e32fb241d7e5eb9e2f79aba6968a12fcaf120c",
+    "tag": "v0.3.0",
+    "bundleSha256": "8352f76104e8185d6cdc1c524096b5f5fb08b0797a630b52b095fd1da3e78d7d",
     "wormation": "0.71.0",
     "date": "2026-12-27"
   },
   "screenshots": [
     {
-      "sha256": "6062e0047e4018d604f6a1e5fb7bea01ed2cfcb4d8bb2a9894dbc5971cf96dc2",
-      "thumbnailSha256": "29e2dc573d16e3e1a36d53a3b669afd84da9db818eeb8ae8955db06dcddc9baf",
+      "sha256": "d9f8976533868ce96837e51568eb1d50bddc72a51f8520c738d901e0cdb7a07b",
+      "thumbnailSha256": "fdcfee583d09690d32a05b0a79930b4d17e20250bb5483e1fb3dd19abb588ec0",
       "width": 1600,
       "height": 1000,
-      "alt": "The Home Assistant node shows four matches for Outside and the saved ID sensor.outside_temperature.",
-      "caption": "Find an entity by name or ID",
-      "release": "v0.2.0"
+      "alt": "The Home Assistant node in Outdoor temperature shows the menu of eleven read operations.",
+      "caption": "Choose a Home Assistant operation",
+      "release": "v0.3.0"
     },
     {
-      "sha256": "d95282fcdb4809015212194fe5f34e9b232fe9e63ec54032f2fbba492c7940b6",
-      "thumbnailSha256": "a582c0f8ff7c66ba02aa9ca91fd1710fddaa451e75dbfb89ad52558faff928c4",
+      "sha256": "52c6952038b56ee52cb709cf8340c095d88eb42eeb1d148cac27e00331e1c7e8",
+      "thumbnailSha256": "536f6c683a21ff167041376a426a28b9f4fb7c23b373e05231636979d661e510",
       "width": 1600,
       "height": 1000,
-      "alt": "The completed Outdoor temperature flow shows Outside Temperature, 15.6 and °C in the result table.",
+      "alt": "The entity picker shows four matches for Outside with sensor.outside_temperature selected.",
+      "caption": "Find an entity by name or ID",
+      "release": "v0.3.0"
+    },
+    {
+      "sha256": "094843c4f8be67398ac00f2f71d21eef8b6e499380cf621d424e207aff641248",
+      "thumbnailSha256": "f4cde67a3b3984a1c4e6da3089f82878a8ce3c9b74bdac47247c64623e55ad47",
+      "width": 1600,
+      "height": 1000,
+      "alt": "The completed flow shows Outside Temperature, 15.6 and °C in the Edit Fields output.",
       "caption": "Keep the sensor name, reading and unit",
-      "release": "v0.2.0"
+      "release": "v0.3.0"
     }
   ]
 }
