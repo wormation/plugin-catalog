@@ -1,44 +1,44 @@
 {
   "package": "home-assistant",
   "name": "Home Assistant",
-  "summary": "Read the current state and attributes of Home Assistant entities. Read-only.",
+  "summary": "Read entity states, history and logbook entries. Explore calendars, available actions and system status. Read-only.",
   "category": "smart-home",
   "kind": "plugin",
   "repository": "wormation/plugin-home-assistant",
   "repositoryId": 1499876107,
   "tested": {
-    "tag": "v0.1.1",
-    "bundleSha256": "167c1decf3f3768fc1c8ab8d8bc98930cd935ca2cb1c1f318be6ffda8c5bc77f",
-    "wormation": "0.65.0",
-    "date": "2026-12-25"
+    "tag": "v1.0.0",
+    "bundleSha256": "c77e98aa5a9f55912bd6d86f250bde9ad30228726e137962a435ef7d1ad12a11",
+    "wormation": "0.71.0",
+    "date": "2026-12-27"
   },
   "screenshots": [
     {
-      "sha256": "c3820b6f4ac3f6054317873d7c9edc89bba4c9cd7b97b573df654497ffa8691f",
-      "thumbnailSha256": "d9e9ecb1114b8bf6072312de1b41d79b2049653cbc3ce9008d0b59d2c102c4ca",
+      "sha256": "b7206fd9aac0aa8d9de49c4e906d1036a3aab17432a08b6170636309e03b2755",
+      "thumbnailSha256": "ec2188271ae22f583841abb9f6d9514ee86982fc9b5c5ee104687913a89ecf5d",
       "width": 1600,
       "height": 1000,
-      "alt": "Flow after a successful run: read a temperature sensor and keep its value",
-      "caption": "Check a sensor in a flow",
-      "release": "v0.1.1"
+      "alt": "The Home Assistant node in Outdoor temperature shows the menu of eleven read operations.",
+      "caption": "Choose a Home Assistant operation",
+      "release": "v1.0.0"
     },
     {
-      "sha256": "7f21832efc6ee064e63e7616da74f0a37673087f081c2e418c68c15b4f5a7837",
-      "thumbnailSha256": "a9156aea258d3a9282e9457f367e53cf460e94c92c73add8c9bbbd5c5bdfaaca",
+      "sha256": "b52856518de7d1167f2c9e7439daf32cadbcfedeeefe560648a537b68402eaa9",
+      "thumbnailSha256": "099d52169fee3366d86c6fc6088225b6316fe96c12b3cb0d9522b1a7aa5c475e",
       "width": 1600,
       "height": 1000,
-      "alt": "Read temperature node open, showing connection, server address and entity ID",
-      "caption": "Choose the entity to read",
-      "release": "v0.1.1"
+      "alt": "The entity picker shows four matches for Outside with sensor.outside_temperature selected.",
+      "caption": "Find an entity by name or ID",
+      "release": "v1.0.0"
     },
     {
-      "sha256": "1aa82d36cfee03202ea5a1f96c86cf4bc309f3b0f1276c9728a2d7ad3c91e83e",
-      "thumbnailSha256": "b3c458048fd9ece7e64075d4e0c0b19116310aa193361ba91ff6ff69aebbf944",
+      "sha256": "0235a81c6ded0fe9f5c4040925df967a71d7881d3c02c23863a57bc17915f8f7",
+      "thumbnailSha256": "c5250b322d1d81ed60f4816449246c6ecfe01165731f5c0b65754ed20f4b48ff",
       "width": 1600,
       "height": 1000,
-      "alt": "Output table with the sensor name and a temperature of 15.6",
-      "caption": "Use the state in the next step",
-      "release": "v0.1.1"
+      "alt": "The completed flow shows Outside Temperature, 15.6 and °C in the Edit Fields output.",
+      "caption": "Keep the sensor name, reading and unit",
+      "release": "v1.0.0"
     }
   ]
 }

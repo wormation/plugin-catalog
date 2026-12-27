@@ -1,15 +1,15 @@
 {
   "tested-release": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/home-assistant-0.1.1.md"
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/home-assistant-1.0.0.md"
   },
   "least-access": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/home-assistant-0.1.1.md#requested-access"
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/home-assistant-1.0.0.md#requested-access"
   },
   "setup-docs": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-home-assistant/blob/v0.1.1/README.md"
+    "evidence": "https://github.com/wormation/plugin-home-assistant/blob/v1.0.0/README.md#get-started"
   },
   "maintainer": {
     "status": "done",
@@ -17,50 +17,50 @@
   },
   "automated-tests": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-home-assistant/actions/runs/50565682531"
+    "evidence": "https://github.com/wormation/plugin-home-assistant/actions/runs/52157479592"
   },
   "clear-errors": {
-    "status": "todo",
-    "reason": "Errors for a wrong token, rate limits and outages show only the HTTP status"
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/home-assistant-1.0.0.md#errors"
   },
   "paging": {
     "status": "exempt",
-    "reason": "The plugin reads single entities"
+    "reason": "The Home Assistant REST endpoints used by these reads and the entity picker do not offer paging."
   },
   "safe-upgrades": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/home-assistant-0.1.1.md#results"
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/home-assistant-1.0.0.md#upgrade-and-restore"
   },
   "pickers": {
-    "status": "todo",
-    "reason": "Entity IDs must be copied from Home Assistant"
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/home-assistant-1.0.0.md#interface"
   },
   "field-help": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/home-assistant-0.1.1.md#interface"
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/home-assistant-1.0.0.md#interface"
   },
   "example-flow": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-home-assistant/blob/v0.1.1/smoke.json"
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/home-assistant-1.0.0.md#results"
   },
   "troubleshooting": {
-    "status": "todo",
-    "reason": "The documentation has no section about common problems"
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-home-assistant/blob/v1.0.0/README.md#troubleshooting"
   },
   "screenshots": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/home-assistant-0.1.1.md#interface"
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/home-assistant-1.0.0.md#interface"
   },
   "all-operations": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/home-assistant-0.1.1.md#results"
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/home-assistant-1.0.0.md#results"
   },
   "current-sdk": {
-    "status": "todo",
-    "reason": "Uses plugin SDK 0.3.0"
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-home-assistant/blob/v1.0.0/Cargo.toml"
   },
   "memory-limits": {
-    "status": "todo",
-    "reason": "Results and files near the documented limits were not tested"
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/home-assistant-1.0.0.md#size-limits"
   }
 }
