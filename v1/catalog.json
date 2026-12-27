@@ -1177,47 +1177,38 @@
     {
       "package": "magento-watch",
       "name": "Magento Watch",
-      "summary": "Check Magento Open Source, Adobe Commerce and Mage-OS releases for support status and security bulletins, and download fixes.",
+      "summary": "Check support and security bulletins for Magento Open Source, Adobe Commerce and Mage-OS. Find fixes by title or ID and download Composer ZIPs or diffs for review. The nodes never apply patches.",
       "category": "commerce",
       "kind": "plugin",
       "repository": "wormation/plugin-magento-watch",
       "repositoryId": 1511398565,
       "tested": {
-        "tag": "v0.2.0",
-        "bundleSha256": "f2b092335cb85ebced4dc2f95f8109e3091622b7ab068bc7d1db04ec4c7b3cdd",
-        "wormation": "0.65.0",
-        "date": "2026-12-25"
+        "tag": "v0.3.0",
+        "bundleSha256": "3977353e0a44e38c49c4077f5b10f69ec0532323e8847d10ab2e0b35ae87780f",
+        "wormation": "0.71.0",
+        "date": "2026-12-27"
       },
       "screenshots": [
         {
-          "sha256": "80f38718821c79a58d4ec182bb10644dd9d9ef0c303fcc96d611dfb9e1f29d2a",
-          "thumbnailSha256": "a8f6c0b4b7816415fe707849f9c4e945097aa3e70a7c2e0e75793320e46a4fbf",
+          "sha256": "9eb775f9a4642577a7f62c0915283ec544c60ec4341674c3dd90d49c80f1c4c5",
+          "thumbnailSha256": "12ad18cc9383ced5990de3ca5462414f428ae80ba51ae6eeb800363333e62f1e",
           "width": 1600,
           "height": 1000,
-          "alt": "Bulletin alert flow after a successful run from Start through Get security report and Filter to Log",
-          "caption": "Get alerted when a release is vulnerable",
-          "release": "v0.2.0"
+          "alt": "The security report node lists matching Magento Open Source versions for 2.4.7 without a connection.",
+          "caption": "Choose an exact patch release to check",
+          "release": "v0.3.0"
         },
         {
-          "sha256": "19cfdc55300acc50313ccdb04800c980e58fee99876ded16d5b2f3d67b7edb9b",
-          "thumbnailSha256": "dd2f947558a5056e6b90a41b8325154e30d06100c77c4fb1c59c44805bc45fe4",
+          "sha256": "85afdcb84ff9a7f1c6a5749e32622535d627a2f4213acdcec7f8cb5031500d13",
+          "thumbnailSha256": "cc39db636d6179375ca0fd0559dd131f1c3f4e06e0cf32ac7e0cf42e4ec70628",
           "width": 1600,
           "height": 1000,
-          "alt": "Bulletin alert flow with the Get security report node open, showing resource, operation, distribution and version",
-          "caption": "Choose what to check",
-          "release": "v0.2.0"
-        },
-        {
-          "sha256": "3d7776364ddebe9c55208d724558bf459a92e6f8f4b051e2ac725e8dc26ea639",
-          "thumbnailSha256": "b1a2a4a09edad33ea2268894d0f823c0ca412851b873fbb193e71a75f10f75b9",
-          "width": 1600,
-          "height": 1000,
-          "alt": "Output table of the Get security report node for Magento Open Source with bulletins and CVE numbers",
-          "caption": "Work with bulletins and CVE numbers in the next step",
-          "release": "v0.2.0"
+          "alt": "The completed security review shows 2.4.7-p5 as vulnerable and recommends 2.4.7-p10 in the summary table.",
+          "caption": "Compare the installed release with the recommended version",
+          "release": "v0.3.0"
         }
       ],
-      "level": "silver",
+      "level": "platinum",
       "checks": [
         {
           "rule": "tested-release",
@@ -1246,17 +1237,15 @@
         {
           "rule": "paging",
           "status": "exempt",
-          "note": "Magento Watch returns complete lists without pages"
+          "note": "Magento Watch returns lists without page or cursor parameters. Ranked searches limit results without offering another page."
         },
         {
           "rule": "safe-upgrades",
-          "status": "exempt",
-          "note": "This is the first published release"
+          "status": "done"
         },
         {
           "rule": "pickers",
-          "status": "todo",
-          "note": "Bulletin and patch IDs must be entered or mapped from a list or search step"
+          "status": "done"
         },
         {
           "rule": "field-help",
@@ -1284,8 +1273,7 @@
         },
         {
           "rule": "memory-limits",
-          "status": "todo",
-          "note": "Downloads near the 64 MiB limit were not tested"
+          "status": "done"
         }
       ]
     },
