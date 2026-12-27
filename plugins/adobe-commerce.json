@@ -14,31 +14,31 @@
   },
   "screenshots": [
     {
-      "sha256": "0fad8917a04f1a34242e404b36c9c5f1f430ed72afa25a8675ad9130a3865250",
-      "thumbnailSha256": "fa9d542b5c59ca32557dbec2f3ea8c533b39ca8a104bd525e6438ae9c231a23a",
+      "sha256": "23f6fef01e53d59b23fda6ee2f1d3141974c0d66f6fb2e25fc8dd0c3f4be08c6",
+      "thumbnailSha256": "11bb9cf9f5e0aa47745b8a64e49f4a02d2e83b4e42e80245e6e6e9745e681967",
       "width": 1800,
-      "height": 1050,
-      "alt": "Successful Products by price flow with twelve rows of SKU, name and price, sorted from 8 to 19",
+      "height": 1080,
+      "alt": "Adobe Commerce nodes in the palette and a completed Products flow showing 12 products sorted by price",
       "caption": "Read three pages and keep SKU, name and price",
-      "release": "v4.0.0"
+      "release": "v4.0.1"
     },
     {
-      "sha256": "d691e2aa4684427d3bc1dd51c063d9508069e33a679d78e11b9a9ed4721216f9",
-      "thumbnailSha256": "e270e8e380aa63032d3989f26e48fbba7c5c97874379488b59b5693389b3ef37",
-      "width": 1800,
-      "height": 1050,
-      "alt": "Expanded Products node with page size, maximum items and the response projection used in the example",
+      "sha256": "f6a2f0b7f9c326469f41ef6f0435dc4a6eac586e779645cd56ca4b3d752c7d66",
+      "thumbnailSha256": "8b28cb5be20534ba813b06ef4faf70bb383f97c87e4ce9f64043eafd5e82bc2a",
+      "width": 1600,
+      "height": 1220,
+      "alt": "Expanded Products node with page size, maximum items and the response fields used in the example",
       "caption": "Limit a catalog search and choose the fields to return",
-      "release": "v4.0.0"
+      "release": "v4.0.1"
     },
     {
-      "sha256": "d531c44d74a93a2aa85dea4ed5e84adc46a03d9660e29a6771c3777cf41846d3",
-      "thumbnailSha256": "79b3079b1c3ee6656d2b55af6f3cf96f57d0c410af9a1d2660aed606a5a00a51",
+      "sha256": "48fd8f19ecf3e1d00e4931ef869f86927f9f930df1e78cf9c9dbddf1e55bbb16",
+      "thumbnailSha256": "26ff867a387c45d23ae933af2f8df92a44fd01a6dee4af44c85dbb4066a41921",
       "width": 1600,
       "height": 1180,
-      "alt": "Adobe Commerce Products 4.0.0 with the SKU picker showing the six products on page two",
+      "alt": "Adobe Commerce Products with the SKU picker showing the six products on page two",
       "caption": "Choose a product by name and save its SKU",
-      "release": "v4.0.0"
+      "release": "v4.0.1"
     }
   ]
 }
