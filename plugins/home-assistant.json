@@ -1,44 +1,35 @@
 {
   "package": "home-assistant",
   "name": "Home Assistant",
-  "summary": "Read the current state and attributes of Home Assistant entities. Read-only.",
+  "summary": "Find Home Assistant entities by name or ID and read their current state, attributes and timestamps. Read-only.",
   "category": "smart-home",
   "kind": "plugin",
   "repository": "wormation/plugin-home-assistant",
   "repositoryId": 1499876107,
   "tested": {
-    "tag": "v0.1.1",
-    "bundleSha256": "167c1decf3f3768fc1c8ab8d8bc98930cd935ca2cb1c1f318be6ffda8c5bc77f",
-    "wormation": "0.65.0",
-    "date": "2026-12-25"
+    "tag": "v0.2.0",
+    "bundleSha256": "4f655b817313b4b64cca1e28f2e32fb241d7e5eb9e2f79aba6968a12fcaf120c",
+    "wormation": "0.71.0",
+    "date": "2026-12-27"
   },
   "screenshots": [
     {
-      "sha256": "c3820b6f4ac3f6054317873d7c9edc89bba4c9cd7b97b573df654497ffa8691f",
-      "thumbnailSha256": "d9e9ecb1114b8bf6072312de1b41d79b2049653cbc3ce9008d0b59d2c102c4ca",
+      "sha256": "6062e0047e4018d604f6a1e5fb7bea01ed2cfcb4d8bb2a9894dbc5971cf96dc2",
+      "thumbnailSha256": "29e2dc573d16e3e1a36d53a3b669afd84da9db818eeb8ae8955db06dcddc9baf",
       "width": 1600,
       "height": 1000,
-      "alt": "Flow after a successful run: read a temperature sensor and keep its value",
-      "caption": "Check a sensor in a flow",
-      "release": "v0.1.1"
+      "alt": "The Home Assistant node shows four matches for Outside and the saved ID sensor.outside_temperature.",
+      "caption": "Find an entity by name or ID",
+      "release": "v0.2.0"
     },
     {
-      "sha256": "7f21832efc6ee064e63e7616da74f0a37673087f081c2e418c68c15b4f5a7837",
-      "thumbnailSha256": "a9156aea258d3a9282e9457f367e53cf460e94c92c73add8c9bbbd5c5bdfaaca",
+      "sha256": "d95282fcdb4809015212194fe5f34e9b232fe9e63ec54032f2fbba492c7940b6",
+      "thumbnailSha256": "a582c0f8ff7c66ba02aa9ca91fd1710fddaa451e75dbfb89ad52558faff928c4",
       "width": 1600,
       "height": 1000,
-      "alt": "Read temperature node open, showing connection, server address and entity ID",
-      "caption": "Choose the entity to read",
-      "release": "v0.1.1"
-    },
-    {
-      "sha256": "1aa82d36cfee03202ea5a1f96c86cf4bc309f3b0f1276c9728a2d7ad3c91e83e",
-      "thumbnailSha256": "b3c458048fd9ece7e64075d4e0c0b19116310aa193361ba91ff6ff69aebbf944",
-      "width": 1600,
-      "height": 1000,
-      "alt": "Output table with the sensor name and a temperature of 15.6",
-      "caption": "Use the state in the next step",
-      "release": "v0.1.1"
+      "alt": "The completed Outdoor temperature flow shows Outside Temperature, 15.6 and °C in the result table.",
+      "caption": "Keep the sensor name, reading and unit",
+      "release": "v0.2.0"
     }
   ]
 }
