@@ -48,8 +48,8 @@
     "evidence": "https://github.com/wormation/plugin-discord/blob/v3.1.0/README.md#discord-discordbot"
   },
   "screenshots": {
-    "status": "todo",
-    "reason": "Screenshots of the v3.1.0 node and a completed run are still needed."
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/discord-3.1.0.md#interface"
   },
   "all-operations": {
     "status": "todo",

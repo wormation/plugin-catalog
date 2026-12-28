@@ -11,5 +11,25 @@
     "bundleSha256": "9a3598b01e381c13183cea9e44e59c05b8e86a48d9b0e959fd1c0ce447666221",
     "wormation": "0.73.1",
     "date": "2026-12-28"
-  }
+  },
+  "screenshots": [
+    {
+      "sha256": "f63de1dc51343ede88d3911d8113cc3010a7dd2e051984959e1a64b5167ad53e",
+      "thumbnailSha256": "e48993fb93ea5161a12420d8709b7567824ef8cb3390f815b1b4e50668bf0515",
+      "width": 1660,
+      "height": 1120,
+      "alt": "Discord Approval Link configured with a release review title and description before a Wormation Approval node.",
+      "caption": "Send reviewers a link to Wormation Approvals",
+      "release": "v3.1.0"
+    },
+    {
+      "sha256": "d3386b8a7f90a7add151471a08c2969ba693950e0ed9e30ec679f8775c0aa609",
+      "thumbnailSha256": "fbd5dac20d5dba1f61ab327933b254f95da8fa19831eacb33677bf38625e6498",
+      "width": 1660,
+      "height": 1120,
+      "alt": "The approved output connects to Discord Message → Send with a spring release announcement in the content field.",
+      "caption": "Announce the release only after approval",
+      "release": "v3.1.0"
+    }
+  ]
 }

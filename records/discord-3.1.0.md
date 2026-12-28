@@ -67,10 +67,16 @@ The [Approval Link form](https://github.com/wormation/plugin-discord/blob/v3.1.0
 explains channel permissions, first-item templates and the following Approval
 node. Channel and message IDs still require manual entry or mapping.
 
+The two screenshots show the **Release review** draft in Wormation v0.73.1
+with the published Discord v3.1.0 bundle. The first shows the review link
+title and description. The second shows **Message → Send** connected only
+to the **approved** output of Approval. Both use a demo bot and a sample
+channel ID. The draft was never executed or published.
+
 ## Known gaps
 
 No successful authenticated read, write, webhook delivery or approval handoff
 was verified against live Discord. The [paging instructions](https://github.com/wormation/plugin-discord/blob/v3.1.0/README.md#messaging-and-outputs)
 describe grouped results and cursors. Live pagination, throttling, outages,
-large batches and near-limit uploads remain untested. The full editor review
-and current screenshots are outstanding.
+large batches and near-limit uploads remain untested. A full editor review
+and a screenshot of a completed live run are outstanding.
