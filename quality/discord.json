@@ -1,15 +1,15 @@
 {
   "tested-release": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/discord-2.0.0.md"
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/discord-3.1.0.md#maintainer-decision"
   },
   "least-access": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/discord-2.0.0.md#requested-access"
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/discord-3.1.0.md#requested-access"
   },
   "setup-docs": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-discord/blob/v2.0.0/README.md"
+    "evidence": "https://github.com/wormation/plugin-discord/blob/v3.1.0/README.md"
   },
   "maintainer": {
     "status": "done",
@@ -17,19 +17,19 @@
   },
   "automated-tests": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-discord/actions/runs/50565678891"
+    "evidence": "https://github.com/wormation/plugin-discord/actions/runs/52212553392"
   },
   "clear-errors": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/discord-2.0.0.md#results"
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/discord-3.1.0.md#results"
   },
   "paging": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/discord-2.0.0.md#results"
+    "evidence": "https://github.com/wormation/plugin-discord/blob/v3.1.0/README.md#messaging-and-outputs"
   },
   "safe-upgrades": {
-    "status": "done",
-    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/discord-2.0.0.md#results"
+    "status": "exempt",
+    "reason": "Maintainer exception for v3.1.0: Wormation retired the v2 approval credential. Finish pending runs, replace pinned nodes in a draft and select new credentials before publishing."
   },
   "pickers": {
     "status": "todo",
@@ -37,27 +37,27 @@
   },
   "field-help": {
     "status": "todo",
-    "reason": "The approval form does not explain where to find the downstream Approval node ID."
+    "reason": "The new Approval Link form explains the next step. Help for all bot and webhook fields still needs review in the editor."
   },
   "example-flow": {
-    "status": "done",
-    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/discord-2.0.0.md#results"
+    "status": "todo",
+    "reason": "The webhook example imported successfully. Delivery to a live channel remains unverified."
   },
   "troubleshooting": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-discord/blob/v2.0.0/README.md#discord-discordbot"
+    "evidence": "https://github.com/wormation/plugin-discord/blob/v3.1.0/README.md#discord-discordbot"
   },
   "screenshots": {
-    "status": "done",
-    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/discord-2.0.0.md#interface"
+    "status": "todo",
+    "reason": "Screenshots of the v3.1.0 node and a completed run are still needed."
   },
   "all-operations": {
     "status": "todo",
-    "reason": "The live checks covered all three nodes but only a subset of bot operations, excluding server administration and moderation."
+    "reason": "Live Discord checks covered authentication failures only. Successful reads, message delivery and approval links remain unverified on this release."
   },
   "current-sdk": {
-    "status": "todo",
-    "reason": "The release uses SDK 0.3.0. The stable version on the test date was 0.6.0."
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-discord/blob/v3.1.0/Cargo.toml"
   },
   "memory-limits": {
     "status": "todo",
