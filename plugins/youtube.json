@@ -1,0 +1,36 @@
+{
+  "package": "youtube",
+  "name": "YouTube",
+  "summary": "Find videos, channels, playlists and regional video categories. List liked videos, manage playlists and their entries, rate or edit videos, and upload files up to 5 MB. Connections default to read-only access.",
+  "category": "content",
+  "kind": "plugin",
+  "repository": "wormation/plugin-youtube",
+  "repositoryId": 1499876178,
+  "tested": {
+    "tag": "v0.3.0",
+    "bundleSha256": "9c00c7a05ff91dc3b50ea49012c63273ae147e1a56b3fe2cfb97811ec5c9ed11",
+    "wormation": "0.78.0",
+    "date": "2026-12-29"
+  },
+  "requires": [],
+  "screenshots": [
+    {
+      "sha256": "a3eea00ca6e32f283cd9fdd76bd1a25c665dfedd8df6ff191b14390529bccfdd",
+      "thumbnailSha256": "e79fb786cb00e2669c9722650b265032d81fc6042b6835dc8e44aaa1aba2484b",
+      "width": 1700,
+      "height": 1080,
+      "alt": "The YouTube node searches NASA’s public channel for Artemis videos, with one page of five results. A second node retrieves the video details.",
+      "caption": "Search a channel by name and limit the results",
+      "release": "v0.3.0"
+    },
+    {
+      "sha256": "64fdfc4d9e1d3e6252b0735142c6153f5ba3661dd06fd809b1da90f5140df489",
+      "thumbnailSha256": "87d03c4b73fcb75975b8b8f1c181adedc716fa4c7a9adf6cef4c1fb7abf8d272",
+      "width": 1700,
+      "height": 1080,
+      "alt": "The completed flow passes five NASA videos through Get video details. Edit Fields shows each publication date and title in a table.",
+      "caption": "Build a five-video guide with titles and publication dates",
+      "release": "v0.3.0"
+    }
+  ]
+}
