@@ -1,0 +1,66 @@
+{
+  "tested-release": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/gmail-0.4.0.md#results"
+  },
+  "least-access": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/gmail-0.4.0.md#requested-access"
+  },
+  "setup-docs": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-gmail/blob/v0.4.0/README.md#connect"
+  },
+  "maintainer": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/docs/maintainers.md"
+  },
+  "automated-tests": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-gmail/actions/runs/52596609622"
+  },
+  "clear-errors": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-gmail/blob/v0.4.0/README.md#examples-and-troubleshooting"
+  },
+  "paging": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/gmail-0.4.0.md#results"
+  },
+  "safe-upgrades": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/gmail-0.4.0.md#upgrade-and-restore"
+  },
+  "pickers": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/gmail-0.4.0.md#interface"
+  },
+  "field-help": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/gmail-0.4.0.md#interface"
+  },
+  "example-flow": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/gmail-0.4.0.md#results"
+  },
+  "troubleshooting": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-gmail/blob/v0.4.0/README.md#examples-and-troubleshooting"
+  },
+  "screenshots": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/gmail-0.4.0.md#interface"
+  },
+  "all-operations": {
+    "status": "todo",
+    "reason": "Seven of 24 actions passed live. Replies, approvals, draft changes, labels, read state, Trash, permanent deletion and the Inbox trigger still need live tests."
+  },
+  "current-sdk": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-gmail/blob/v0.4.0/Cargo.toml"
+  },
+  "memory-limits": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/gmail-0.4.0.md#size-limits"
+  }
+}

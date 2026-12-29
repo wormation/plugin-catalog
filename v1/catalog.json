@@ -950,6 +950,110 @@
       ]
     },
     {
+      "package": "gmail",
+      "name": "Gmail",
+      "summary": "Search messages, drafts and threads, send replies, apply labels and request approvals. Start a flow when mail arrives using a private Google Apps Script that checks the Inbox every five minutes. Requires Wormation 0.79.0 or later.",
+      "category": "communication",
+      "kind": "plugin",
+      "repository": "wormation/plugin-gmail",
+      "repositoryId": 1499876372,
+      "tested": {
+        "tag": "v0.4.0",
+        "bundleSha256": "f0b27fa2a87cf0ec2d203f8967511eabccdad0870583957a9057e075469ec57d",
+        "wormation": "0.79.0",
+        "date": "2026-12-29"
+      },
+      "requires": [],
+      "screenshots": [
+        {
+          "sha256": "a26188a9122f4e92f044e21e60666d8fb6283588be9df8038ba758cf3bed26c9",
+          "thumbnailSha256": "7ef4a03bdb16b4e67f1eec1cfef13c0c58e00779e2218fc170e6e4e9e8e5c2ed",
+          "width": 1700,
+          "height": 1190,
+          "alt": "The Gmail Get many form searches the Inbox for self-addressed messages with invoice in the subject. It returns up to five individual message references.",
+          "caption": "Find invoices by Gmail query and label",
+          "release": "v0.4.0"
+        },
+        {
+          "sha256": "21172fecb36c92e640217ce2248ef6d6fb415bbf5bcd8d6e0b6500c711e385b3",
+          "thumbnailSha256": "860266828ee81ea0121803b47db7890b12c38ddcf49b017be6dfa116b100300c",
+          "width": 1700,
+          "height": 1190,
+          "alt": "The completed flow retrieves two messages by ID. Edit Fields keeps only the invoice summaries for office supplies and shipping.",
+          "caption": "Turn each matching message into one summary row",
+          "release": "v0.4.0"
+        }
+      ],
+      "level": "gold",
+      "checks": [
+        {
+          "rule": "tested-release",
+          "status": "done"
+        },
+        {
+          "rule": "least-access",
+          "status": "done"
+        },
+        {
+          "rule": "setup-docs",
+          "status": "done"
+        },
+        {
+          "rule": "maintainer",
+          "status": "done"
+        },
+        {
+          "rule": "automated-tests",
+          "status": "done"
+        },
+        {
+          "rule": "clear-errors",
+          "status": "done"
+        },
+        {
+          "rule": "paging",
+          "status": "done"
+        },
+        {
+          "rule": "safe-upgrades",
+          "status": "done"
+        },
+        {
+          "rule": "pickers",
+          "status": "done"
+        },
+        {
+          "rule": "field-help",
+          "status": "done"
+        },
+        {
+          "rule": "example-flow",
+          "status": "done"
+        },
+        {
+          "rule": "troubleshooting",
+          "status": "done"
+        },
+        {
+          "rule": "screenshots",
+          "status": "done"
+        },
+        {
+          "rule": "all-operations",
+          "status": "todo",
+          "note": "Seven of 24 actions passed live. Replies, approvals, draft changes, labels, read state, Trash, permanent deletion and the Inbox trigger still need live tests."
+        },
+        {
+          "rule": "current-sdk",
+          "status": "done"
+        },
+        {
+          "rule": "memory-limits",
+          "status": "done"
+        }
+      ]
+    },
+    {
       "package": "google-calendar",
       "name": "Google Calendar",
       "summary": "Find a calendar by name and list events for the next seven days or a custom date range. Create and reschedule timed or all-day events with an edit connection. Read-only access is the default.",
