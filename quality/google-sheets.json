@@ -1,0 +1,66 @@
+{
+  "tested-release": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/google-sheets-0.3.1.md#results"
+  },
+  "least-access": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/google-sheets-0.3.1.md#requested-access"
+  },
+  "setup-docs": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-google-sheets/blob/v0.3.1/README.md#connect"
+  },
+  "maintainer": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/docs/maintainers.md"
+  },
+  "automated-tests": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-google-sheets/actions/runs/52485224894"
+  },
+  "clear-errors": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-google-sheets/blob/v0.3.1/README.md#troubleshooting"
+  },
+  "paging": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/google-sheets-0.3.1.md#results"
+  },
+  "safe-upgrades": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/google-sheets-0.3.1.md#upgrade-and-restore"
+  },
+  "pickers": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/google-sheets-0.3.1.md#interface"
+  },
+  "field-help": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/google-sheets-0.3.1.md#interface"
+  },
+  "example-flow": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/google-sheets-0.3.1.md#results"
+  },
+  "troubleshooting": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-google-sheets/blob/v0.3.1/README.md#troubleshooting"
+  },
+  "screenshots": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/google-sheets-0.3.1.md#interface"
+  },
+  "all-operations": {
+    "status": "todo",
+    "reason": "Live tests covered reads, append and tab deletion. Spreadsheet creation, tab creation, update, upsert, clear, row and column deletion, permanent file deletion and Apps Script delivery still need live checks on this release."
+  },
+  "current-sdk": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-google-sheets/blob/v0.3.1/Cargo.toml"
+  },
+  "memory-limits": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/google-sheets-0.3.1.md#size-limits"
+  }
+}
