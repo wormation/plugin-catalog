@@ -1,0 +1,36 @@
+{
+  "package": "google-calendar",
+  "name": "Google Calendar",
+  "summary": "Find a calendar by name and list events for the next seven days or a custom date range. Create and reschedule timed or all-day events with an edit connection. Read-only access is the default.",
+  "category": "productivity",
+  "kind": "plugin",
+  "repository": "wormation/plugin-google-calendar",
+  "repositoryId": 1499876304,
+  "tested": {
+    "tag": "v0.2.0",
+    "bundleSha256": "6365e4d713eb7b55963f330b416b8135ffb1519369ebc3c87e825c88ab1268e6",
+    "wormation": "0.78.0",
+    "date": "2026-12-29"
+  },
+  "requires": [],
+  "screenshots": [
+    {
+      "sha256": "0a2b70124924999eeebdbc781e28314634965aed9cdc44e59345f12976df57ed",
+      "thumbnailSha256": "aacc504e9ece6cec1ab47abca1d533f9fce5488d9e51acc2a863ba28e7b31bcc",
+      "width": 1600,
+      "height": 1060,
+      "alt": "The Google Calendar node lists events between two UTC timestamps with a two-page limit. The group calendar ID is hidden.",
+      "caption": "Choose a calendar and set a date range",
+      "release": "v0.2.0"
+    },
+    {
+      "sha256": "99a9da6d2d2f9074f594e68afcf58c3a3c980e2a3d2985f37fc6326cb0498aa4",
+      "thumbnailSha256": "e44852b97e276fbbdb44eac6ff60a7ff5c4a816e3b023290a2909653bd25c214",
+      "width": 1600,
+      "height": 1060,
+      "alt": "The completed flow sends two events to Edit Fields. The table shows a design review with a start time and a workshop with an all-day date.",
+      "caption": "Use each event as a row in a team agenda",
+      "release": "v0.2.0"
+    }
+  ]
+}
