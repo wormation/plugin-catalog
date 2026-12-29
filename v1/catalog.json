@@ -950,6 +950,110 @@
       ]
     },
     {
+      "package": "google-sheets",
+      "name": "Google Sheets",
+      "summary": "Read, filter and update spreadsheet rows by column name. Append new rows or match existing records by key. Manage tabs and start flows on row changes with an Apps Script sender. Deleting a spreadsheet requires separate Drive access.",
+      "category": "productivity",
+      "kind": "plugin",
+      "repository": "wormation/plugin-google-sheets",
+      "repositoryId": 1499876359,
+      "tested": {
+        "tag": "v0.3.1",
+        "bundleSha256": "6a5aec1e4df19d150a0ca564b82a10add287ed528fddef97aa3d6e8d67087be3",
+        "wormation": "0.77.0",
+        "date": "2026-12-29"
+      },
+      "requires": [],
+      "screenshots": [
+        {
+          "sha256": "27ae6873b84586ae7cef68ab270b6ad94e112435d4f0526291e0148556445665",
+          "thumbnailSha256": "49d439e9fe46c4bf44eb6047d85f420f663debcbd93d85f9dea13d8226e0fb99",
+          "width": 1560,
+          "height": 1080,
+          "alt": "Google Sheets reads A1:D6 using expressions for the spreadsheet and tab, with the first row selected as column names.",
+          "caption": "Read inventory from a spreadsheet and tab supplied by the trigger",
+          "release": "v0.3.1"
+        },
+        {
+          "sha256": "0a5cfa231548422a4293d8f1efc3be6355ea6b764441cbd947fe30c4b3c2d2f5",
+          "thumbnailSha256": "ee48c4123daf88ac6da7795248eb860756be274d37901e7baeda6c6a7ac7ea77",
+          "width": 1560,
+          "height": 1080,
+          "alt": "Successful inventory workflow with five Google Sheets rows showing product, category, stock, availability and original row numbers.",
+          "caption": "Check stock levels and trace each product back to its sheet row",
+          "release": "v0.3.1"
+        }
+      ],
+      "level": "gold",
+      "checks": [
+        {
+          "rule": "tested-release",
+          "status": "done"
+        },
+        {
+          "rule": "least-access",
+          "status": "done"
+        },
+        {
+          "rule": "setup-docs",
+          "status": "done"
+        },
+        {
+          "rule": "maintainer",
+          "status": "done"
+        },
+        {
+          "rule": "automated-tests",
+          "status": "done"
+        },
+        {
+          "rule": "clear-errors",
+          "status": "done"
+        },
+        {
+          "rule": "paging",
+          "status": "done"
+        },
+        {
+          "rule": "safe-upgrades",
+          "status": "done"
+        },
+        {
+          "rule": "pickers",
+          "status": "done"
+        },
+        {
+          "rule": "field-help",
+          "status": "done"
+        },
+        {
+          "rule": "example-flow",
+          "status": "done"
+        },
+        {
+          "rule": "troubleshooting",
+          "status": "done"
+        },
+        {
+          "rule": "screenshots",
+          "status": "done"
+        },
+        {
+          "rule": "all-operations",
+          "status": "todo",
+          "note": "Live tests covered reads, append and tab deletion. Spreadsheet creation, tab creation, update, upsert, clear, row and column deletion, permanent file deletion and Apps Script delivery still need live checks on this release."
+        },
+        {
+          "rule": "current-sdk",
+          "status": "done"
+        },
+        {
+          "rule": "memory-limits",
+          "status": "done"
+        }
+      ]
+    },
+    {
       "package": "home-assistant",
       "name": "Home Assistant",
       "summary": "Read entity states, history and logbook entries. Explore calendars, available actions and system status. Read-only.",
