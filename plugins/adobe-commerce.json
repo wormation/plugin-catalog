@@ -7,10 +7,10 @@
   "repository": "wormation/plugin-adobe-commerce",
   "repositoryId": 1497071395,
   "tested": {
-    "tag": "v4.0.0",
-    "bundleSha256": "c165cc15968b1e853349d8208df200fcbf8e125d32aa1784fa80f8312c253b33",
-    "wormation": "0.68.0",
-    "date": "2026-12-26"
+    "tag": "v4.1.0",
+    "bundleSha256": "d963f545730a31ea63f8a91701f0f5c362523b6024153d0b963fee0771acd1cb",
+    "wormation": "0.78.0",
+    "date": "2026-12-29"
   },
   "screenshots": [
     {

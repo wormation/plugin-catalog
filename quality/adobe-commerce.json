@@ -1,15 +1,15 @@
 {
   "tested-release": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/adobe-commerce-4.0.0.md"
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/adobe-commerce-4.1.0.md"
   },
   "least-access": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/adobe-commerce-4.0.0.md#requested-access"
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/adobe-commerce-4.1.0.md#requested-access"
   },
   "setup-docs": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-adobe-commerce/blob/v4.0.0/README.md#install"
+    "evidence": "https://github.com/wormation/plugin-adobe-commerce/blob/v4.1.0/README.md#install"
   },
   "maintainer": {
     "status": "done",
@@ -17,7 +17,7 @@
   },
   "automated-tests": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-adobe-commerce/actions/runs/51994975424"
+    "evidence": "https://github.com/wormation/plugin-adobe-commerce/actions/runs/52528897405"
   },
   "clear-errors": {
     "status": "done",
@@ -37,7 +37,7 @@
   },
   "field-help": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-adobe-commerce/blob/v4.0.0/src/schema.rs"
+    "evidence": "https://github.com/wormation/plugin-adobe-commerce/blob/v4.1.0/src/schema.rs"
   },
   "example-flow": {
     "status": "done",
@@ -45,7 +45,7 @@
   },
   "troubleshooting": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-adobe-commerce/blob/v4.0.0/README.md#troubleshooting"
+    "evidence": "https://github.com/wormation/plugin-adobe-commerce/blob/v4.1.0/README.md#troubleshooting"
   },
   "screenshots": {
     "status": "done",
@@ -57,7 +57,7 @@
   },
   "current-sdk": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-adobe-commerce/blob/v4.0.0/Cargo.lock"
+    "evidence": "https://github.com/wormation/plugin-adobe-commerce/blob/v4.1.0/Cargo.lock"
   },
   "memory-limits": {
     "status": "done",
