@@ -3,7 +3,8 @@
 A level tells you how well a plugin works. It does not say who made it or
 whether you should trust it, and it never replaces a review of the requested
 permissions. Each level includes all rules below it and applies to one tested
-release only.
+release only. A [bugfix release](#bugfix-releases) can keep results of the release
+before it.
 
 Record each rule in `quality/<package>.json`:
 
@@ -56,3 +57,14 @@ Bronze rules cannot be exempt. The level is calculated, never entered.
 | `memory-limits` | A test with large results or files against the documented limits. |
 
 If a rule changes, reassess all entries in the same pull request.
+
+## Bugfix releases
+
+A patch release that only fixes bugs can use a shorter test. It must have the same
+manifest and SDK as the release in the catalog, apart from the version and icons. The test covers
+the fix, the upgrade, a typical read and write, and one failure. `tested-release` and
+`safe-upgrades` always need new evidence. Results that the fix does not affect are carried
+over and keep the link to the record that tested them. The new record lists them.
+
+Any other release needs the full test. The steps are in the
+[verify-plugin skill](../.agents/skills/verify-plugin/SKILL.md#fast-lane-for-bugfix-releases).

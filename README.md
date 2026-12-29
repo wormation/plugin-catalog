@@ -41,6 +41,9 @@ directory for a breaking change.
 4. Record the environment, results and known gaps in `records/`. Leave out
    secrets and account details.
 
+A patch release that only fixes bugs can use a
+[shorter test](docs/quality.md#bugfix-releases).
+
 Coding agents can follow the [verify-plugin skill](.agents/skills/verify-plugin/SKILL.md).
 Its script lists what a release contains and requests:
 
@@ -80,4 +83,4 @@ Keep replaced images for at least seven days, because servers may still use an
 older copy of the catalog. Git history keeps every published image, so check
 screenshots for private data before you push.
 
-To test the tools, run `uv run tests/test_catalog.py`.
+To test the tools, run `uv run tests/test_catalog.py` and `uv run tests/test_facts.py`.
