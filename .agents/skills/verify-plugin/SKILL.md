@@ -139,8 +139,13 @@ Report what is missing instead.
    uv run tests/test_catalog.py
    ```
 
-When you update an entry for a new release, repeat the tests. Do not carry over
-results or screenshots from the old one, except in the fast lane.
+Repeat the full test unless the release qualifies for the fast lane. Always
+test `tested-release` again. Suggest earlier results for individual maintainer
+confirmation and name the source release for each confirmed result in the new
+record. Keep its evidence link. A maintainer's note published in the record
+can also serve as evidence: link to its section. Keep older screenshots with
+their original release only after confirming the interface is current and
+no private data is visible.
 
 ## Fast lane for bugfix releases
 
