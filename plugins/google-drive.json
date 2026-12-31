@@ -1,0 +1,44 @@
+{
+  "package": "google-drive",
+  "name": "Google Drive",
+  "summary": "Upload files from a workflow to a Google Drive folder or the root of My Drive. Pass the returned file ID to the next step. This upload-only node accepts up to 16 files at a time, each up to 5 MB.",
+  "category": "files",
+  "kind": "plugin",
+  "repository": "wormation/plugin-google-drive",
+  "repositoryId": 1499876313,
+  "tested": {
+    "tag": "v0.2.0",
+    "bundleSha256": "2edc5771f0a9abdc0309df7164d66e967c8030c37fb67d70cd87c2c3ed6959d6",
+    "wormation": "0.79.0",
+    "date": "2026-12-31"
+  },
+  "screenshots": [
+    {
+      "sha256": "751e8d1f980cb39dbabcd25ac794b6c76462b9e4365c7ce7070a266f8ab9929b",
+      "thumbnailSha256": "f0d15030278eb01bc9e524a0fd702e5c9c5eba18e419ecae6128177b1faf0f81",
+      "width": 2560,
+      "height": 1570,
+      "alt": "Automate daily sales report uploads to Google Drive. This workflow downloads a CSV file via HTTP, uploads it to Google Drive and passes the resulting file ID to the next step.",
+      "caption": "Automated Google Drive upload workflow",
+      "release": "v0.2.0"
+    },
+    {
+      "sha256": "43df28531ea7568bf40a673485e19c5b7baecd98956e6819966071a4745e911d",
+      "thumbnailSha256": "d353f78dad7ca0f0417371975378bb9c24fb568643ecf1081e0b4ffee94d7b1c",
+      "width": 2231,
+      "height": 1600,
+      "alt": "Configure Google Drive uploads with OAuth authentication, dynamic file names and a searchable folder picker. Select an accessible folder, paste a folder URL or use an expression to determine the destination.",
+      "caption": "Upload configuration with dynamic file names and folder selection",
+      "release": "v0.2.0"
+    },
+    {
+      "sha256": "b0a8176134ff98c3b7423a23d629ef59eee90d0c589c37c0aad425c6bf75e086",
+      "thumbnailSha256": "19a562928dfd2ff5974d2e2e9529be2555f7d56439e47cb0e7baec6c6fa34f20",
+      "width": 2520,
+      "height": 1220,
+      "alt": "Access the upload result as structured JSON, including the file ID, name, MIME type, parent folder, size and Google Drive link. Use these values directly in subsequent workflow steps.",
+      "caption": "Successful upload with structured file metadata",
+      "release": "v0.2.0"
+    }
+  ]
+}
