@@ -1,0 +1,66 @@
+{
+  "tested-release": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/telegram-0.2.0.md#tested-release"
+  },
+  "least-access": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-telegram/blob/v0.2.0/manifest.toml"
+  },
+  "setup-docs": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-telegram/blob/v0.2.0/README.md#telegram-for-wormation"
+  },
+  "maintainer": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/docs/maintainers.md"
+  },
+  "automated-tests": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-telegram/actions/runs/50565679153"
+  },
+  "clear-errors": {
+    "status": "todo",
+    "reason": "Simulated JSON errors showed 401, 429 with retry_after and 503. The synthetic token was absent from errors and inspected logs. An HTML 503 reported only “response is not valid JSON”. Explain outage recovery and how to avoid duplicate sends."
+  },
+  "paging": {
+    "status": "exempt",
+    "reason": "The only operation, sendMessage, returns a single receipt per request. There is no paginated read."
+  },
+  "safe-upgrades": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-telegram/blob/v0.2.0/README.md#upgrading-from-010"
+  },
+  "pickers": {
+    "status": "exempt",
+    "reason": "Telegram’s Bot API has no method to list all chats available to a bot. Supply chat_id in the JSON payload or map it from an input item."
+  },
+  "field-help": {
+    "status": "todo",
+    "reason": "The editor offers generic expression help. Add a JSON example with chat_id and text, explain the fixed API base URL and show how Raw data changes the receipt path."
+  },
+  "example-flow": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-telegram/blob/v0.2.0/smoke.json"
+  },
+  "troubleshooting": {
+    "status": "todo",
+    "reason": "The README warns about duplicate sends and explains receipt migration. Add concrete fixes for 401 Unauthorized, chat not found, 429 retry_after and service outages."
+  },
+  "screenshots": {
+    "status": "todo",
+    "reason": "Provide two current, privacy-reviewed views: the open Telegram node with demo input and a completed run showing the receipt. Hide bot details and real chat identifiers."
+  },
+  "all-operations": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/telegram-0.2.0.md#all-operations"
+  },
+  "current-sdk": {
+    "status": "todo",
+    "reason": "The release uses an older plugin SDK than v0.13.0."
+  },
+  "memory-limits": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-telegram/blob/v0.2.0/src/lib.rs#L7-L31"
+  }
+}
