@@ -2690,6 +2690,113 @@
       ]
     },
     {
+      "package": "shopify",
+      "name": "plugin-shopify",
+      "summary": "Connect Shopify to your workflows to manage products, orders, customers, inventory and fulfillment, automate webhook subscriptions and query storefront data. Supports Admin GraphQL and legacy REST APIs, with guided operations and searchable record pickers.",
+      "category": "commerce",
+      "kind": "plugin",
+      "repository": "wormation/plugin-shopify",
+      "repositoryId": 1513707264,
+      "tested": {
+        "tag": "v0.2.0",
+        "bundleSha256": "67086337479c188ba95974957ae0215e8c2b252514fffb931872c35612ee2f83",
+        "wormation": "0.79.0",
+        "date": "2026-12-31"
+      },
+      "screenshots": [
+        {
+          "sha256": "9645badc88db64760674f5fcf69458ba404f28dfebebed2c081d522d91d53dc0",
+          "thumbnailSha256": "ac4c136b08cb32e7a81349056fc0c084c2b3ad95dae14ec566f2cf8c7ef62691",
+          "width": 1600,
+          "height": 1200,
+          "alt": "Shopify Catalog node configured to retrieve a product, with the Product ID picker showing available products by name, handle and ID.",
+          "caption": "Find and select Shopify products by name without copying IDs.",
+          "release": "v0.2.0"
+        },
+        {
+          "sha256": "43b52cec5e2f1c1b0eca2ece5bd97f3459e68d77b023ce5f01f2c14c59312213",
+          "thumbnailSha256": "0ecea2f8853d5baa4aeeb890e21a70e81490f79d8269c4a0cdcf2c667ba0ac00",
+          "width": 1600,
+          "height": 1200,
+          "alt": "Successfully executed Shopify Catalog workflow showing the retrieved product’s ID, status and title in the output table.",
+          "caption": "Retrieve Shopify product details and use them in your workflow.",
+          "release": "v0.2.0"
+        }
+      ],
+      "level": "silver",
+      "checks": [
+        {
+          "rule": "tested-release",
+          "status": "done"
+        },
+        {
+          "rule": "least-access",
+          "status": "done"
+        },
+        {
+          "rule": "setup-docs",
+          "status": "done"
+        },
+        {
+          "rule": "maintainer",
+          "status": "done"
+        },
+        {
+          "rule": "automated-tests",
+          "status": "done"
+        },
+        {
+          "rule": "clear-errors",
+          "status": "done"
+        },
+        {
+          "rule": "paging",
+          "status": "done"
+        },
+        {
+          "rule": "safe-upgrades",
+          "status": "done"
+        },
+        {
+          "rule": "pickers",
+          "status": "todo",
+          "note": "Storefront product search requires GraphQL POST, so the GET-only picker cannot list those products. Use Get by handle or map the ID from List. Full connected-account coverage of all 71 lookup declarations is outstanding."
+        },
+        {
+          "rule": "field-help",
+          "status": "done"
+        },
+        {
+          "rule": "example-flow",
+          "status": "todo",
+          "note": "The v0.2.0 README describes example flows, but the tag contains no importable example. Supply and run an example with this version and record its output."
+        },
+        {
+          "rule": "troubleshooting",
+          "status": "done"
+        },
+        {
+          "rule": "screenshots",
+          "status": "todo",
+          "note": "Attach the two v0.2.0 demo views showing the open Product ID picker and the successful Product → Get output, then confirm the images in the review."
+        },
+        {
+          "rule": "all-operations",
+          "status": "todo",
+          "note": "The 753 scripted cases use simulated responses. Live results for all offered Admin REST, GraphQL, Storefront and webhook operations, including verification of write effects, are still missing for v0.2.0."
+        },
+        {
+          "rule": "current-sdk",
+          "status": "todo",
+          "note": "The release uses an older plugin SDK than v0.13.0."
+        },
+        {
+          "rule": "memory-limits",
+          "status": "done"
+        }
+      ]
+    },
+    {
       "package": "shopware",
       "name": "Shopware",
       "summary": "Manage products, orders, customers, documents and media in your Shopware 6 shop. Pick records by name and change the status of orders, payments and deliveries. Requires a Shopware integration and Wormation 0.70.0 or later.",

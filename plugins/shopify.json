@@ -1,0 +1,35 @@
+{
+  "package": "shopify",
+  "name": "plugin-shopify",
+  "summary": "Connect Shopify to your workflows to manage products, orders, customers, inventory and fulfillment, automate webhook subscriptions and query storefront data. Supports Admin GraphQL and legacy REST APIs, with guided operations and searchable record pickers.",
+  "category": "commerce",
+  "kind": "plugin",
+  "repository": "wormation/plugin-shopify",
+  "repositoryId": 1513707264,
+  "tested": {
+    "tag": "v0.2.0",
+    "bundleSha256": "67086337479c188ba95974957ae0215e8c2b252514fffb931872c35612ee2f83",
+    "wormation": "0.79.0",
+    "date": "2026-12-31"
+  },
+  "screenshots": [
+    {
+      "sha256": "9645badc88db64760674f5fcf69458ba404f28dfebebed2c081d522d91d53dc0",
+      "thumbnailSha256": "ac4c136b08cb32e7a81349056fc0c084c2b3ad95dae14ec566f2cf8c7ef62691",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Shopify Catalog node configured to retrieve a product, with the Product ID picker showing available products by name, handle and ID.",
+      "caption": "Find and select Shopify products by name without copying IDs.",
+      "release": "v0.2.0"
+    },
+    {
+      "sha256": "43b52cec5e2f1c1b0eca2ece5bd97f3459e68d77b023ce5f01f2c14c59312213",
+      "thumbnailSha256": "0ecea2f8853d5baa4aeeb890e21a70e81490f79d8269c4a0cdcf2c667ba0ac00",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Successfully executed Shopify Catalog workflow showing the retrieved product’s ID, status and title in the output table.",
+      "caption": "Retrieve Shopify product details and use them in your workflow.",
+      "release": "v0.2.0"
+    }
+  ]
+}

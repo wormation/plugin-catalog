@@ -1,0 +1,66 @@
+{
+  "tested-release": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/shopify-0.2.0.md#tested-release"
+  },
+  "least-access": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-shopify/blob/v0.2.0/OPERATIONS.md#editor-lookups"
+  },
+  "setup-docs": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-shopify/blob/v0.2.0/README.md#set-up-a-connection"
+  },
+  "maintainer": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/docs/maintainers.md"
+  },
+  "automated-tests": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-shopify/actions/runs/52111946138"
+  },
+  "clear-errors": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-shopify/blob/v0.2.0/src/reply.rs#L57-L79"
+  },
+  "paging": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-shopify/blob/v0.2.0/README.md#results-and-errors"
+  },
+  "safe-upgrades": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-shopify/blob/v0.2.0/README.md#upgrade-from-010"
+  },
+  "pickers": {
+    "status": "todo",
+    "reason": "Storefront product search requires GraphQL POST, so the GET-only picker cannot list those products. Use Get by handle or map the ID from List. Full connected-account coverage of all 71 lookup declarations is outstanding."
+  },
+  "field-help": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-shopify/blob/v0.2.0/tools/generate.py#L298-L336"
+  },
+  "example-flow": {
+    "status": "todo",
+    "reason": "The v0.2.0 README describes example flows, but the tag contains no importable example. Supply and run an example with this version and record its output."
+  },
+  "troubleshooting": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-shopify/blob/v0.2.0/README.md#results-and-errors"
+  },
+  "screenshots": {
+    "status": "todo",
+    "reason": "Attach the two v0.2.0 demo views showing the open Product ID picker and the successful Product → Get output, then confirm the images in the review."
+  },
+  "all-operations": {
+    "status": "todo",
+    "reason": "The 753 scripted cases use simulated responses. Live results for all offered Admin REST, GraphQL, Storefront and webhook operations, including verification of write effects, are still missing for v0.2.0."
+  },
+  "current-sdk": {
+    "status": "todo",
+    "reason": "The release uses an older plugin SDK than v0.13.0."
+  },
+  "memory-limits": {
+    "status": "done",
+    "evidence": "https://github.com/wormation/plugin-shopify/blob/v0.2.0/README.md#results-and-errors"
+  }
+}
