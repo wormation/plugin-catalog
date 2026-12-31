@@ -1,0 +1,35 @@
+{
+  "package": "telegram",
+  "name": "plugin-telegram",
+  "summary": "Send text messages to Telegram chats, groups and channels using a bot. Map message content and optional parameters from workflow data and use the returned message receipt in subsequent steps. Supports outgoing messages only.",
+  "category": "communication",
+  "kind": "plugin",
+  "repository": "wormation/plugin-telegram",
+  "repositoryId": 1499876379,
+  "tested": {
+    "tag": "v0.2.0",
+    "bundleSha256": "b6f69bbdb8791f142b4dce17fc77b973dc45e23a0319476f57b40174149e24b9",
+    "wormation": "0.79.0",
+    "date": "2026-12-31"
+  },
+  "screenshots": [
+    {
+      "sha256": "2fc480f2cc3599079a725808697ccf47f43ab8c291d55c7913356cf477c562e6",
+      "thumbnailSha256": "808abfb3777332e6a0a4b185c23675b11e6b997ccf6e80932b7ef236bcd208bb",
+      "width": 1400,
+      "height": 1150,
+      "alt": "The Telegram node has Send message selected. Its JSON payload contains a demo chat ID, the text “Order #1042 has shipped.” and a setting to send the message silently.",
+      "caption": "Configure a shipping notification with a Telegram bot",
+      "release": "v0.2.0"
+    },
+    {
+      "sha256": "cee447e31e0306522a3a7b2abef149421ddf06f273562aba9beace39a84537ad",
+      "thumbnailSha256": "d94046869efa16f48b14001bdb2ff530e947b94d079d389479a132d4f4d1e815",
+      "width": 1400,
+      "height": 940,
+      "alt": "A successful demo run connects Start, Telegram and Save message ID. The Telegram output shows ok: true, message ID 42 and the shipping notification for order #1042.",
+      "caption": "Use the message ID from a Telegram receipt",
+      "release": "v0.2.0"
+    }
+  ]
+}

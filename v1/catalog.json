@@ -3009,6 +3009,115 @@
       ]
     },
     {
+      "package": "telegram",
+      "name": "plugin-telegram",
+      "summary": "Send text messages to Telegram chats, groups and channels using a bot. Map message content and optional parameters from workflow data and use the returned message receipt in subsequent steps. Supports outgoing messages only.",
+      "category": "communication",
+      "kind": "plugin",
+      "repository": "wormation/plugin-telegram",
+      "repositoryId": 1499876379,
+      "tested": {
+        "tag": "v0.2.0",
+        "bundleSha256": "b6f69bbdb8791f142b4dce17fc77b973dc45e23a0319476f57b40174149e24b9",
+        "wormation": "0.79.0",
+        "date": "2026-12-31"
+      },
+      "screenshots": [
+        {
+          "sha256": "2fc480f2cc3599079a725808697ccf47f43ab8c291d55c7913356cf477c562e6",
+          "thumbnailSha256": "808abfb3777332e6a0a4b185c23675b11e6b997ccf6e80932b7ef236bcd208bb",
+          "width": 1400,
+          "height": 1150,
+          "alt": "The Telegram node has Send message selected. Its JSON payload contains a demo chat ID, the text “Order #1042 has shipped.” and a setting to send the message silently.",
+          "caption": "Configure a shipping notification with a Telegram bot",
+          "release": "v0.2.0"
+        },
+        {
+          "sha256": "cee447e31e0306522a3a7b2abef149421ddf06f273562aba9beace39a84537ad",
+          "thumbnailSha256": "d94046869efa16f48b14001bdb2ff530e947b94d079d389479a132d4f4d1e815",
+          "width": 1400,
+          "height": 940,
+          "alt": "A successful demo run connects Start, Telegram and Save message ID. The Telegram output shows ok: true, message ID 42 and the shipping notification for order #1042.",
+          "caption": "Use the message ID from a Telegram receipt",
+          "release": "v0.2.0"
+        }
+      ],
+      "level": "bronze",
+      "checks": [
+        {
+          "rule": "tested-release",
+          "status": "done"
+        },
+        {
+          "rule": "least-access",
+          "status": "done"
+        },
+        {
+          "rule": "setup-docs",
+          "status": "done"
+        },
+        {
+          "rule": "maintainer",
+          "status": "done"
+        },
+        {
+          "rule": "automated-tests",
+          "status": "done"
+        },
+        {
+          "rule": "clear-errors",
+          "status": "todo",
+          "note": "Simulated JSON errors showed 401, 429 with retry_after and 503. The synthetic token was absent from errors and inspected logs. An HTML 503 reported only “response is not valid JSON”. Explain outage recovery and how to avoid duplicate sends."
+        },
+        {
+          "rule": "paging",
+          "status": "exempt",
+          "note": "The only operation, sendMessage, returns a single receipt per request. There is no paginated read."
+        },
+        {
+          "rule": "safe-upgrades",
+          "status": "done"
+        },
+        {
+          "rule": "pickers",
+          "status": "exempt",
+          "note": "Telegram’s Bot API has no method to list all chats available to a bot. Supply chat_id in the JSON payload or map it from an input item."
+        },
+        {
+          "rule": "field-help",
+          "status": "todo",
+          "note": "The editor offers generic expression help. Add a JSON example with chat_id and text, explain the fixed API base URL and show how Raw data changes the receipt path."
+        },
+        {
+          "rule": "example-flow",
+          "status": "done"
+        },
+        {
+          "rule": "troubleshooting",
+          "status": "todo",
+          "note": "The README warns about duplicate sends and explains receipt migration. Add concrete fixes for 401 Unauthorized, chat not found, 429 retry_after and service outages."
+        },
+        {
+          "rule": "screenshots",
+          "status": "todo",
+          "note": "Provide two current, privacy-reviewed views: the open Telegram node with demo input and a completed run showing the receipt. Hide bot details and real chat identifiers."
+        },
+        {
+          "rule": "all-operations",
+          "status": "done"
+        },
+        {
+          "rule": "current-sdk",
+          "status": "todo",
+          "note": "The release uses an older plugin SDK than v0.13.0."
+        },
+        {
+          "rule": "memory-limits",
+          "status": "done"
+        }
+      ]
+    },
+    {
       "package": "todoist",
       "name": "Todoist",
       "summary": "List active tasks in a project, get a task by ID, or create tasks with optional due dates. Reuse a command UUID to avoid duplicates when repeating a write.",
