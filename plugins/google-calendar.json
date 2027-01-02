@@ -7,10 +7,10 @@
   "repository": "wormation/plugin-google-calendar",
   "repositoryId": 1499876304,
   "tested": {
-    "tag": "v0.2.0",
-    "bundleSha256": "6365e4d713eb7b55963f330b416b8135ffb1519369ebc3c87e825c88ab1268e6",
-    "wormation": "0.78.0",
-    "date": "2026-12-29"
+    "tag": "v0.3.0",
+    "bundleSha256": "53cf7ece5525f37d6fe4a81e35ae34b0f17c3cdf479e3a934ac914bd08e5484e",
+    "wormation": "0.85.0",
+    "date": "2027-01-01"
   },
   "requires": [],
   "screenshots": [

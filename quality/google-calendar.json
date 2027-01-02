@@ -1,7 +1,7 @@
 {
   "tested-release": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/google-calendar-0.2.0.md#results"
+    "evidence": "https://github.com/wormation/plugin-catalog/blob/main/records/google-calendar-0.3.0.md#tested-release"
   },
   "least-access": {
     "status": "done",
@@ -17,7 +17,7 @@
   },
   "automated-tests": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-google-calendar/actions/runs/52561901974"
+    "evidence": "https://github.com/wormation/plugin-google-calendar/actions/runs/53214072380"
   },
   "clear-errors": {
     "status": "done",
@@ -57,7 +57,7 @@
   },
   "current-sdk": {
     "status": "done",
-    "evidence": "https://github.com/wormation/plugin-google-calendar/blob/v0.2.0/Cargo.toml"
+    "evidence": "https://github.com/wormation/plugin-google-calendar/blob/v0.3.0/Cargo.toml"
   },
   "memory-limits": {
     "status": "done",
